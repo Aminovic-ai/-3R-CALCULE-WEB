@@ -10,12 +10,14 @@ const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
-const defaultsBlock=app.match(/const fieldDefaults=\\{([\\s\\S]*?)\\};/);
-const specsBlock=app.match(/const specs=\\{([\\s\\S]*?)\\n\\};/);
-assert.ok(defaultsBlock&&specsBlock,'all calculator definitions must exist');
+const defaultsStart=app.indexOf('const fieldDefaults={');
+const specsStart=app.indexOf('const specs={');
+const defaultsBlock=app.slice(defaultsStart,app.indexOf('\\nfunction stageOptions',defaultsStart));
+const specsBlock=app.slice(specsStart,app.indexOf('\\nconst fieldDefaults=',specsStart));
+assert.ok(defaultsStart>=0&&specsStart>=0&&defaultsBlock.length>0&&specsBlock.length>0,'all calculator definitions must exist');
 for(const id of toolIds){
-  assert.ok(defaultsBlock[1].includes(id+':['),'missing input fields for icon '+id);
-  assert.ok(specsBlock[1].includes(id+':{'),'missing calculation for icon '+id);
+  assert.ok(defaultsBlock.includes(id+':['),'missing input fields for icon '+id);
+  assert.ok(specsBlock.includes(id+':{'),'missing calculation for icon '+id);
 }
 assert.ok(app.includes('function breakdownText('),'every calculator must provide a visible calculation breakdown');
 assert.ok(app.includes("tool==='foundations'?concreteBase*(1+vals.concreteWaste/100)"),'foundation concrete waste must be included with reinforcement');
