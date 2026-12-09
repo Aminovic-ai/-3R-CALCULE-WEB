@@ -49,6 +49,13 @@
     if(!positive(diameterMm)||!finite(lengthM)||lengthM<0) throw new RangeError('Invalid rebar dimensions');
     return lengthM*(Math.PI*diameterMm*diameterMm/4)*0.00785;
   }
+  function tieCutLength(widthM,heightM,coverCm,diameterMm,hookExtensionsCm=0){
+    if(![widthM,heightM,coverCm,diameterMm,hookExtensionsCm].every(finite)||widthM<=0||heightM<=0||coverCm<0||diameterMm<=0||hookExtensionsCm<0) throw new RangeError('Invalid tie dimensions');
+    const axisOffset=coverCm/100+diameterMm/2000;
+    const clearWidth=widthM-2*axisOffset,clearHeight=heightM-2*axisOffset;
+    if(clearWidth<=0||clearHeight<=0) throw new RangeError('Tie cover exceeds section');
+    return 2*(clearWidth+clearHeight)+hookExtensionsCm/100;
+  }
   function countTies(regionLengthM,maxSpacingCm){
     if(!positive(regionLengthM)||!positive(maxSpacingCm)) throw new RangeError('Invalid tie zone');
     const count=Math.ceil(regionLengthM/(maxSpacingCm/100)-1e-9)+1;
@@ -85,5 +92,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,excavationTakeoff,ribbedSlabTakeoff,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,excavationTakeoff,ribbedSlabTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
