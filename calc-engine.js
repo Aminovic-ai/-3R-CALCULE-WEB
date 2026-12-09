@@ -7,7 +7,7 @@
   const finite=(x)=>Number.isFinite(Number(x));
   const positive=(x)=>finite(x)&&Number(x)>0;
   function prismVolume(length,width,height,count=1){
-    if(![length,width,height,count].every(finite)||[length,width,height].some(x=>x<0)||count<0) throw new RangeError('Invalid prism dimensions');
+    if(![length,width,height,count].every(finite)||[length,width,height].some(x=>x<0)||count<1||!Number.isInteger(count)) throw new RangeError('Invalid prism dimensions');
     return length*width*height*count;
   }
   function excavationTakeoff(length,width,depth,count=1,occupiedVolume=0){
@@ -23,7 +23,7 @@
   }
   function stairTakeoff(v){
     const {width,rise,going,steps,waist,landing=0,count=1}=v;
-    if(![width,rise,going,steps,waist,landing,count].every(finite)||width<=0||rise<=0||going<=0||waist<=0||steps<1||!Number.isInteger(steps)||landing<0||count<1) throw new RangeError('Invalid stair dimensions');
+    if(![width,rise,going,steps,waist,landing,count].every(finite)||width<=0||rise<=0||going<=0||waist<=0||steps<1||!Number.isInteger(steps)||landing<0||count<1||!Number.isInteger(count)) throw new RangeError('Invalid stair dimensions');
     const run=going*steps, slope=Math.hypot(rise,run);
     const waistVolume=width*slope*waist;
     const stepsVolume=width*run*rise/2;
