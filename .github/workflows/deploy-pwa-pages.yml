@@ -23,10 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Run calculation regression tests
+        run: node tests/calculations.test.cjs
       - name: Prepare site
         run: |
           mkdir -p _site/icons
-          cp index.html style.css app.js manifest.webmanifest sw.js _site/
+          cp index.html style.css app.js calc-engine.js manifest.webmanifest sw.js _site/
           cp icons/icon.svg _site/icons/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
