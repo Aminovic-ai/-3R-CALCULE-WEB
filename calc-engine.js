@@ -16,7 +16,7 @@
     return {excavationM3,backfillM3:excavationM3-occupiedVolume};
   }
   function ribbedSlabTakeoff(length,width,totalDepth,toppingThickness,ribWidth,ribCount,count=1){
-    if(![length,width,totalDepth,toppingThickness,ribWidth,ribCount,count].every(finite)||length<=0||width<=0||toppingThickness<=0||totalDepth<=toppingThickness||ribWidth<=0||!Number.isInteger(ribCount)||ribCount<1||!Number.isInteger(count)||count<1) throw new RangeError('Invalid ribbed slab dimensions');
+    if(![length,width,totalDepth,toppingThickness,ribWidth,ribCount,count].every(finite)||length<=0||width<=0||toppingThickness<=0||totalDepth<=toppingThickness||ribWidth<=0||ribWidth*ribCount>width+1e-9||!Number.isInteger(ribCount)||ribCount<1||!Number.isInteger(count)||count<1) throw new RangeError('Invalid ribbed slab dimensions');
     const topping=length*width*toppingThickness;
     const ribs=ribCount*length*ribWidth*(totalDepth-toppingThickness);
     return {volume:(topping+ribs)*count,toppingVolume:topping*count,ribsVolume:ribs*count};
@@ -28,19 +28,18 @@
     const waistVolume=width*slope*waist;
     const stepsVolume=width*run*rise/2;
     const landingVolume=width*landing*waist;
-    const formwork=(width*slope+2*slope*waist+width*rise+width*landing)*count;
-    return {volume:(waistVolume+stepsVolume+landingVolume)*count,formwork};
+    return {volume:(waistVolume+stepsVolume+landingVolume)*count,waistVolume:waistVolume*count,stepsVolume:stepsVolume*count,landingVolume:landingVolume*count};
   }
   function wallTakeoff(v){
     const {length,height,openings=0,wallDepth=0,brickL,brickH,brickD=0,joint=0,waste=0}=v;
-    if(![length,height,openings,wallDepth,brickL,brickH,brickD,joint,waste].every(finite)||length<=0||height<=0||openings<0||openings>length*height||brickL<=0||brickH<=0||joint<0||waste<0||waste>100||((wallDepth>0)!==(brickD>0))) throw new RangeError('Invalid wall dimensions');
+    if(![length,height,openings,wallDepth,brickL,brickH,brickD,joint,waste].every(finite)||length<=0||height<=0||openings<0||openings>length*height||brickL<=0||brickH<=0||joint<0||joint>=brickL||joint>=brickH||waste<0||waste>100||((wallDepth>0)!==(brickD>0))) throw new RangeError('Invalid wall dimensions');
     const netArea=length*height-openings;
     const moduleArea=(brickL+joint)*(brickH+joint);
     const theoreticalBricks=netArea/moduleArea;
     const bricks=Math.ceil(theoreticalBricks*(1+waste/100));
     let mortarVolume=null;
     if(wallDepth>0){
-      if(brickD<=0) throw new RangeError('Invalid brick thickness');
+      if(brickD<=0||brickD>wallDepth) throw new RangeError('Brick thickness cannot exceed wall thickness');
       mortarVolume=Math.max(0,netArea*wallDepth-theoreticalBricks*brickL*brickH*brickD);
     }
     return {netArea,theoreticalBricks,bricks,mortarVolume};
@@ -63,7 +62,7 @@
     return {count,baseCount,sharedBoundaryDeducted:sharedBoundaryAlreadyCounted,actualSpacingCm:baseCount>1?regionLengthM/(baseCount-1)*100:0};
   }
   function cutPlan(cutLengthsM,stockLengthM=12){
-    if(!Array.isArray(cutLengthsM)||!positive(stockLengthM)||cutLengthsM.some(x=>!positive(x)||x>stockLengthM+1e-9)) throw new RangeError('Invalid cutting list');
+    if(!Array.isArray(cutLengthsM)||cutLengthsM.length>10000||!positive(stockLengthM)||cutLengthsM.some(x=>!positive(x)||x>stockLengthM+1e-9)) throw new RangeError('Invalid cutting list');
     const sorted=cutLengthsM.slice().sort((a,b)=>b-a),bins=[];
     for(const cut of sorted){
       let best=-1,bestRemainder=Infinity;
