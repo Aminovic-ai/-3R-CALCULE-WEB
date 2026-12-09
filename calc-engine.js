@@ -55,16 +55,24 @@
       if(best<0) bins.push({used:cut}); else bins[best].used+=cut;
     }
     const offcuts=bins.map(x=>Math.max(0,stockLengthM-x.used)).filter(x=>x>1e-6);
-    return {bars:bins.length,requiredM:sorted.reduce((a,b)=>a+b,0),offcutsM:offcuts,offcutTotalM:offcuts.reduce((a,b)=>a+b,0),utilization:bins.length?sorted.reduce((a,b)=>a+b,0)/(bins.length*stockLengthM):0};
+    return {bars:bins.length,requiredM:sorted.reduce((a,b)=>a+b,0),offcutsM:offcuts,offcutTotalM:offcuts.reduce((a,b)=>a+b,0),barLoadsM:bins.map(x=>x.used),utilization:bins.length?sorted.reduce((a,b)=>a+b,0)/(bins.length*stockLengthM):0};
   }
   function finishTakeoff(v){
     const {area,tileL=0,tileW=0,waste=0,coats=0,coverage=0,plasterThickness=0}=v;
     if(![area,tileL,tileW,waste,coats,coverage,plasterThickness].every(finite)||area<0||waste<0||waste>100||coats<0||plasterThickness<0||(tileL>0)!==(tileW>0)||(coats>0&&!positive(coverage))) throw new RangeError('Invalid finish inputs');
     return {tiles:tileL>0?Math.ceil(area*(1+waste/100)/(tileL*tileW)):0,paintLitres:coverage>0?area*coats/coverage:0,plasterM3:area*plasterThickness/100};
   }
+  function drainageTakeoff(pipeLength,slopePercent,reservePercent=0){
+    if(![pipeLength,slopePercent,reservePercent].every(finite)||pipeLength<0||slopePercent<0||slopePercent>100||reservePercent<0||reservePercent>100) throw new RangeError('Invalid drainage inputs');
+    return {totalLength:pipeLength*(1+reservePercent/100),dropM:pipeLength*slopePercent/100};
+  }
+  function networkTakeoff(pipeLength,cableLength,reservePercent=0){
+    if(![pipeLength,cableLength,reservePercent].every(finite)||pipeLength<0||cableLength<0||reservePercent<0||reservePercent>100) throw new RangeError('Invalid network inputs');
+    return {pipeM:pipeLength*(1+reservePercent/100),cableM:cableLength*(1+reservePercent/100)};
+  }
   function laborCost(workers,wage,days){
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,laborCost};
+  return {prismVolume,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
