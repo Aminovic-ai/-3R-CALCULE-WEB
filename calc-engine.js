@@ -10,6 +10,12 @@
     if(![length,width,height,count].every(finite)||[length,width,height].some(x=>x<0)||count<0) throw new RangeError('Invalid prism dimensions');
     return length*width*height*count;
   }
+  function ribbedSlabTakeoff(length,width,totalDepth,toppingThickness,ribWidth,ribCount,count=1){
+    if(![length,width,totalDepth,toppingThickness,ribWidth,ribCount,count].every(finite)||length<=0||width<=0||toppingThickness<=0||totalDepth<=toppingThickness||ribWidth<=0||!Number.isInteger(ribCount)||ribCount<1||!Number.isInteger(count)||count<1) throw new RangeError('Invalid ribbed slab dimensions');
+    const topping=length*width*toppingThickness;
+    const ribs=ribCount*length*ribWidth*(totalDepth-toppingThickness);
+    return {volume:(topping+ribs)*count,toppingVolume:topping*count,ribsVolume:ribs*count};
+  }
   function stairTakeoff(v){
     const {width,rise,going,steps,waist,landing=0,count=1}=v;
     if(![width,rise,going,steps,waist,landing,count].every(finite)||width<=0||rise<=0||going<=0||waist<=0||steps<1||!Number.isInteger(steps)||landing<0||count<1) throw new RangeError('Invalid stair dimensions');
@@ -74,5 +80,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,ribbedSlabTakeoff,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
