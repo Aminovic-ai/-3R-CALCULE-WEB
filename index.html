@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1769aa"><meta name="description" content="3R-CALCULE — حاسبة كميات وتكاليف البناء تعمل دون إنترنت"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><title>3R-CALCULE | حسابات البناء</title></head><body>
+<header class="top"><div class="brand"><div class="logo">3R</div><div><b>3R-CALCULE</b><small data-i="tagline">حسابات البناء والتكلفة</small></div></div><button id="lang" class="ghost">Français</button></header>
+<main><section class="welcome"><span class="eyebrow">EDITION 2026</span><h1 data-i="welcome">مشروعك يبدأ بحساب صحيح</h1><p data-i="intro">احسب الكميات والتكاليف واحفظ مشاريعك على هاتفك — دون إنترنت.</p><div class="stats"><div><b id="projectCount">0</b><small data-i="projects">المشاريع</small></div><div><b>12 m</b><small data-i="bar">طول قضيب الحديد</small></div><div><b>OFFLINE</b><small data-i="offline">يعمل دون إنترنت</small></div></div></section>
+<section class="section"><div class="section-head"><div><span class="eyebrow" data-i="workspace">مساحة العمل</span><h2 data-i="tools">أدوات الحساب</h2></div><button id="install" class="primary" hidden data-i="install">تثبيت التطبيق</button></div>
+<div class="tool-grid">
+<button class="tool active" data-tool="volume"><span>▦</span><b data-i="volume">حجم الخرسانة</b><small data-i="volumeSub">أعمدة، عوارض، حفر</small></button>
+<button class="tool" data-tool="wall"><span>▤</span><b data-i="wall">مساحة الجدران</b><small data-i="wallSub">مع خصم الأبواب والنوافذ</small></button>
+<button class="tool" data-tool="slab"><span>▱</span><b data-i="slab">البلاطات والأسقف</b><small data-i="slabSub">المساحة والسماكة</small></button>
+<button class="tool" data-tool="cost"><span>دج</span><b data-i="cost">حساب التكلفة</b><small data-i="costSub">الكمية × سعر الوحدة</small></button>
+</div></section>
+<section class="workspace-card"><div class="section-head"><div><span class="eyebrow" data-i="calculator">الحاسبة</span><h2 id="calcTitle">حجم الخرسانة</h2></div><span class="unit-pill" id="unitPill">m³</span></div>
+<div id="fields" class="fields"></div><div class="result"><small data-i="result">النتيجة</small><strong id="result">—</strong></div><p id="calcNote" class="note"></p></section>
+<section class="section"><div class="section-head"><div><span class="eyebrow" data-i="saved">محفوظ محلياً</span><h2 data-i="myProjects">مشاريعي</h2></div><button id="addProject" class="primary" data-i="newProject">+ مشروع جديد</button></div><div id="projects" class="projects"><p class="empty" data-i="empty">لا توجد مشاريع بعد. أضف مشروعك الأول.</p></div></section>
+<section class="safety"><b data-i="safetyTitle">تنبيه هندسي مهم</b><p data-i="safety">هذه النسخة لحساب الكميات والتقدير المالي فقط. لا تستنتج أبعاد العوارض أو الأعمدة أو تسليحها من البحر وحده. يجب اعتماد التصميم الإنشائي من مهندس مؤهل وفق التربة والأحمال والكود الجزائري RPA 2024.</p></section>
+</main><footer>3R-CALCULE © 2026 <span data-i="local">بياناتك محفوظة على هذا الجهاز فقط</span></footer><script src="./app.js"></script></body></html>
