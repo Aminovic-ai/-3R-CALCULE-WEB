@@ -55,7 +55,9 @@ function addRebarRow(){
 function calculate(){const vals={};for(const k of fieldDefaults[tool]){const el=$('#f-'+k);if(k==='foundationType'||k==='elementStage'){if(!el){last=null;return}vals[k]=el.value;continue}if(tool==='finish'&&k!=='area'&&el&&el.value===''){vals[k]=0;continue}if(!el||(el.value===''&&!(tool==='wall'&&['wallDepth','brickD'].includes(k)))||(k!=='piece'&&(!Number.isFinite(Number(el.value||0))||Number(el.value||0)<0))){$('#result').textContent='—';$('#resultHint').textContent='';last=null;return}vals[k]=k==='piece'?el.value.trim():Number(el.value||0)}// Engineering input validation: reject incomplete geometry instead of silently returning zero.
 const invalid=()=>{ $('#result').textContent='—';$('#resultHint').textContent=t('enter');last=null;return true;};
 if(['excavation','foundations','concrete','slab'].includes(tool)&&(!Number.isInteger(vals.count)||vals.count<1)) { invalid(); return; }
-if(['excavation','foundations','concrete','slab'].includes(tool)&&(vals.length<=0||vals.width<=0||vals.height<=0)) { invalid(); return; }
+if(tool==='excavation'&&(vals.length<=0||vals.width<=0||vals.depth<=0)) { invalid(); return; }
+if(['foundations','concrete','slab'].includes(tool)&&(vals.length<=0||vals.width<=0||vals.height<=0)) { invalid(); return; }
+if(['beam','column'].includes(tool)&&(vals.length<=0||vals.width<=0||vals.height<=0||!Number.isInteger(vals.count)||vals.count<1)) { invalid(); return; }
 if(tool==='slab'&&vals.elementStage==='ribbedSlabStage'&&(!Number.isInteger(vals.ribCount)||vals.ribCount<1||vals.toppingThickness<=0||vals.ribWidth<=0||vals.toppingThickness>=vals.height)) { invalid(); return; }
 if(tool==='stair'&&(!Number.isInteger(vals.steps)||vals.steps<1||vals.rise<=0||vals.going<=0||vals.waist<=0||vals.width<=0)) { invalid(); return; }
 if(tool==='cost'&&(!Number.isInteger(vals.workers)||vals.workers<0||vals.days<0)) { invalid(); return; }
