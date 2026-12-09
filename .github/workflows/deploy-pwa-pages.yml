@@ -6,6 +6,8 @@ on:
       - 'index.html'
       - 'style.css'
       - 'app.js'
+      - 'calc-engine.js'
+      - 'tests/**'
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icons/**'
