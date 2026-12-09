@@ -10,7 +10,7 @@ near(wall.netArea,13);
 assert.equal(wall.bricks,210);
 near(wall.mortarVolume,13*.2-wall.theoreticalBricks*.3*.2*.1);
 near(C.barMassKg(12,10),Math.PI*144/4*.00785*10);
-const ties=C.countTies(1.2,15);
+near(C.tieCutLength(.3,.5,3,8,24),1.568);assert.throws(()=>C.tieCutLength(.1,.1,5,12,20));const ties=C.countTies(1.2,15);
 assert.equal(ties.count,9); near(ties.actualSpacingCm,15);
 const ties2=C.countTies(1.25,15);
 assert.equal(ties2.count,10); assert.ok(ties2.actualSpacingCm<=15);
