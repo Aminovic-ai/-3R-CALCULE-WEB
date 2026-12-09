@@ -28,5 +28,5 @@ const finish=C.finishTakeoff({area:10,tileL:.5,tileW:.5,waste:10,coats:2,coverag
 assert.equal(finish.tiles,44); near(finish.paintLitres,2.5); near(finish.plasterM3,.15);
 near(C.laborCost(2,500,3),3000);const drainage=C.drainageTakeoff(20,2,10);near(drainage.totalLength,22);near(drainage.dropM,.4);const networks=C.networkTakeoff(30,40,5);near(networks.pipeM,31.5);near(networks.cableM,42);
 assert.throws(()=>C.wallTakeoff({length:2,height:2,openings:5,brickL:.3,brickH:.2}));
-assert.throws(()=>C.cutPlan([13],12));assert.throws(()=>C.finishTakeoff({area:5,coats:1.5,coverage:8}));
+assert.throws(()=>C.cutPlan([13],12));assert.throws(()=>C.prismVolume(2,3,.2,1.5));assert.throws(()=>C.stairTakeoff({width:1,rise:2,going:.3,steps:8,waist:.15,count:1.5}));assert.throws(()=>C.finishTakeoff({area:5,coats:1.5,coverage:8}));
 console.log('3R-CALCULE calculation tests: PASS');
