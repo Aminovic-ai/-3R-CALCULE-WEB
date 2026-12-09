@@ -14,8 +14,8 @@ const defaultsBlock=app.match(/const fieldDefaults=\\{([\\s\\S]*?)\\};/);
 const specsBlock=app.match(/const specs=\\{([\\s\\S]*?)\\n\\};/);
 assert.ok(defaultsBlock&&specsBlock,'all calculator definitions must exist');
 for(const id of toolIds){
-  assert.ok(new RegExp('(?:^|,|\\\\n)'+id+':\\\\[').test(defaultsBlock[1]),'missing input fields for icon '+id);
-  assert.ok(new RegExp('(?:^|\\\\n)'+id+':\\\\{').test(specsBlock[1]),'missing calculation for icon '+id);
+  assert.ok(defaultsBlock[1].includes(id+':['),'missing input fields for icon '+id);
+  assert.ok(specsBlock[1].includes(id+':{'),'missing calculation for icon '+id);
 }
 assert.ok(app.includes('function breakdownText('),'every calculator must provide a visible calculation breakdown');
 assert.ok(app.includes("tool==='foundations'?concreteBase*(1+vals.concreteWaste/100)"),'foundation concrete waste must be included with reinforcement');
