@@ -1,0 +1,70 @@
+(function(root,factory){
+  const api=factory();
+  if(typeof module!=='undefined'&&module.exports) module.exports=api;
+  if(root) root.CalcEngine=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  const finite=(x)=>Number.isFinite(Number(x));
+  const positive=(x)=>finite(x)&&Number(x)>0;
+  function prismVolume(length,width,height,count=1){
+    if(![length,width,height,count].every(finite)||[length,width,height].some(x=>x<0)||count<0) throw new RangeError('Invalid prism dimensions');
+    return length*width*height*count;
+  }
+  function stairTakeoff(v){
+    const {width,rise,going,steps,waist,landing=0,count=1}=v;
+    if(![width,rise,going,steps,waist,landing,count].every(finite)||width<=0||rise<=0||going<=0||waist<=0||steps<1||!Number.isInteger(steps)||landing<0||count<1) throw new RangeError('Invalid stair dimensions');
+    const run=going*steps, slope=Math.hypot(rise,run);
+    const waistVolume=width*slope*waist;
+    const stepsVolume=width*run*rise/2;
+    const landingVolume=width*landing*waist;
+    const formwork=(width*slope+2*slope*waist+width*rise+width*landing)*count;
+    return {volume:(waistVolume+stepsVolume+landingVolume)*count,formwork};
+  }
+  function wallTakeoff(v){
+    const {length,height,openings=0,wallDepth=0,brickL,brickH,brickD=0,joint=0,waste=0}=v;
+    if(![length,height,openings,wallDepth,brickL,brickH,brickD,joint,waste].every(finite)||length<=0||height<=0||openings<0||openings>length*height||brickL<=0||brickH<=0||joint<0||waste<0||waste>100||((wallDepth>0)!==(brickD>0))) throw new RangeError('Invalid wall dimensions');
+    const netArea=length*height-openings;
+    const moduleArea=(brickL+joint)*(brickH+joint);
+    const theoreticalBricks=netArea/moduleArea;
+    const bricks=Math.ceil(theoreticalBricks*(1+waste/100));
+    let mortarVolume=null;
+    if(wallDepth>0){
+      if(brickD<=0) throw new RangeError('Invalid brick thickness');
+      mortarVolume=Math.max(0,netArea*wallDepth-theoreticalBricks*brickL*brickH*brickD);
+    }
+    return {netArea,theoreticalBricks,bricks,mortarVolume};
+  }
+  function barMassKg(diameterMm,lengthM){
+    if(!positive(diameterMm)||!finite(lengthM)||lengthM<0) throw new RangeError('Invalid rebar dimensions');
+    return lengthM*(Math.PI*diameterMm*diameterMm/4)*0.00785;
+  }
+  function countTies(regionLengthM,maxSpacingCm){
+    if(!positive(regionLengthM)||!positive(maxSpacingCm)) throw new RangeError('Invalid tie zone');
+    const count=Math.ceil(regionLengthM/(maxSpacingCm/100)-1e-9)+1;
+    return {count,actualSpacingCm:count>1?regionLengthM/(count-1)*100:0};
+  }
+  function cutPlan(cutLengthsM,stockLengthM=12){
+    if(!Array.isArray(cutLengthsM)||!positive(stockLengthM)||cutLengthsM.some(x=>!positive(x)||x>stockLengthM+1e-9)) throw new RangeError('Invalid cutting list');
+    const sorted=cutLengthsM.slice().sort((a,b)=>b-a),bins=[];
+    for(const cut of sorted){
+      let best=-1,bestRemainder=Infinity;
+      for(let i=0;i<bins.length;i++){
+        const rem=stockLengthM-bins[i].used;
+        if(rem>=cut-1e-9&&rem-cut<bestRemainder){best=i;bestRemainder=rem-cut;}
+      }
+      if(best<0) bins.push({used:cut}); else bins[best].used+=cut;
+    }
+    const offcuts=bins.map(x=>Math.max(0,stockLengthM-x.used)).filter(x=>x>1e-6);
+    return {bars:bins.length,requiredM:sorted.reduce((a,b)=>a+b,0),offcutsM:offcuts,offcutTotalM:offcuts.reduce((a,b)=>a+b,0),utilization:bins.length?sorted.reduce((a,b)=>a+b,0)/(bins.length*stockLengthM):0};
+  }
+  function finishTakeoff(v){
+    const {area,tileL=0,tileW=0,waste=0,coats=0,coverage=0,plasterThickness=0}=v;
+    if(![area,tileL,tileW,waste,coats,coverage,plasterThickness].every(finite)||area<0||waste<0||waste>100||coats<0||plasterThickness<0||(tileL>0)!==(tileW>0)||(coats>0&&!positive(coverage))) throw new RangeError('Invalid finish inputs');
+    return {tiles:tileL>0?Math.ceil(area*(1+waste/100)/(tileL*tileW)):0,paintLitres:coverage>0?area*coats/coverage:0,plasterM3:area*plasterThickness/100};
+  }
+  function laborCost(workers,wage,days){
+    if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
+    return workers*wage*days;
+  }
+  return {prismVolume,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,laborCost};
+});
