@@ -1,5 +1,13 @@
 'use strict';
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+new Function(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8'));
+new Function(fs.readFileSync(path.join(__dirname,'../calc-engine.js'),'utf8'));
+const page=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+assert.ok(page.indexOf('calc-engine.js')<page.indexOf('app.js'),'calculation engine must load before app');
+const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const C=require('../calc-engine.js');
 const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t, a+' != '+b);
 near(C.prismVolume(2,3,.2,4),4.8);const excavation=C.excavationTakeoff(2,3,1,2,3);near(excavation.excavationM3,12);near(excavation.backfillM3,9);const ribbed=C.ribbedSlabTakeoff(5,4,.25,.06,.12,10,1);near(ribbed.volume,5*4*.06+10*5*.12*(.25-.06));
