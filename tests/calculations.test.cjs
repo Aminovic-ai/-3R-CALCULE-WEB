@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const C=require('../calc-engine.js');
 const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t, a+' != '+b);
-near(C.prismVolume(2,3,.2,4),4.8);
+near(C.prismVolume(2,3,.2,4),4.8);const ribbed=C.ribbedSlabTakeoff(5,4,.25,.06,.12,10,1);near(ribbed.volume,5*4*.06+10*5*.12*(.25-.06));
 const stair=C.stairTakeoff({width:1,rise:2.8,going:.28,steps:10,waist:.15,landing:1.2,count:1});
 near(stair.volume,1*Math.hypot(2.8,2.8)*.15+1*2.8*2.8/2+1*1.2*.15);
 const wall=C.wallTakeoff({length:5,height:3,openings:2,wallDepth:.2,brickL:.3,brickH:.2,brickD:.1,joint:.01,waste:5});
