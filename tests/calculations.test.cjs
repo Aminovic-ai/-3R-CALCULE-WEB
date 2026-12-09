@@ -8,6 +8,17 @@ const page=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 assert.ok(page.indexOf('calc-engine.js')<page.indexOf('app.js'),'calculation engine must load before app');
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
+const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
+const defaultsBlock=app.match(/const fieldDefaults=\\{([\\s\\S]*?)\\};/);
+const specsBlock=app.match(/const specs=\\{([\\s\\S]*?)\\n\\};/);
+assert.ok(defaultsBlock&&specsBlock,'all calculator definitions must exist');
+for(const id of toolIds){
+  assert.ok(new RegExp('(?:^|,|\\\\n)'+id+':\\\\[').test(defaultsBlock[1]),'missing input fields for icon '+id);
+  assert.ok(new RegExp('(?:^|\\\\n)'+id+':\\\\{').test(specsBlock[1]),'missing calculation for icon '+id);
+}
+assert.ok(app.includes('function breakdownText('),'every calculator must provide a visible calculation breakdown');
+assert.ok(app.includes("tool==='foundations'?concreteBase*(1+vals.concreteWaste/100)"),'foundation concrete waste must be included with reinforcement');
 const C=require('../calc-engine.js');
 const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t, a+' != '+b);
 near(C.prismVolume(2,3,.2,4),4.8);const excavation=C.excavationTakeoff(2,3,1,2,3);near(excavation.excavationM3,12);near(excavation.backfillM3,9);const ribbed=C.ribbedSlabTakeoff(5,4,.25,.06,.12,10,1);near(ribbed.volume,5*4*.06+10*5*.12*(.25-.06));assert.throws(()=>C.ribbedSlabTakeoff(5,1,.25,.06,.12,10,1),'rib widths cannot exceed slab width');
