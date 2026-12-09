@@ -46,3 +46,15 @@ footer{background:#fff}
 .tool-group .tool{min-width:0}
 @media(max-width:650px){.tool-groups{gap:12px}.tool-group{padding:11px;border-radius:16px}.tool-group-head{margin-bottom:10px}.tool-group-head h3{font-size:13px}.tool-group-head p{font-size:9px}.tool-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tool-group .tool{min-height:108px;padding:12px}.tool-group .tool b{font-size:12px}.tool-group .tool small{font-size:9px}}
 @media(max-width:360px){.tool-group-grid{grid-template-columns:1fr 1fr}.tool-group .tool{padding:10px}}
+
+/* Unit pricing and cost estimate panel */
+.price-panel{margin-top:16px;padding:15px;border:1px solid #dce6f2;border-radius:17px;background:linear-gradient(145deg,#f7fbff,#fff);grid-column:1/-1}
+.price-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;color:#12345c;font-weight:900}
+.price-panel-head span{padding:5px 9px;border-radius:8px;background:#fff3d5;color:#8b6418;font-size:11px}
+.price-grid,.price-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.price-extras{margin-top:10px;padding-top:10px;border-top:1px dashed #d8e2ee}
+.price-panel .field label{font-size:11px;color:#4c6078}
+.price-panel .field label small{color:#8a6a28;font-size:10px}
+.price-panel input{width:100%;min-height:42px;border:1px solid #d8e2ee;border-radius:10px;padding:9px 11px;background:#fff;color:#17385e;font:inherit}
+.price-panel input:focus{outline:2px solid #9fc5ed;border-color:#5c98d3}
+@media(max-width:380px){.price-panel{padding:11px}.price-grid,.price-extras{grid-template-columns:1fr}}
