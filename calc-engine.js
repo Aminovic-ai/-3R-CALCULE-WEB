@@ -77,7 +77,7 @@
   }
   function finishTakeoff(v){
     const {area,tileL=0,tileW=0,waste=0,coats=0,coverage=0,plasterThickness=0}=v;
-    if(![area,tileL,tileW,waste,coats,coverage,plasterThickness].every(finite)||area<0||waste<0||waste>100||coats<0||plasterThickness<0||(tileL>0)!==(tileW>0)||(coats>0&&!positive(coverage))) throw new RangeError('Invalid finish inputs');
+    if(![area,tileL,tileW,waste,coats,coverage,plasterThickness].every(finite)||area<0||waste<0||waste>100||coats<0||!Number.isInteger(coats)||plasterThickness<0||(tileL>0)!==(tileW>0)||(coats>0&&!positive(coverage))) throw new RangeError('Invalid finish inputs');
     return {tiles:tileL>0?Math.ceil(area*(1+waste/100)/(tileL*tileW)):0,paintLitres:coverage>0?area*coats/coverage:0,plasterM3:area*plasterThickness/100};
   }
   function drainageTakeoff(pipeLength,slopePercent,reservePercent=0){
