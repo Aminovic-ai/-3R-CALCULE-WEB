@@ -56,10 +56,11 @@
     if(clearWidth<=0||clearHeight<=0) throw new RangeError('Tie cover exceeds section');
     return 2*(clearWidth+clearHeight)+hookExtensionsCm/100;
   }
-  function countTies(regionLengthM,maxSpacingCm){
-    if(!positive(regionLengthM)||!positive(maxSpacingCm)) throw new RangeError('Invalid tie zone');
-    const count=Math.ceil(regionLengthM/(maxSpacingCm/100)-1e-9)+1;
-    return {count,actualSpacingCm:count>1?regionLengthM/(count-1)*100:0};
+  function countTies(regionLengthM,maxSpacingCm,sharedBoundaryAlreadyCounted=false){
+    if(!positive(regionLengthM)||!positive(maxSpacingCm)||typeof sharedBoundaryAlreadyCounted!=='boolean') throw new RangeError('Invalid tie zone');
+    const baseCount=Math.ceil(regionLengthM/(maxSpacingCm/100)-1e-9)+1;
+    const count=Math.max(1,baseCount-(sharedBoundaryAlreadyCounted?1:0));
+    return {count,baseCount,sharedBoundaryDeducted:sharedBoundaryAlreadyCounted,actualSpacingCm:baseCount>1?regionLengthM/(baseCount-1)*100:0};
   }
   function cutPlan(cutLengthsM,stockLengthM=12){
     if(!Array.isArray(cutLengthsM)||!positive(stockLengthM)||cutLengthsM.some(x=>!positive(x)||x>stockLengthM+1e-9)) throw new RangeError('Invalid cutting list');
