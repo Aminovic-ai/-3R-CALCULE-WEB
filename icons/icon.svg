@@ -1,1 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#1769aa"/><stop offset="1" stop-color="#66b3dc"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M100 135h312v40H100zm0 100h312v40H100zm0 100h210v40H100z" fill="#fff" opacity=".18"/><text x="256" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="150" font-weight="900" fill="#fff">3R</text><path d="M340 348h70v24h-70z" fill="#dff6ff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123c78"/><stop offset=".55" stop-color="#082653"/><stop offset="1" stop-color="#041735"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".38" stop-color="#f4c34e"/><stop offset="1" stop-color="#b87914"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8d2ed"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="9" y="9" width="494" height="494" rx="104" fill="url(#bg)"/>
+<rect x="17" y="17" width="478" height="478" rx="96" fill="none" stroke="url(#gold)" stroke-width="10"/>
+<path d="M45 175H467M45 190H467" stroke="#4e83bb" stroke-width="2" opacity=".3"/>
+<!-- structural frame -->
+<g stroke="#d9e8f7" stroke-width="11" fill="none" stroke-linejoin="round" opacity=".92">
+ <path d="M245 195V150H438V195M245 150L290 195M290 150L335 195M335 150L380 195M380 150L425 195"/>
+ <path d="M264 195V250M320 195V250M376 195V250M432 195V250M246 250H449"/>
+ <path d="M264 250L320 195M320 250L376 195M376 250L432 195" opacity=".65"/>
+</g>
+<!-- tower crane -->
+<g stroke="url(#gold)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M90 154H425L400 139H118Z" fill="#d99b26"/>
+ <path d="M153 154V70L133 154M153 70L173 154M133 154L173 70M143 111H163M137 91H169"/>
+ <path d="M153 70L105 86M153 70H430M430 70L403 86M188 70L212 86M245 70L269 86M302 70L326 86M359 70L383 86"/>
+ <path d="M398 70V116L411 128M405 116H418"/>
+</g>
+<path d="M411 128V158" stroke="#f6d16c" stroke-width="4"/>
+<rect x="394" y="158" width="34" height="18" rx="4" fill="#e7edf5" stroke="#a8bdd4" stroke-width="2"/>
+<!-- calculator tile -->
+<g filter="url(#shadow)">
+ <rect x="43" y="219" width="105" height="142" rx="18" fill="#123e78" stroke="#83b6e9" stroke-width="5" transform="rotate(-7 95 290)"/>
+ <rect x="60" y="237" width="72" height="27" rx="5" fill="#eaf5ff" transform="rotate(-7 95 250)"/>
+ <g fill="#e7f1fb"><rect x="61" y="277" width="24" height="20" rx="4"/><rect x="92" y="273" width="24" height="20" rx="4"/><rect x="57" y="306" width="24" height="20" rx="4"/><rect x="88" y="302" width="24" height="20" rx="4"/></g>
+ <path d="M73 282l10 10m0-10l-10 10M99 283h10M104 278v10M63 312l11 9m0-9l-11 9M94 312h12" stroke="#12345d" stroke-width="3" stroke-linecap="round"/>
+ <rect x="84" y="332" width="30" height="18" rx="4" fill="url(#gold)"/>
+</g>
+<!-- 3R lettering -->
+<g filter="url(#shadow)" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle">
+ <text x="270" y="340" font-size="178" letter-spacing="-15" fill="url(#silver)" stroke="#08234e" stroke-width="12" paint-order="stroke">3R</text>
+</g>
+<path d="M155 365Q270 322 422 286" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+<path d="M48 384H464" stroke="url(#gold)" stroke-width="5"/>
+<text x="256" y="434" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="900" letter-spacing="1.2" fill="#fff">3R-CALCULE</text>
+<path d="M105 453H407" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+</svg>
