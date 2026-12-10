@@ -81,6 +81,31 @@
     const offcuts=bins.map(x=>Math.max(0,stock-x.used)).filter(x=>x>1e-6);
     return {bars:bins.length,requiredM:sorted.reduce((a,b)=>a+b,0),offcutsM:offcuts,offcutTotalM:offcuts.reduce((a,b)=>a+b,0),barLoadsM:bins.map(x=>x.used),utilization:bins.length?sorted.reduce((a,b)=>a+b,0)/(bins.length*stock):0};
   }
+  function allocateProjectCuts(cutLengthsM,stockLengthM=12,availableOffcutsM=[]){
+    const stock=Number(stockLengthM);
+    if(!Array.isArray(cutLengthsM)||!Array.isArray(availableOffcutsM)||cutLengthsM.length>10000||!positive(stock)||cutLengthsM.some(x=>!positive(x)||Number(x)>stock+1e-9)||availableOffcutsM.some(x=>!positive(x)||Number(x)>=stock-1e-9)) throw new RangeError('Invalid project cutting stock');
+    const oldBins=availableOffcutsM.map((length,index)=>({used:0,capacity:Number(length),old:true,index}));
+    const newBins=[];
+    const sorted=cutLengthsM.map(Number).sort((a,b)=>b-a);
+    for(const cut of sorted){
+      let best=-1,bestRemainder=Infinity;
+      for(let i=0;i<oldBins.length;i++){
+        const rem=oldBins[i].capacity-oldBins[i].used;
+        if(rem>=cut-1e-9&&rem-cut<bestRemainder){best=i;bestRemainder=rem-cut;}
+      }
+      if(best>=0){oldBins[best].used+=cut;continue;}
+      best=-1;bestRemainder=Infinity;
+      for(let i=0;i<newBins.length;i++){
+        const rem=stock-newBins[i].used;
+        if(rem>=cut-1e-9&&rem-cut<bestRemainder){best=i;bestRemainder=rem-cut;}
+      }
+      if(best>=0)newBins[best].used+=cut;else newBins.push({used:cut});
+    }
+    const remainingOld=oldBins.filter(x=>x.capacity-x.used>1e-6).map(x=>Number((x.capacity-x.used).toFixed(6)));
+    const produced=newBins.map(x=>Number((stock-x.used).toFixed(6))).filter(x=>x>1e-6);
+    const reusedCuts=oldBins.reduce((sum,x)=>sum+x.used,0);
+    return {newBars:newBins.length,reusedOffcutCount:oldBins.filter(x=>x.used>0).length,reusedLengthM:reusedCuts,remainingOffcutsM:[...remainingOld,...produced].sort((a,b)=>b-a),producedOffcutsM:produced,requiredM:sorted.reduce((a,b)=>a+b,0)};
+  }
   function finishTakeoff(v){
     const {area,tileL=0,tileW=0,waste=0,coats=0,coverage=0,plasterThickness=0}=v;
     if(![area,tileL,tileW,waste,coats,coverage,plasterThickness].every(finite)||area<0||waste<0||waste>100||coats<0||!Number.isInteger(coats)||plasterThickness<0||(tileL>0)!==(tileW>0)||(coats>0&&!positive(coverage))) throw new RangeError('Invalid finish inputs');
@@ -98,5 +123,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
