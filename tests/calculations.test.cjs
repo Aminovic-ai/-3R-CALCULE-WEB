@@ -132,7 +132,7 @@ assert.ok(app.includes("كمية الحديد الإجمالية:"),'foundation 
 assert.ok(app.includes("foundations:['foundationType','length','width','height','count','barDiameterX','barSpacingX','barDiameterY','barSpacingY']"),'foundation form should contain only essential inputs');
 assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,concreteWaste:0"),'foundation agreed bend, deduction and waste defaults must be explicit');
 assert.ok(app.includes('<details class="price-panel">'),'unit prices should be collapsed to keep the calculation form uncluttered');
-\nconsole.log('3R-CALCULE calculation tests: PASS');
+console.log('3R-CALCULE calculation tests: PASS');
 
 assert.equal([...page.matchAll(/id="stage-(prep|foundation|structure|masonry|technical|finishing|management)"/g)].length,7,'each construction stage must have a unique navigation target');
 assert.equal([...page.matchAll(/class="stage-nav"/g)].length,1,'home page must provide one stage navigation bar');
