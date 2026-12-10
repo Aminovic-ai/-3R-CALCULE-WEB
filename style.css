@@ -58,3 +58,33 @@ footer{background:#fff}
 .price-panel input{width:100%;min-height:42px;border:1px solid #d8e2ee;border-radius:10px;padding:9px 11px;background:#fff;color:#17385e;font:inherit}
 .price-panel input:focus{outline:2px solid #9fc5ed;border-color:#5c98d3}
 @media(max-width:380px){.price-panel{padding:11px}.price-grid,.price-extras{grid-template-columns:1fr}}
+
+
+/* Final interface refinement: consistent iconography, accessible focus and mobile rhythm */
+.tool-group{position:relative;overflow:hidden}
+.tool-group:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--stage-accent,#d7e4f2)}
+.tool-group[data-stage="prep"]{--stage-accent:#6c9fc9;--stage-soft:#edf5fc}
+.tool-group[data-stage="foundation"]{--stage-accent:#c59b45;--stage-soft:#fbf5e8}
+.tool-group[data-stage="structure"]{--stage-accent:#3976ad;--stage-soft:#edf4fb}
+.tool-group[data-stage="masonry"]{--stage-accent:#a87958;--stage-soft:#f8f1ec}
+.tool-group[data-stage="technical"]{--stage-accent:#3b9a9b;--stage-soft:#edf8f7}
+.tool-group[data-stage="finishing"]{--stage-accent:#8a7db8;--stage-soft:#f4f1fa}
+.tool-group[data-stage="management"]{--stage-accent:#b48a35;--stage-soft:#fbf7ec}
+.tool-group .tool-icon{background:var(--stage-soft,#edf5ff);color:var(--stage-accent,#174f91);border:1px solid color-mix(in srgb,var(--stage-accent,#174f91) 15%,white)}
+.tool-group .tool{min-height:124px;gap:7px}
+.tool-group .tool:focus-visible,.ghost:focus-visible,.primary:focus-visible,.save-calc:focus-visible,.backup-btn:focus-visible{outline:3px solid #e8b84b;outline-offset:3px}
+.tool-group .tool-icon svg{width:23px;height:23px;stroke-width:1.8}
+.tool-group .tool b{line-height:1.4}
+.tool-group .tool small{line-height:1.55}
+.tool-group .tool.active{background:linear-gradient(150deg,#fff,#fffdf8);border-color:#d3a63f}
+.group-count{flex-shrink:0}
+.result-hint{line-height:1.8;max-width:62%;text-align:start}
+.project{transition:border-color .16s ease,box-shadow .16s ease}
+.project:hover{border-color:#b9cce1;box-shadow:0 8px 22px rgba(13,42,78,.07)}
+@media(max-width:650px){
+ .tool-group .tool{min-height:112px;padding:12px}
+ .tool-group .tool-icon{width:39px;height:39px}
+ .result{align-items:flex-start;flex-direction:column}
+ .result-hint{max-width:100%;width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
