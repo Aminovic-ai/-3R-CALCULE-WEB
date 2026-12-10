@@ -54,6 +54,7 @@ assert.throws(()=>C.cutPlan([13],12));assert.throws(()=>C.cutPlan(Array(10001).f
 const costFn=app.slice(app.indexOf('function calculateCost('),app.indexOf('\nfunction stageOptions'));
 assert.ok(costFn.includes('if(!Number.isFinite(quantity)||quantity<=0)continue'),'zero or unavailable quantities must not require a unit price');
 assert.ok(costFn.includes("unit:'bars'"),'reinforcement must be costed by commercial bars');
+assert.ok(costFn.includes("kind==='foundations'&&d[0]==='concrete'?(out.extra2Label==='concreteVolume'?out.extra2:out.main):out[d[2]]"),'foundation concrete cost must use total concrete volume, not waste volume alone');
 assert.ok(app.includes("price-bar-'+p.diameter"),'reinforcement prices must be separated by diameter');
 assert.ok(app.includes("t('projectCost')"),'saved projects must display total cost');
 assert.ok(app.includes("c.label+': '+fmt(c.quantity)+' × '+fmt(c.unitPrice)+' = '+fmt(c.amount)"),'saved project details must show cost line breakdown');
