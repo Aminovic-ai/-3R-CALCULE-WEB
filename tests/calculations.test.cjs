@@ -132,6 +132,14 @@ assert.ok(app.includes("كمية الحديد الإجمالية:"),'foundation 
 assert.ok(app.includes("foundations:['foundationType','length','width','height','count','barDiameterX','barSpacingX','barDiameterY','barSpacingY']"),'foundation form should contain only essential inputs');
 assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,concreteWaste:0"),'foundation agreed bend, deduction and waste defaults must be explicit');
 assert.ok(app.includes('<details class="price-panel">'),'unit prices should be collapsed to keep the calculation form uncluttered');
+
+assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
+assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
+assert.ok(app.includes('total.weightKg+=Number(s.weightKg||0)'),'foundation summary must sum reinforcement mass');
+assert.ok(app.includes('total.costDA+=Number(s.costDA??item.cost?.total??0)'),'foundation summary must sum saved costs');
+assert.ok(app.includes('foundationProjectSummaryText(p)'),'foundation summary must be displayed in project card');
+assert.ok(css.includes('.foundation-summary{'),'foundation summary must have a distinct compact panel');
+
 console.log('3R-CALCULE calculation tests: PASS');
 
 assert.equal([...page.matchAll(/id="stage-(prep|foundation|structure|masonry|technical|finishing|management)"/g)].length,7,'each construction stage must have a unique navigation target');
