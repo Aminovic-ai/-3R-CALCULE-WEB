@@ -115,6 +115,17 @@ assert.ok(app.includes("price-bar-'+p.diameter"),'reinforcement prices must be s
 assert.ok(app.includes("t('projectCost')"),'saved projects must display total cost');
 assert.ok(app.includes("c.label+': '+fmt(c.quantity)+' × '+fmt(c.unitPrice)+' = '+fmt(c.amount)"),'saved project details must show cost line breakdown');
 assert.ok(!/foundations:\[\['concrete'[^\n]*priceSteel/.test(app),'foundation steel must not be priced by kilogram');
+
+const foundationGrid=C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:5,bendLengthCm:20});
+assert.equal(foundationGrid.bars[0].qty,13);near(foundationGrid.bars[0].baseLength,1.95);near(foundationGrid.bars[0].length,2.35);near(foundationGrid.bars[0].hookLength,.4);near(foundationGrid.bars[0].actualSpacing,14.5833333333);
+assert.equal(foundationGrid.bars[1].qty,11);near(foundationGrid.bars[1].baseLength,1.75);near(foundationGrid.bars[1].length,2.15);assert.equal(foundationGrid.totalPieces,24);
+const twoFootings=C.foundationGridTakeoff(2,1.8,2,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:5,bendLengthCm:20});assert.equal(twoFootings.totalPieces,48);
+assert.throws(()=>C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,spacingXcm:0,spacingYcm:20}));
+assert.throws(()=>C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:250}));
+assert.ok(app.includes('foundationGridTakeoff'),'foundations must use automatic two-direction reinforcement takeoff');
+assert.ok(app.includes('coverDeductionCm')&&app.includes('bendLengthCm'),'foundation length deduction and bends must be explicit inputs');
+assert.ok(app.includes('foundationGridSummary'),'foundation result must report bar counts by direction');
+
 console.log('3R-CALCULE calculation tests: PASS');
 
 assert.equal([...page.matchAll(/id="stage-(prep|foundation|structure|masonry|technical|finishing|management)"/g)].length,7,'each construction stage must have a unique navigation target');
