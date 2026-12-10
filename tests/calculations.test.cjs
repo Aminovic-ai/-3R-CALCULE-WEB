@@ -37,6 +37,9 @@ assert.ok(app.includes('spacing.hidden=!tie'),'tie spacing input must be hidden 
 assert.ok(app.includes("let wasTie=kind.value==='tie'" )&&app.includes("qty.value=isTie?'':String(tool==='foundations'?5:tool==='column'?4:2)"),'switching between cadre and longitudinal bar must reset quantity instead of reusing the auto-count');
 assert.ok(app.includes("const concreteBase=tool==='beam'?vals.length*vals.width*vals.height*multiplier:tool==='column'?vals.height*vals.width*vals.depth*multiplier"),'beam and column concrete quantities must multiply section volume by element length/height and count exactly once');
 assert.ok(app.includes('const len=r.qty*r.length*multiplier'),'reinforcement pieces must multiply per-element quantity by element count exactly once');
+assert.ok(app.includes('allocateSavedRebar(p,record)')&&app.includes('rebarOffcutsByDiameter'),'saved project calculations must persist rebar remnants by diameter');
+assert.ok(app.includes('projectAllocation:true')&&app.includes('!out.projectAllocation'),'project stock reuse must price only newly purchased commercial bars, including when no new bar is needed');
+assert.ok(app.includes('projectOffcutSummary(p)'),'saved projects must show remaining rebar stock');
 
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
 const defaultsStart=app.indexOf('const fieldDefaults={');
