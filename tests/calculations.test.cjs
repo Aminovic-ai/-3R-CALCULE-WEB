@@ -60,3 +60,9 @@ assert.ok(app.includes("t('projectCost')"),'saved projects must display total co
 assert.ok(app.includes("c.label+': '+fmt(c.quantity)+' × '+fmt(c.unitPrice)+' = '+fmt(c.amount)"),'saved project details must show cost line breakdown');
 assert.ok(!/foundations:\[\['concrete'[^\n]*priceSteel/.test(app),'foundation steel must not be priced by kilogram');
 console.log('3R-CALCULE calculation tests: PASS');
+
+assert.equal([...page.matchAll(/id="stage-(prep|foundation|structure|masonry|technical|finishing|management)"/g)].length,7,'each construction stage must have a unique navigation target');
+assert.equal([...page.matchAll(/class="stage-nav"/g)].length,1,'home page must provide one stage navigation bar');
+for(const id of ['prep','foundation','structure','masonry','technical','finishing','management']){
+  assert.ok(page.includes('href="#stage-'+id+'"'),'missing quick navigation link for '+id);
+}
