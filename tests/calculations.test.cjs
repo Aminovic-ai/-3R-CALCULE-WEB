@@ -29,7 +29,7 @@ near(stair.volume,1*Math.hypot(2.8,2.8)*.15+1*2.8*2.8/2+1*1.2*.15);near(stair.wa
 const wall=C.wallTakeoff({length:5,height:3,openings:2,wallDepth:.2,brickL:.3,brickH:.2,brickD:.1,joint:.01,waste:5});
 near(wall.netArea,13);
 assert.equal(wall.bricks,210);
-near(wall.mortarVolume,13*.2-wall.theoreticalBricks*.3*.2*.1);assert.throws(()=>C.wallTakeoff({length:5,height:3,wallDepth:.08,brickL:.3,brickH:.2,brickD:.1,joint:.01}));assert.throws(()=>C.wallTakeoff({length:5,height:3,wallDepth:.2,brickL:.3,brickH:.2,brickD:.1,joint:.2}));
+near(wall.mortarVolume,13*.2-wall.theoreticalBricks*.3*.2*.1);assert.throws(()=>C.wallTakeoff({length:5,height:3,wallDepth:.08,brickL:.3,brickH:.2,brickD:.1,joint:.01}));assert.throws(()=>C.wallTakeoff({length:5,height:3,wallDepth:-.2,brickL:.3,brickH:.2,brickD:-.1,joint:.01}));assert.throws(()=>C.wallTakeoff({length:5,height:3,wallDepth:.2,brickL:.3,brickH:.2,brickD:.1,joint:.2}));
 near(C.barMassKg(12,10),Math.PI*144/4*.00785*10);near(C.tieCutLength(.3,.5,3,8,24),1.568);
 near(C.tieCutLength(.3,.5,3,8,24),1.568);assert.throws(()=>C.tieCutLength(.1,.1,5,12,20));const ties=C.countTies(1.2,15);
 assert.equal(ties.count,9); near(ties.actualSpacingCm,15);
@@ -38,7 +38,7 @@ assert.equal(sharedTies.baseCount,9); assert.equal(sharedTies.count,8); near(sha
 const ties2=C.countTies(1.25,15);
 assert.equal(ties2.count,10); assert.ok(ties2.actualSpacingCm<=15);
 const plan=C.cutPlan([7,5,4,4],12);
-assert.equal(plan.bars,2); near(plan.requiredM,20); near(plan.offcutTotalM,4);assert.deepEqual(plan.barLoadsM,[12,8]);
+assert.equal(plan.bars,2); near(plan.requiredM,20); near(plan.offcutTotalM,4);assert.deepEqual(plan.barLoadsM,[12,8]);const stringPlan=C.cutPlan(['7','5','4','4'],'12');near(stringPlan.requiredM,20);assert.equal(stringPlan.bars,2);
 const finish=C.finishTakeoff({area:10,tileL:.5,tileW:.5,waste:10,coats:2,coverage:8,plasterThickness:1.5});
 assert.equal(finish.tiles,44); near(finish.paintLitres,2.5); near(finish.plasterM3,.15);
 near(C.laborCost(2,500,3),3000);const drainage=C.drainageTakeoff(20,2,10);near(drainage.totalLength,22);near(drainage.dropM,.4);const networks=C.networkTakeoff(30,40,5);near(networks.pipeM,31.5);near(networks.cableM,42);
