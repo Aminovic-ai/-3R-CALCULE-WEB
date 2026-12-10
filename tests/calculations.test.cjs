@@ -117,7 +117,7 @@ assert.ok(app.includes("c.label+': '+fmt(c.quantity)+' × '+fmt(c.unitPrice)+' =
 assert.ok(!/foundations:\[\['concrete'[^\n]*priceSteel/.test(app),'foundation steel must not be priced by kilogram');
 
 const foundationGrid=C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:5,bendLengthCm:20});
-assert.equal(foundationGrid.bars[0].qty,13);near(foundationGrid.bars[0].baseLength,1.95);near(foundationGrid.bars[0].length,2.35);near(foundationGrid.bars[0].hookLength,.4);near(foundationGrid.bars[0].actualSpacing,14.5833333333);
+assert.equal(foundationGrid.bars[0].qty,13);near(foundationGrid.bars[0].baseLength,1.95);near(foundationGrid.bars[0].length,2.35);near(foundationGrid.bars[0].hookLength,.4);near(foundationGrid.bars[0].actualSpacing,15);near(foundationGrid.bars[0].regionLength,1.8);near(foundationGrid.bars[1].actualSpacing,20);near(foundationGrid.bars[1].regionLength,2);
 assert.equal(foundationGrid.bars[1].qty,11);near(foundationGrid.bars[1].baseLength,1.75);near(foundationGrid.bars[1].length,2.15);assert.equal(foundationGrid.totalPieces,24);
 const twoFootings=C.foundationGridTakeoff(2,1.8,2,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:5,bendLengthCm:20});assert.equal(twoFootings.totalPieces,48);
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,spacingXcm:0,spacingYcm:20}));
