@@ -54,7 +54,7 @@
     return lengthM*(Math.PI*diameterMm*diameterMm/4)*0.00785;
   }
   function tieCutLength(widthM,heightM,coverCm,diameterMm,hookExtensionsCm=0){
-    if(![widthM,heightM,coverCm,diameterMm,hookExtensionsCm].every(finite)||widthM<=0||heightM<=0||coverCm<0||diameterMm<=0||hookExtensionsCm<0) throw new RangeError('Invalid tie dimensions');
+    if(![widthM,heightM,coverCm,diameterMm,hookExtensionsCm].every(finite)||widthM<=0||heightM<=0||coverCm<0||diameterMm<=0||hookExtensionsCm<=0) throw new RangeError('Invalid tie dimensions');
     const axisOffset=coverCm/100+diameterMm/2000;
     const clearWidth=widthM-2*axisOffset,clearHeight=heightM-2*axisOffset;
     if(clearWidth<=0||clearHeight<=0) throw new RangeError('Tie cover exceeds section');
@@ -64,6 +64,7 @@
     if(!positive(regionLengthM)||!positive(maxSpacingCm)||typeof sharedBoundaryAlreadyCounted!=='boolean') throw new RangeError('Invalid tie zone');
     const baseCount=Math.ceil(regionLengthM/(maxSpacingCm/100)-1e-9)+1;
     const count=Math.max(1,baseCount-(sharedBoundaryAlreadyCounted?1:0));
+    if(count>10000) throw new RangeError('Too many ties in zone');
     return {count,baseCount,sharedBoundaryDeducted:sharedBoundaryAlreadyCounted,actualSpacingCm:baseCount>1?regionLengthM/(baseCount-1)*100:0};
   }
   function cutPlan(cutLengthsM,stockLengthM=12){
