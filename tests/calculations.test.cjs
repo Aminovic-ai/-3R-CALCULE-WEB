@@ -31,6 +31,7 @@ assert.ok(!app.includes('الكانات')&&!app.includes('كانات')&&!app.inc
 assert.ok(!app.includes("L’cadre")&&!app.includes("d’cadres"),'French Cadre labels must use correct grammar');
 assert.ok(app.includes('volume calculé est celui d’un prisme rectangulaire')||app.includes('الحجم المحسوب متوازي مستطيلات فقط'),'foundation takeoff must disclose its rectangular-prism limitation');
 assert.ok(app.includes('ما يتحققش من مقاومة القص أو التثبيت أو أطوال التراكب حسب الكود'),'beam and column takeoff must disclose missing structural checks');
+assert.ok(app.includes('الحساب الآلي للكادر المستطيل الواحد فقط'),'Cadre calculator must disclose its single-rectangle geometry limit');
 
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
 const defaultsStart=app.indexOf('const fieldDefaults={');
