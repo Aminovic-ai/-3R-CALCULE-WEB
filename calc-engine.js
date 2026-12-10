@@ -44,6 +44,11 @@
     }
     return {netArea,theoreticalBricks,bricks,mortarVolume};
   }
+  function voileTakeoff(lengthM,heightM,thicknessM,count=1,openingsM2=0,wastePercent=0){
+    if(![lengthM,heightM,thicknessM,count,openingsM2,wastePercent].every(finite)||lengthM<=0||heightM<=0||thicknessM<=0||!Number.isInteger(count)||count<1||openingsM2<0||openingsM2>=lengthM*heightM||wastePercent<0||wastePercent>100) throw new RangeError('Invalid voile dimensions');
+    const grossArea=lengthM*heightM,netArea=grossArea-openingsM2,netVolume=netArea*thicknessM*count;
+    return {grossArea,netArea,netVolume,concreteVolume:netVolume*(1+wastePercent/100),wasteVolume:netVolume*wastePercent/100};
+  }
   function barMassKg(diameterMm,lengthM){
     if(!positive(diameterMm)||!finite(lengthM)||lengthM<0) throw new RangeError('Invalid rebar dimensions');
     return lengthM*(Math.PI*diameterMm*diameterMm/4)*0.00785;
@@ -93,5 +98,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,excavationTakeoff,ribbedSlabTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
