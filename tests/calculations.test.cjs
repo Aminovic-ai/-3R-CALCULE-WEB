@@ -39,6 +39,7 @@ assert.ok(app.includes("const concreteBase=tool==='beam'?vals.length*vals.width*
 assert.ok(app.includes('const len=r.qty*r.length*multiplier'),'reinforcement pieces must multiply per-element quantity by element count exactly once');
 assert.ok(app.includes('allocateSavedRebar(p,record)')&&app.includes('rebarOffcutsByDiameter'),'saved project calculations must persist rebar remnants by diameter');
 assert.ok(app.includes('CalcEngine.allocateProjectRebar(rows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{})'),'saved reinforcement must use the validated atomic multi-diameter allocator');
+assert.ok(app.includes('if(!save())')&&app.includes('p.items=previousItems'),'failed local storage writes must roll back saved project items and rebar stock');
 assert.ok(app.includes('projectAllocation:true')&&app.includes('!out.projectAllocation'),'project stock reuse must price only newly purchased commercial bars, including when no new bar is needed');
 assert.ok(app.includes('projectOffcutSummary(p)'),'saved projects must show remaining rebar stock');
 
