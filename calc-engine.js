@@ -32,7 +32,7 @@
   }
   function wallTakeoff(v){
     const {length,height,openings=0,wallDepth=0,brickL,brickH,brickD=0,joint=0,waste=0}=v;
-    if(![length,height,openings,wallDepth,brickL,brickH,brickD,joint,waste].every(finite)||length<=0||height<=0||openings<0||openings>length*height||brickL<=0||brickH<=0||joint<0||joint>=brickL||joint>=brickH||waste<0||waste>100||((wallDepth>0)!==(brickD>0))) throw new RangeError('Invalid wall dimensions');
+    if(![length,height,openings,wallDepth,brickL,brickH,brickD,joint,waste].every(finite)||length<=0||height<=0||openings<0||openings>length*height||brickL<=0||brickH<=0||joint<0||joint>=brickL||joint>=brickH||waste<0||waste>100||wallDepth<0||brickD<0||((wallDepth>0)!==(brickD>0))) throw new RangeError('Invalid wall dimensions');
     const netArea=length*height-openings;
     const moduleArea=(brickL+joint)*(brickH+joint);
     const theoreticalBricks=netArea/moduleArea;
@@ -62,18 +62,19 @@
     return {count,baseCount,sharedBoundaryDeducted:sharedBoundaryAlreadyCounted,actualSpacingCm:baseCount>1?regionLengthM/(baseCount-1)*100:0};
   }
   function cutPlan(cutLengthsM,stockLengthM=12){
-    if(!Array.isArray(cutLengthsM)||cutLengthsM.length>10000||!positive(stockLengthM)||cutLengthsM.some(x=>!positive(x)||x>stockLengthM+1e-9)) throw new RangeError('Invalid cutting list');
-    const sorted=cutLengthsM.slice().sort((a,b)=>b-a),bins=[];
+    const stock=Number(stockLengthM);
+    if(!Array.isArray(cutLengthsM)||cutLengthsM.length>10000||!positive(stock)||cutLengthsM.some(x=>!positive(x)||Number(x)>stock+1e-9)) throw new RangeError('Invalid cutting list');
+    const sorted=cutLengthsM.map(Number).sort((a,b)=>b-a),bins=[];
     for(const cut of sorted){
       let best=-1,bestRemainder=Infinity;
       for(let i=0;i<bins.length;i++){
-        const rem=stockLengthM-bins[i].used;
+        const rem=stock-bins[i].used;
         if(rem>=cut-1e-9&&rem-cut<bestRemainder){best=i;bestRemainder=rem-cut;}
       }
       if(best<0) bins.push({used:cut}); else bins[best].used+=cut;
     }
-    const offcuts=bins.map(x=>Math.max(0,stockLengthM-x.used)).filter(x=>x>1e-6);
-    return {bars:bins.length,requiredM:sorted.reduce((a,b)=>a+b,0),offcutsM:offcuts,offcutTotalM:offcuts.reduce((a,b)=>a+b,0),barLoadsM:bins.map(x=>x.used),utilization:bins.length?sorted.reduce((a,b)=>a+b,0)/(bins.length*stockLengthM):0};
+    const offcuts=bins.map(x=>Math.max(0,stock-x.used)).filter(x=>x>1e-6);
+    return {bars:bins.length,requiredM:sorted.reduce((a,b)=>a+b,0),offcutsM:offcuts,offcutTotalM:offcuts.reduce((a,b)=>a+b,0),barLoadsM:bins.map(x=>x.used),utilization:bins.length?sorted.reduce((a,b)=>a+b,0)/(bins.length*stock):0};
   }
   function finishTakeoff(v){
     const {area,tileL=0,tileW=0,waste=0,coats=0,coverage=0,plasterThickness=0}=v;
