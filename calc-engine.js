@@ -67,6 +67,23 @@
     if(count>10000) throw new RangeError('Too many ties in zone');
     return {count,baseCount,sharedBoundaryDeducted:sharedBoundaryAlreadyCounted,actualSpacingCm:baseCount>1?regionLengthM/(baseCount-1)*100:0};
   }
+  function foundationGridTakeoff(lengthM,widthM,count,options={}) {
+    const {diameterX=12,diameterY=12,spacingXcm,spacingYcm,deductionCm=5,bendLengthCm=20,stockLengthM=12}=options;
+    const allowed=[6,8,10,12,14,16,18,20,22,25,28,32];
+    if (![lengthM,widthM,count,diameterX,diameterY,spacingXcm,spacingYcm,deductionCm,bendLengthCm,stockLengthM].every(finite) || lengthM<=0 || widthM<=0 || !Number.isInteger(count) || count<1 || count>10000 || !allowed.includes(Number(diameterX)) || !allowed.includes(Number(diameterY)) || spacingXcm<=0 || spacingYcm<=0 || deductionCm<0 || deductionCm>=Math.min(lengthM,widthM)*100 || bendLengthCm<0 || stockLengthM!==12) throw new RangeError('Invalid foundation reinforcement inputs');
+    const deductionM=deductionCm/100, bendM=bendLengthCm/100;
+    const make=(direction,runM,distributionM,diameter,spacingCm)=>{
+      const clearRun=runM-deductionM, clearDistribution=distributionM-deductionM;
+      if(clearRun<=0 || clearDistribution<=0) throw new RangeError('Invalid foundation clear dimensions');
+      const qty=Math.ceil(clearDistribution/(spacingCm/100)-1e-9)+1;
+      if(!Number.isSafeInteger(qty) || qty<2 || qty>10000) throw new RangeError('Invalid foundation bar count');
+      const actualSpacingCm=clearDistribution/(qty-1)*100, baseLength=clearRun, length=baseLength+2*bendM;
+      if(length>stockLengthM+1e-9) throw new RangeError('Foundation bar cut exceeds 12 m');
+      return {kind:direction,direction,diameter:Number(diameter),qty,length,baseLength,lapLength:0,anchorageLength:0,hookLength:2*bendM,spacing:spacingCm,actualSpacing:actualSpacingCm,regionLength:clearDistribution,sharedBoundary:false,bendEachEndCm:bendLengthCm,deductionCm};
+    };
+    const bars=[make('gridX',lengthM,widthM,diameterX,spacingXcm),make('gridY',widthM,lengthM,diameterY,spacingYcm)];
+    return {bars,count,totalPieces:bars.reduce((sum,row)=>sum+row.qty*count,0),totalLengthM:bars.reduce((sum,row)=>sum+row.qty*row.length*count,0)};
+  }
   function cutPlan(cutLengthsM,stockLengthM=12){
     const stock=Number(stockLengthM);
     if(!Array.isArray(cutLengthsM)||cutLengthsM.length>10000||!positive(stock)||cutLengthsM.some(x=>!positive(x)||Number(x)>stock+1e-9)) throw new RangeError('Invalid cutting list');
@@ -148,5 +165,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,foundationGridTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
