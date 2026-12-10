@@ -32,6 +32,9 @@ assert.ok(!app.includes("L’cadre")&&!app.includes("d’cadres"),'French Cadre 
 assert.ok(app.includes('volume calculé est celui d’un prisme rectangulaire')||app.includes('الحجم المحسوب متوازي مستطيلات فقط'),'foundation takeoff must disclose its rectangular-prism limitation');
 assert.ok(app.includes('ما يتحققش من مقاومة القص أو التثبيت أو أطوال التراكب حسب الكود'),'beam and column takeoff must disclose missing structural checks');
 assert.ok(app.includes('الحساب الآلي للكادر المستطيل الواحد فقط'),'Cadre calculator must disclose its single-rectangle geometry limit');
+assert.ok(app.includes('spacing.hidden=!tie'),'tie spacing input must be hidden for ordinary longitudinal bars');
+assert.ok(app.includes("const concreteBase=tool==='beam'?vals.length*vals.width*vals.height*multiplier:tool==='column'?vals.height*vals.width*vals.depth*multiplier"),'beam and column concrete quantities must multiply section volume by element length/height and count exactly once');
+assert.ok(app.includes('const len=r.qty*r.length*multiplier'),'reinforcement pieces must multiply per-element quantity by element count exactly once');
 
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
 const defaultsStart=app.indexOf('const fieldDefaults={');
