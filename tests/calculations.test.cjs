@@ -28,6 +28,13 @@ assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focu
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+assert.ok(app.includes("tieBar:\"الكادرات\""),'Arabic reinforcement UI must call ties Kader');
+assert.ok(app.includes("tieRegionLength:'طول منطقة الكادرات (م)'"),'Arabic tie-zone label must use Kader');
+assert.ok(app.includes("tieSpacing:'المسافة القصوى بين الكادرات (سم)'"),'Arabic spacing label must use Kader');
+assert.ok(app.includes("tieCover:'غطاء الكادر (سم)'"),'Arabic cover label must use Kader');
+assert.ok(app.includes("tieBar:'Cadres'"),'French reinforcement UI must use Cadre');
+assert.ok(!app.includes('الكانات')&&!app.includes('كانات')&&!app.includes('الكانة')&&!app.includes('كانة'),'legacy Arabic tie terminology must not remain in the UI');
+
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
 const defaultsStart=app.indexOf('const fieldDefaults={');
 const specsStart=app.indexOf('const specs={');
