@@ -15,7 +15,7 @@ assert.ok(css.includes('.fields>.field{'),'calculator input fields must have con
 assert.equal([...page.matchAll(/data-stage="[^"]+"/g)].length,7,'home page must have seven ordered construction stages');
 const toolButtons=[...page.matchAll(/<button class="tool[^"]*" data-tool="([^"]+)"/g)];
 assert.equal(toolButtons.length,14,'all fourteen calculator tools must be visible in the grouped home page');
-assert.equal(new Set(toolButtons.map(x=>x[1])).size,13,'calculator tool IDs must be unique');
+assert.equal(new Set(toolButtons.map(x=>x[1])).size,14,'calculator tool IDs must be unique');
 assert.equal([...page.matchAll(/<span class="tool-icon"><svg/g)].length,14,'each calculator tool must have a dedicated icon');
 assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g)].length,14,'decorative tool icons must be hidden from assistive technology');
 
