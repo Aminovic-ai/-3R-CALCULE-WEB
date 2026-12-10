@@ -106,6 +106,30 @@
     const reusedCuts=oldBins.reduce((sum,x)=>sum+x.used,0);
     return {newBars:newBins.length,reusedOffcutCount:oldBins.filter(x=>x.used>0).length,reusedLengthM:reusedCuts,remainingOffcutsM:[...remainingOld,...produced].sort((a,b)=>b-a),producedOffcutsM:produced,requiredM:sorted.reduce((a,b)=>a+b,0)};
   }
+  function allocateProjectRebar(rows,count=1,availableOffcutsByDiameter={}){
+    if(!Array.isArray(rows)||rows.length<1||!Number.isInteger(count)||count<1||count>10000||!availableOffcutsByDiameter||typeof availableOffcutsByDiameter!=='object'||Array.isArray(availableOffcutsByDiameter)) throw new RangeError('Invalid project reinforcement allocation');
+    const byDiameter={},nextStock={...availableOffcutsByDiameter};
+    let totalPieces=0;
+    for(const row of rows){
+      const diameter=Number(row?.diameter),quantity=Number(row?.qty),length=Number(row?.length);
+      const pieces=quantity*count;
+      if(!positive(diameter)||!Number.isSafeInteger(quantity)||quantity<1||!positive(length)||length>12+1e-9||!Number.isSafeInteger(pieces)||pieces<1) throw new RangeError('Invalid project reinforcement row');
+      totalPieces+=pieces;
+      if(!Number.isSafeInteger(totalPieces)||totalPieces>10000) throw new RangeError('Too many project reinforcement pieces');
+      const key=String(diameter);
+      if(!byDiameter[key])byDiameter[key]=[];
+      for(let i=0;i<pieces;i++)byDiameter[key].push(length);
+    }
+    const allocations=[];
+    for(const [diameter,cuts] of Object.entries(byDiameter)){
+      const previous=nextStock[diameter]??[];
+      if(!Array.isArray(previous))throw new RangeError('Invalid diameter offcut stock');
+      const plan=allocateProjectCuts(cuts,12,previous);
+      nextStock[diameter]=plan.remainingOffcutsM;
+      allocations.push({diameter:Number(diameter),pieces:cuts.length,requiredM:plan.requiredM,newBars:plan.newBars,reusedOffcutCount:plan.reusedOffcutCount,reusedLengthM:plan.reusedLengthM,producedOffcutsM:plan.producedOffcutsM,remainingOffcutsM:plan.remainingOffcutsM});
+    }
+    return {stockByDiameter:nextStock,allocations};
+  }
   function finishTakeoff(v){
     const {area,tileL=0,tileW=0,waste=0,coats=0,coverage=0,plasterThickness=0}=v;
     if(![area,tileL,tileW,waste,coats,coverage,plasterThickness].every(finite)||area<0||waste<0||waste>100||coats<0||!Number.isInteger(coats)||plasterThickness<0||(tileL>0)!==(tileW>0)||(coats>0&&!positive(coverage))) throw new RangeError('Invalid finish inputs');
@@ -123,5 +147,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
