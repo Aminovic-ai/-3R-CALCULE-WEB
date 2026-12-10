@@ -116,3 +116,39 @@ footer{background:#fff}
  .tool-group-grid .tool{min-height:112px}
  .project{align-items:flex-start}
 }
+
+
+/* Calculator workspace: clear input, reinforcement and pricing hierarchy */
+.workspace-card{padding:clamp(16px,3vw,26px)}
+.workspace-card .workspace-nav{margin-bottom:14px}
+.workspace-card .section-head{padding-bottom:13px;border-bottom:1px solid #e8eef5}
+.fields{align-items:start;gap:13px}
+.fields>.field{padding:10px 11px;border:1px solid #e5ecf4;border-radius:12px;background:#fff;min-width:0}
+.fields>.field label{display:block;margin-bottom:6px;color:#405875;font-size:12px;font-weight:800;line-height:1.55}
+.fields>.field input,.fields>.field select{width:100%;min-height:43px;border:1px solid #d6e1ed;border-radius:9px;padding:9px 10px;background:#fbfdff;color:#17385e;font:inherit}
+.fields>.field input:focus,.fields>.field select:focus{outline:2px solid #9fc5ed;outline-offset:1px}
+.rebar-editor{grid-column:1/-1;margin-top:4px;padding:15px;border:1px solid #d9e5f2;border-radius:16px;background:linear-gradient(145deg,#f5f9ff,#fff)}
+.rebar-editor>b{display:block;color:#12345c;font-size:15px}
+.rebar-editor>p{margin:6px 0;color:#647991;font-size:11px;line-height:1.7}
+.rebar-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;padding:13px;border:1px solid #e0e8f2;border-radius:13px;background:#fff;box-shadow:0 4px 12px rgba(13,42,78,.035)}
+.rebar-row .field{min-width:0}
+.rebar-row .field label{display:block;margin-bottom:5px;color:#50657e;font-size:11px;font-weight:800;line-height:1.5}
+.rebar-row input,.rebar-row select{width:100%;min-width:0;min-height:40px;border:1px solid #d9e3ee;border-radius:9px;padding:8px;background:#fbfdff;font:inherit}
+.rebar-row output{display:block;min-height:40px;padding:8px 10px;border-radius:9px;background:#edf5ff;color:#174f91;font-weight:900;direction:ltr;text-align:center}
+.rebar-row .remove-bar{align-self:end;min-height:39px;border:1px solid #efd4d4;border-radius:9px;background:#fff7f7;color:#a33d3d;font-weight:800}
+.price-panel{box-shadow:0 6px 18px rgba(13,42,78,.04)}
+.price-panel-head{font-size:14px}
+.result{margin-top:16px;padding:17px;border-radius:15px;gap:12px}
+#result{display:block;direction:ltr;text-align:start;unicode-bidi:plaintext}
+.note{padding:12px 14px;border-inline-start:3px solid #d7b45c;border-radius:10px;background:#fffaf0;color:#6f5b31;font-size:11px;line-height:1.8}
+.save-calc{width:100%;min-height:46px;margin-top:12px;border-radius:12px;font-weight:900}
+@media(max-width:650px){
+ .workspace-card{padding:14px}
+ .fields{grid-template-columns:1fr;gap:9px}
+ .fields>.field{padding:9px 10px}
+ .rebar-editor{padding:11px}
+ .rebar-row{grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+ .rebar-row .field label{font-size:10px}
+ .rebar-row input,.rebar-row select{font-size:13px}
+}
+@media(max-width:360px){.rebar-row{grid-template-columns:1fr}}
