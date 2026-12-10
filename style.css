@@ -88,3 +88,31 @@ footer{background:#fff}
  .result-hint{max-width:100%;width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Clear stage navigation and consistent construction workflow layout */
+.stage-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 11px;margin:-2px 0 13px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.stage-nav a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border:1px solid #dce6f1;border-radius:999px;background:#fff;color:#315777;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap;scroll-snap-align:start;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.stage-nav a:before{content:"";width:7px;height:7px;margin-inline-end:7px;border-radius:50%;background:#7ca5ca}
+.stage-nav a[href="#stage-foundation"]:before{background:#c59b45}
+.stage-nav a[href="#stage-structure"]:before{background:#3976ad}
+.stage-nav a[href="#stage-masonry"]:before{background:#a87958}
+.stage-nav a[href="#stage-technical"]:before{background:#3b9a9b}
+.stage-nav a[href="#stage-finishing"]:before{background:#8a7db8}
+.stage-nav a[href="#stage-management"]:before{background:#b48a35}
+.stage-nav a:hover,.stage-nav a:focus-visible{background:#edf5ff;border-color:#8eb5d8;outline:2px solid #8eb5d8;outline-offset:2px}
+.tool-group{scroll-margin-top:16px}
+.tool-group-head{padding-bottom:9px;border-bottom:1px solid #edf1f6}
+.tool-group-grid .tool{width:100%;min-width:0;min-height:126px}
+.tool-group .tool small{max-width:100%;overflow-wrap:anywhere}
+.fields>.field{min-width:0}
+.fields input,.fields select{min-width:0}
+.project>div:first-child{min-width:0;overflow-wrap:anywhere}
+.project-actions{flex-shrink:0}
+@media(max-width:650px){
+ .stage-nav{margin-inline:-2px;padding-inline:2px}
+ .stage-nav a{min-height:34px;padding:6px 10px;font-size:10px}
+ .tool-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tool-group-grid .tool{min-height:112px}
+ .project{align-items:flex-start}
+}
