@@ -28,6 +28,8 @@ assert.ok(app.includes("tieSpacing:'المسافة القصوى بين الكا�
 assert.ok(app.includes("tieCover:'غطاء الكادر (سم)'"),'Arabic cover label must use Kader');
 assert.ok(app.includes("tieBar:'Cadres'"),'French reinforcement UI must use Cadre');
 assert.ok(!app.includes('الكانات')&&!app.includes('كانات')&&!app.includes('الكانة')&&!app.includes('كانة'),'legacy Arabic tie terminology must not remain in the UI');
+assert.ok(!app.includes("L’cadre")&&!app.includes("d’cadres"),'French Cadre labels must use correct grammar');
+assert.ok(app.includes('volume calculé est celui d’un prisme rectangulaire')||app.includes('الحجم المحسوب متوازي مستطيلات فقط'),'foundation takeoff must disclose its rectangular-prism limitation');
 
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
 const defaultsStart=app.indexOf('const fieldDefaults={');
