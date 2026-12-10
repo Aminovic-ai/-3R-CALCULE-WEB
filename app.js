@@ -160,23 +160,9 @@ function createProject(){const name=prompt(t('nameProject'));if(!name||!name.tri
 function allocateSavedRebar(p,record){
  const rows=record.vals.reinforcementRows||[];
  if(!rows.length)return null;
- const currentStock=p.rebarOffcutsByDiameter||{},nextStock={...currentStock};
- const multiplier=Number(record.vals.count||1),allocations=[];
- const byDia={};
- for(const row of rows){
-  const pieces=Number(row.qty)*multiplier;
-  if(!Number.isSafeInteger(pieces)||pieces<1||pieces>10000)throw new Error('Invalid reinforcement piece count');
-  const key=String(row.diameter);
-  (byDia[key]||(byDia[key]=[])).push(...Array.from({length:pieces},()=>Number(row.length)));
- }
- for(const [diameter,cuts] of Object.entries(byDia)){
-  const previous=currentStock[diameter]||[];
-  const plan=CalcEngine.allocateProjectCuts(cuts,12,previous);
-  nextStock[diameter]=plan.remainingOffcutsM;
-  allocations.push({diameter:Number(diameter),pieces:cuts.length,requiredM:plan.requiredM,newBars:plan.newBars,reusedOffcutCount:plan.reusedOffcutCount,reusedLengthM:plan.reusedLengthM,producedOffcutsM:plan.producedOffcutsM,remainingOffcutsM:plan.remainingOffcutsM});
- }
- p.rebarOffcutsByDiameter=nextStock;
- return allocations;
+ const allocation=CalcEngine.allocateProjectRebar(rows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{});
+ p.rebarOffcutsByDiameter=allocation.stockByDiameter;
+ return allocation.allocations;
 }
 function projectOffcutSummary(p){
  const stock=p.rebarOffcutsByDiameter||{};
