@@ -26,7 +26,7 @@
     if(![width,rise,going,steps,waist,landing,count].every(finite)||width<=0||rise<=0||going<=0||waist<=0||steps<1||!Number.isInteger(steps)||landing<0||count<1||!Number.isInteger(count)) throw new RangeError('Invalid stair dimensions');
     const run=going*steps, slope=Math.hypot(rise,run);
     const waistVolume=width*slope*waist;
-    const stepsVolume=width*run*rise/2;
+    const stepsVolume=width*going*rise/2;
     const landingVolume=width*landing*waist;
     return {volume:(waistVolume+stepsVolume+landingVolume)*count,waistVolume:waistVolume*count,stepsVolume:stepsVolume*count,landingVolume:landingVolume*count};
   }
