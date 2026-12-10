@@ -58,7 +58,7 @@ function calculateCost(kind,out){
   }
  }
  for(const d of defs){
-  const quantity=Number(out[d[2]]);
+  const quantity=Number(kind==='foundations'&&d[0]==='concrete'?(out.extra2Label==='concreteVolume'?out.extra2:out.main):out[d[2]]);
   if(!Number.isFinite(quantity)||quantity<=0)continue;
   required++;
   const raw=$('#price-'+d[0])?.value??'';
