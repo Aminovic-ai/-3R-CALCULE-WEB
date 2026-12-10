@@ -6,6 +6,13 @@ new Function(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8'));
 new Function(fs.readFileSync(path.join(__dirname,'../calc-engine.js'),'utf8'));
 const page=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 assert.ok(page.indexOf('calc-engine.js')<page.indexOf('app.js'),'calculation engine must load before app');
+assert.equal([...page.matchAll(/data-stage="[^"]+"/g)].length,7,'home page must have seven ordered construction stages');
+const toolButtons=[...page.matchAll(/<button class="tool[^"]*" data-tool="([^"]+)"/g)];
+assert.equal(toolButtons.length,13,'all thirteen calculator tools must be visible in the grouped home page');
+assert.equal(new Set(toolButtons.map(x=>x[1])).size,13,'calculator tool IDs must be unique');
+assert.equal([...page.matchAll(/<span class="tool-icon"><svg/g)].length,13,'each calculator tool must have a dedicated icon');
+assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g)].length,13,'decorative tool icons must be hidden from assistive technology');
+
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
