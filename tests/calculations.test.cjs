@@ -38,6 +38,7 @@ assert.ok(app.includes("let wasTie=kind.value==='tie'" )&&app.includes("qty.valu
 assert.ok(app.includes("const concreteBase=tool==='beam'?vals.length*vals.width*vals.height*multiplier:tool==='column'?vals.height*vals.width*vals.depth*multiplier"),'beam and column concrete quantities must multiply section volume by element length/height and count exactly once');
 assert.ok(app.includes('const len=r.qty*r.length*multiplier'),'reinforcement pieces must multiply per-element quantity by element count exactly once');
 assert.ok(app.includes('allocateSavedRebar(p,record)')&&app.includes('rebarOffcutsByDiameter'),'saved project calculations must persist rebar remnants by diameter');
+assert.ok(app.includes('CalcEngine.allocateProjectRebar(rows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{})'),'saved reinforcement must use the validated atomic multi-diameter allocator');
 assert.ok(app.includes('projectAllocation:true')&&app.includes('!out.projectAllocation'),'project stock reuse must price only newly purchased commercial bars, including when no new bar is needed');
 assert.ok(app.includes('projectOffcutSummary(p)'),'saved projects must show remaining rebar stock');
 
@@ -76,6 +77,16 @@ const ties2=C.countTies(1.25,15);
 assert.equal(ties2.count,10); assert.ok(ties2.actualSpacingCm<=15);
 const plan=C.cutPlan([7,5,4,4],12);
 assert.equal(plan.bars,2); near(plan.requiredM,20); near(plan.offcutTotalM,4);assert.deepEqual(plan.barLoadsM,[12,8]);const stringPlan=C.cutPlan(['7','5','4','4'],'12');near(stringPlan.requiredM,20);assert.equal(stringPlan.bars,2);
+const multiDia=C.allocateProjectRebar([{diameter:12,qty:1,length:5},{diameter:10,qty:1,length:4}],2,{'12':[6],'10':[4,4]});
+assert.equal(multiDia.allocations.length,2);
+const dia12=multiDia.allocations.find(x=>x.diameter===12),dia10=multiDia.allocations.find(x=>x.diameter===10);
+assert.equal(dia12.pieces,2);assert.equal(dia12.reusedOffcutCount,1);assert.equal(dia12.newBars,1);near(dia12.reusedLengthM,5);
+assert.equal(dia10.pieces,2);assert.equal(dia10.reusedOffcutCount,2);assert.equal(dia10.newBars,0);near(dia10.reusedLengthM,8);
+assert.deepEqual(multiDia.stockByDiameter['10'],[]);assert.deepEqual(multiDia.stockByDiameter['12'],[7,1]);
+const originalStock={'12':[6],'10':[4,4]};
+assert.throws(()=>C.allocateProjectRebar([{diameter:12,qty:1,length:5},{diameter:10,qty:1,length:13}],2,originalStock));
+assert.deepEqual(originalStock,{'12':[6],'10':[4,4]},'failed multi-diameter allocation must not mutate project stock');
+assert.throws(()=>C.allocateProjectRebar([{diameter:12,qty:6000,length:1}],2,{}),'total piece count must be bounded');
 const projectCuts=C.allocateProjectCuts([5,4,4],12,[6,3]);
 assert.equal(projectCuts.newBars,1);
 assert.equal(projectCuts.reusedOffcutCount,1);
