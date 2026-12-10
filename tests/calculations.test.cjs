@@ -53,6 +53,7 @@ for(const id of toolIds){
 }
 assert.ok(app.includes("voile:['length','height','width','count','voileOpenings','concreteWaste']"),'voile must have dedicated geometric inputs');
 assert.ok(app.includes('noteVoile'),'voile calculation limitations must be disclosed');
+assert.ok(app.includes('مساحة الفتحات في الفوال الواحد')&&app.includes('Surface des ouvertures par voile'),'voile openings input must be defined per repeated wall, matching quantity multiplication');
 assert.ok(app.includes('function breakdownText('),'every calculator must provide a visible calculation breakdown');
 assert.ok(app.includes("const concrete=['foundations','voile'].includes(tool)?concreteBase*(1+vals.concreteWaste/100):concreteBase"),'foundation and voile concrete waste must be included with reinforcement');
 const C=require('../calc-engine.js');
