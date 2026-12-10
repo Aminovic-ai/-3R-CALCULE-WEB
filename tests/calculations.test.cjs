@@ -61,7 +61,7 @@ const plan=C.cutPlan([7,5,4,4],12);
 assert.equal(plan.bars,2); near(plan.requiredM,20); near(plan.offcutTotalM,4);assert.deepEqual(plan.barLoadsM,[12,8]);const stringPlan=C.cutPlan(['7','5','4','4'],'12');near(stringPlan.requiredM,20);assert.equal(stringPlan.bars,2);
 const finish=C.finishTakeoff({area:10,tileL:.5,tileW:.5,waste:10,coats:2,coverage:8,plasterThickness:1.5});
 assert.equal(finish.tiles,44); near(finish.paintLitres,2.5); near(finish.plasterM3,.15);
-near(C.laborCost(2,500,3),3000);const drainage=C.drainageTakeoff(20,2,10);near(drainage.totalLength,22);near(drainage.dropM,.4);const networks=C.networkTakeoff(30,40,5);near(networks.pipeM,31.5);near(networks.cableM,42);
+near(C.laborCost(2,500,3),3000);const drainage=C.drainageTakeoff(20,2,10);near(drainage.totalLength,22);near(drainage.dropM,.4);const networks=C.networkTakeoff(30,40,5);near(networks.pipeM,31.5);near(networks.cableM,42);assert.throws(()=>C.drainageTakeoff(0,2,0));assert.throws(()=>C.drainageTakeoff(20,0,0));assert.throws(()=>C.networkTakeoff(0,0,0));
 assert.throws(()=>C.wallTakeoff({length:2,height:2,openings:5,brickL:.3,brickH:.2}));
 assert.throws(()=>C.cutPlan([13],12));assert.throws(()=>C.cutPlan(Array(10001).fill(1),12));assert.throws(()=>C.prismVolume(2,3,.2,1.5));assert.throws(()=>C.stairTakeoff({width:1,rise:2,going:.3,steps:8,waist:.15,count:1.5}));assert.throws(()=>C.finishTakeoff({area:5,coats:1.5,coverage:8}));
 const costFn=app.slice(app.indexOf('function calculateCost('),app.indexOf('\nfunction stageOptions'));
