@@ -12,6 +12,12 @@ assert.ok(css.includes('.rebar-row{'),'each reinforcement row must be visually g
 assert.ok(css.includes('.price-panel{'),'unit prices must be visually separated from quantities');
 assert.ok(css.includes('@media(max-width:650px){\\n .workspace-card'),'calculator workspace must have a mobile layout');
 assert.ok(css.includes('.fields>.field{'),'calculator input fields must have consistent visual grouping');
+assert.ok(app.includes("tieBar:\"الكادرات\""),'Arabic reinforcement UI must call ties Kader');
+assert.ok(app.includes("tieRegionLength:'طول منطقة الكادرات (م)'"),'Arabic tie-zone label must use Kader');
+assert.ok(app.includes("tieSpacing:'المسافة القصوى بين الكادرات (سم)'"),'Arabic spacing label must use Kader');
+assert.ok(app.includes("tieCover:'غطاء الكادر (سم)'"),'Arabic cover label must use Kader');
+assert.ok(app.includes("tieBar:\"Cadres\""),'French reinforcement UI must use Cadre');
+assert.ok(!app.includes('الكانات')&&!app.includes('كانات')&&!app.includes('الكانة')&&!app.includes('كانة'),'legacy Arabic tie terminology must not remain in the UI');
 assert.equal([...page.matchAll(/data-stage="[^"]+"/g)].length,7,'home page must have seven ordered construction stages');
 const toolButtons=[...page.matchAll(/<button class="tool[^"]*" data-tool="([^"]+)"/g)];
 assert.equal(toolButtons.length,13,'all thirteen calculator tools must be visible in the grouped home page');
