@@ -160,7 +160,7 @@ function createProject(){const name=prompt(t('nameProject'));if(!name||!name.tri
 function allocateSavedRebar(p,record){
  const rows=record.vals.reinforcementRows||[];
  if(!rows.length)return null;
- p.rebarOffcutsByDiameter=p.rebarOffcutsByDiameter||{};
+ const currentStock=p.rebarOffcutsByDiameter||{},nextStock={...currentStock};
  const multiplier=Number(record.vals.count||1),allocations=[];
  const byDia={};
  for(const row of rows){
@@ -170,16 +170,17 @@ function allocateSavedRebar(p,record){
   (byDia[key]||(byDia[key]=[])).push(...Array.from({length:pieces},()=>Number(row.length)));
  }
  for(const [diameter,cuts] of Object.entries(byDia)){
-  const previous=p.rebarOffcutsByDiameter[diameter]||[];
+  const previous=currentStock[diameter]||[];
   const plan=CalcEngine.allocateProjectCuts(cuts,12,previous);
-  p.rebarOffcutsByDiameter[diameter]=plan.remainingOffcutsM;
+  nextStock[diameter]=plan.remainingOffcutsM;
   allocations.push({diameter:Number(diameter),pieces:cuts.length,requiredM:plan.requiredM,newBars:plan.newBars,reusedOffcutCount:plan.reusedOffcutCount,reusedLengthM:plan.reusedLengthM,producedOffcutsM:plan.producedOffcutsM,remainingOffcutsM:plan.remainingOffcutsM});
  }
+ p.rebarOffcutsByDiameter=nextStock;
  return allocations;
 }
 function projectOffcutSummary(p){
  const stock=p.rebarOffcutsByDiameter||{};
- return Object.entries(stock).filter(([,pieces])=>Array.isArray(pieces)&&pieces.length).sort((a,b)=>Number(a[0])-Number(b[0])).map(([dia,pieces])=>'Ø'+dia+': '+pieces.map(x=>fmt(x)+'m').join('، ')).join(' · ');
+ return Object.entries(stock).filter(([,pieces])=>Array.isArray(pieces)&&pieces.length).sort((a,b)=>Number(a[0])-Number(b[0])).map(([dia,pieces])=>'Ø'+dia+': '+pieces.map(x=>fmt(x)+'m').join(lang==='ar'?'، ':' / ')).join(' · ');
 }
 function saveCalc(){
  if(!last){alert(t('saveFirst'));return}
@@ -203,7 +204,7 @@ function saveCalc(){
  }
  const o=record.out;
  const extras=[o.extra!==undefined?t(o.extraLabel)+': '+fmt(o.extra)+' '+t(o.extraUnit):'',o.extra2!==undefined?t(o.extra2Label)+': '+fmt(o.extra2)+' '+t(o.extra2Unit):'',o.layout||''].filter(Boolean).join(' · ');
- const stockDetails=allocations?.map(x=>'Ø'+x.diameter+': '+x.newBars+' '+t('bars')+' جديد، '+x.reusedOffcutCount+' بقايا مستعملة، '+(x.producedOffcutsM.length?x.producedOffcutsM.map(v=>fmt(v)+'m').join(' / '):'—')).join(' · ')||'';
+ const stockDetails=allocations?.map(x=>lang==='ar'?'Ø'+x.diameter+': '+x.newBars+' قضيب جديد، '+x.reusedOffcutCount+' بقايا مستعملة، بقايا جديدة: '+(x.producedOffcutsM.length?x.producedOffcutsM.map(v=>fmt(v)+'m').join(' / '):'—'):'Ø'+x.diameter+': '+x.newBars+' barres neuves, '+x.reusedOffcutCount+' chutes réutilisées, nouvelles chutes: '+(x.producedOffcutsM.length?x.producedOffcutsM.map(v=>fmt(v)+'m').join(' / '):'—')).join(' · ')||'';
  p.items.unshift({tool:record.tool,stage:record.vals.elementStage||null,result:fmt(o.main)+' '+t(o.unit),extras:[extras,stockDetails].filter(Boolean).join(' · '),date:new Date().toISOString(),details:record.vals,cost:record.cost||null,rebarAllocation:allocations,summary:{costDA:record.cost?.total||0,weightKg:o.label==='rebarWeight'?o.main:0,concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(o.label==='volume'?o.main:0),steelLengthM:o.extraLabel==='rebarLength'?o.extra:0}});
  save();alert(t('savedMsg'));
 }
