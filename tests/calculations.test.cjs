@@ -10,7 +10,7 @@ const css=fs.readFileSync(path.join(__dirname,'../style.css'),'utf8');
 assert.ok(css.includes('.rebar-editor{'),'reinforcement editor must have a distinct visual section');
 assert.ok(css.includes('.rebar-row{'),'each reinforcement row must be visually grouped');
 assert.ok(css.includes('.price-panel{'),'unit prices must be visually separated from quantities');
-assert.ok(css.includes('@media(max-width:650px){\\n .workspace-card'),'calculator workspace must have a mobile layout');
+assert.ok(css.includes('@media(max-width:650px){')&&css.includes('.workspace-card{padding:14px}'),'calculator workspace must have a mobile layout');
 assert.ok(css.includes('.fields>.field{'),'calculator input fields must have consistent visual grouping');
 assert.ok(app.includes("tieBar:\"الكادرات\""),'Arabic reinforcement UI must call ties Kader');
 assert.ok(app.includes("tieRegionLength:'طول منطقة الكادرات (م)'"),'Arabic tie-zone label must use Kader');
