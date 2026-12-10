@@ -82,11 +82,11 @@
     return {tiles:tileL>0?Math.ceil(area*(1+waste/100)/(tileL*tileW)):0,paintLitres:coverage>0?area*coats/coverage:0,plasterM3:area*plasterThickness/100};
   }
   function drainageTakeoff(pipeLength,slopePercent,reservePercent=0){
-    if(![pipeLength,slopePercent,reservePercent].every(finite)||pipeLength<0||slopePercent<0||slopePercent>100||reservePercent<0||reservePercent>100) throw new RangeError('Invalid drainage inputs');
+    if(![pipeLength,slopePercent,reservePercent].every(finite)||pipeLength<=0||slopePercent<=0||slopePercent>100||reservePercent<0||reservePercent>100) throw new RangeError('Invalid drainage inputs');
     return {totalLength:pipeLength*(1+reservePercent/100),dropM:pipeLength*slopePercent/100};
   }
   function networkTakeoff(pipeLength,cableLength,reservePercent=0){
-    if(![pipeLength,cableLength,reservePercent].every(finite)||pipeLength<0||cableLength<0||reservePercent<0||reservePercent>100) throw new RangeError('Invalid network inputs');
+    if(![pipeLength,cableLength,reservePercent].every(finite)||pipeLength<0||cableLength<0||(pipeLength===0&&cableLength===0)||reservePercent<0||reservePercent>100) throw new RangeError('Invalid network inputs');
     return {pipeM:pipeLength*(1+reservePercent/100),cableM:cableLength*(1+reservePercent/100)};
   }
   function laborCost(workers,wage,days){
