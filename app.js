@@ -47,7 +47,7 @@ function calculateCost(kind,out){
  let total=0,entered=0,required=0,complete=true;
  if(['foundations','beam','column','voile'].includes(kind)){
   const plans=(out.stockByDiameter||[]).filter(p=>Number(p.bars)>0);
-  if(!plans.length&&Number(out.main)>0){required++;complete=false}
+  if(!plans.length&&Number(out.main)>0&&!out.projectAllocation){required++;complete=false}
   for(const p of plans){
    required++;
    const raw=$('#price-bar-'+p.diameter)?.value??'';
@@ -197,7 +197,7 @@ function saveCalc(){
  let allocations=null;
  try{allocations=allocateSavedRebar(p,record)}catch(error){alert(t('invalidBars'));return}
  if(allocations){
-  const adjusted={...record.out,stockByDiameter:allocations.map(x=>({diameter:x.diameter,bars:x.newBars}))};
+  const adjusted={...record.out,projectAllocation:true,stockByDiameter:allocations.map(x=>({diameter:x.diameter,bars:x.newBars}))};
   record.cost=calculateCost(record.tool,adjusted);
   record.out={...record.out,projectStockByDiameter:allocations};
  }
