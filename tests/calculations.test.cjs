@@ -33,6 +33,7 @@ assert.ok(app.includes('volume calculé est celui d’un prisme rectangulaire')|
 assert.ok(app.includes('ما يتحققش من مقاومة القص أو التثبيت أو أطوال التراكب حسب الكود'),'beam and column takeoff must disclose missing structural checks');
 assert.ok(app.includes('الحساب الآلي للكادر المستطيل الواحد فقط'),'Cadre calculator must disclose its single-rectangle geometry limit');
 assert.ok(app.includes('لا تترك امتداد الخطافات صفراً')&&app.includes('ne laissez pas les crochets à zéro'),'automatic tie cut length must require user-entered hook extensions in both languages');
+assert.ok(app.includes('r.autoCutLength>0&&r.coverCm>0&&r.hookExtensionsCm>0'),'automatic tie rows must reject zero hook extension at form validation');
 assert.ok(app.includes('لتجنب احتساب الخرسانة مرتين')&&app.includes('éviter les doubles comptages'),'beam and column takeoff must warn about concrete overlap double-counting');
 assert.ok(app.includes('spacing.hidden=!tie'),'tie spacing input must be hidden for ordinary longitudinal bars');
 assert.ok(app.includes("let wasTie=kind.value==='tie'" )&&app.includes("qty.value=isTie?'':String(tool==='foundations'?5:tool==='column'?4:2)"),'switching between cadre and longitudinal bar must reset quantity instead of reusing the auto-count');
@@ -72,10 +73,12 @@ const wall=C.wallTakeoff({length:5,height:3,openings:2,wallDepth:.2,brickL:.3,br
 near(wall.netArea,13);
 assert.equal(wall.bricks,210);
 near(wall.mortarVolume,13*.2-wall.theoreticalBricks*.3*.2*.1);assert.throws(()=>C.wallTakeoff({length:5,height:3,wallDepth:.08,brickL:.3,brickH:.2,brickD:.1,joint:.01}));assert.throws(()=>C.wallTakeoff({length:5,height:3,wallDepth:-.2,brickL:.3,brickH:.2,brickD:-.1,joint:.01}));assert.throws(()=>C.wallTakeoff({length:5,height:3,wallDepth:.2,brickL:.3,brickH:.2,brickD:.1,joint:.2}));
-near(C.barMassKg(12,10),Math.PI*144/4*.00785*10);near(C.tieCutLength(.3,.5,3,8,24),1.568);assert.throws(()=>C.tieCutLength(.3,.5,3,8,0),'automatic tie cutting length must include a positive hook extension');
-near(C.tieCutLength(.3,.5,3,8,24),1.568);assert.throws(()=>C.tieCutLength(.1,.1,5,12,20));const ties=C.countTies(1.2,15);
+near(C.barMassKg(12,10),Math.PI*144/4*.00785*10);near(C.tieCutLength(.3,.5,3,8,24),1.568);assert.throws(()=>C.tieCutLength(.3,.5,3,8,0),'automatic tie cutting length must include a positive hook extension');assert.throws(()=>C.tieCutLength(.1,.1,5,12,20));const ties=C.countTies(1.2,15);
 assert.equal(ties.count,9); near(ties.actualSpacingCm,15);
 assert.throws(()=>C.countTies(10000,0.01),'tie count must be bounded');
+assert.throws(()=>C.countTies(1,15,1),'shared boundary flag must be boolean');
+const exactTies=C.countTies(1,20);assert.equal(exactTies.count,6);near(exactTies.actualSpacingCm,20);
+const exactShared=C.countTies(1,20,true);assert.equal(exactShared.count,5);near(exactShared.actualSpacingCm,20);
 const sharedTies=C.countTies(1.2,15,true);
 assert.equal(sharedTies.baseCount,9); assert.equal(sharedTies.count,8); near(sharedTies.actualSpacingCm,15);
 const ties2=C.countTies(1.25,15);
