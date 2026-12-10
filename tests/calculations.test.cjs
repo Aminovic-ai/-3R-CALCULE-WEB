@@ -44,4 +44,11 @@ assert.equal(finish.tiles,44); near(finish.paintLitres,2.5); near(finish.plaster
 near(C.laborCost(2,500,3),3000);const drainage=C.drainageTakeoff(20,2,10);near(drainage.totalLength,22);near(drainage.dropM,.4);const networks=C.networkTakeoff(30,40,5);near(networks.pipeM,31.5);near(networks.cableM,42);
 assert.throws(()=>C.wallTakeoff({length:2,height:2,openings:5,brickL:.3,brickH:.2}));
 assert.throws(()=>C.cutPlan([13],12));assert.throws(()=>C.cutPlan(Array(10001).fill(1),12));assert.throws(()=>C.prismVolume(2,3,.2,1.5));assert.throws(()=>C.stairTakeoff({width:1,rise:2,going:.3,steps:8,waist:.15,count:1.5}));assert.throws(()=>C.finishTakeoff({area:5,coats:1.5,coverage:8}));
+const costFn=app.slice(app.indexOf('function calculateCost('),app.indexOf('\nfunction stageOptions'));
+assert.ok(costFn.includes('if(!Number.isFinite(quantity)||quantity<=0)continue'),'zero or unavailable quantities must not require a unit price');
+assert.ok(costFn.includes("unit:'bars'"),'reinforcement must be costed by commercial bars');
+assert.ok(app.includes("price-bar-'+p.diameter"),'reinforcement prices must be separated by diameter');
+assert.ok(app.includes("t('projectCost')"),'saved projects must display total cost');
+assert.ok(app.includes("c.label+': '+fmt(c.quantity)+' × '+fmt(c.unitPrice)+' = '+fmt(c.amount)"),'saved project details must show cost line breakdown');
+assert.ok(!/foundations:\[\['concrete'[^\n]*priceSteel/.test(app),'foundation steel must not be priced by kilogram');
 console.log('3R-CALCULE calculation tests: PASS');
