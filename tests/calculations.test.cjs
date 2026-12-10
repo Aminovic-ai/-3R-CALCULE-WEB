@@ -14,10 +14,10 @@ assert.ok(css.includes('@media(max-width:650px){')&&css.includes('.workspace-car
 assert.ok(css.includes('.fields>.field{'),'calculator input fields must have consistent visual grouping');
 assert.equal([...page.matchAll(/data-stage="[^"]+"/g)].length,7,'home page must have seven ordered construction stages');
 const toolButtons=[...page.matchAll(/<button class="tool[^"]*" data-tool="([^"]+)"/g)];
-assert.equal(toolButtons.length,13,'all thirteen calculator tools must be visible in the grouped home page');
+assert.equal(toolButtons.length,14,'all fourteen calculator tools must be visible in the grouped home page');
 assert.equal(new Set(toolButtons.map(x=>x[1])).size,13,'calculator tool IDs must be unique');
-assert.equal([...page.matchAll(/<span class="tool-icon"><svg/g)].length,13,'each calculator tool must have a dedicated icon');
-assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g)].length,13,'decorative tool icons must be hidden from assistive technology');
+assert.equal([...page.matchAll(/<span class="tool-icon"><svg/g)].length,14,'each calculator tool must have a dedicated icon');
+assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g)].length,14,'decorative tool icons must be hidden from assistive technology');
 
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
@@ -43,11 +43,14 @@ for(const id of toolIds){
   assert.ok(defaultsBlock.includes(id+':['),'missing input fields for icon '+id);
   assert.ok(specsBlock.includes(id+':{'),'missing calculation for icon '+id);
 }
+assert.ok(app.includes("voile:['length','height','width','count','voileOpenings','concreteWaste']"),'voile must have dedicated geometric inputs');
+assert.ok(app.includes('noteVoile'),'voile calculation limitations must be disclosed');
 assert.ok(app.includes('function breakdownText('),'every calculator must provide a visible calculation breakdown');
 assert.ok(app.includes("tool==='foundations'?concreteBase*(1+vals.concreteWaste/100)"),'foundation concrete waste must be included with reinforcement');
 const C=require('../calc-engine.js');
 const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t, a+' != '+b);
 near(C.prismVolume(2,3,.2,4),4.8);const excavation=C.excavationTakeoff(2,3,1,2,3);near(excavation.excavationM3,12);near(excavation.backfillM3,9);const ribbed=C.ribbedSlabTakeoff(5,4,.25,.06,.12,10,1);near(ribbed.volume,5*4*.06+10*5*.12*(.25-.06));assert.throws(()=>C.ribbedSlabTakeoff(5,1,.25,.06,.12,10,1),'rib widths cannot exceed slab width');
+const voile=C.voileTakeoff(4,3,.2,2,1,5); near(voile.grossArea,12); near(voile.netArea,11); near(voile.netVolume,4.4); near(voile.concreteVolume,4.62); near(voile.wasteVolume,.22); assert.throws(()=>C.voileTakeoff(4,3,.2,1,12,0)); assert.throws(()=>C.voileTakeoff(4,3,.2,0,1,0)); assert.throws(()=>C.voileTakeoff(4,3,.2,1,1,101));
 const stair=C.stairTakeoff({width:1,rise:2.8,going:.28,steps:10,waist:.15,landing:1.2,count:1});
 near(stair.volume,1*Math.hypot(2.8,2.8)*.15+1*.28*2.8/2+1*1.2*.15);near(stair.waistVolume,Math.hypot(2.8,2.8)*.15);near(stair.stepsVolume,.28*2.8/2);near(stair.landingVolume,1.2*.15);assert.equal('formwork' in stair,false);
 const wall=C.wallTakeoff({length:5,height:3,openings:2,wallDepth:.2,brickL:.3,brickH:.2,brickD:.1,joint:.01,waste:5});
