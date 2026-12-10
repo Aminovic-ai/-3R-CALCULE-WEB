@@ -49,7 +49,7 @@ const C=require('../calc-engine.js');
 const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t, a+' != '+b);
 near(C.prismVolume(2,3,.2,4),4.8);const excavation=C.excavationTakeoff(2,3,1,2,3);near(excavation.excavationM3,12);near(excavation.backfillM3,9);const ribbed=C.ribbedSlabTakeoff(5,4,.25,.06,.12,10,1);near(ribbed.volume,5*4*.06+10*5*.12*(.25-.06));assert.throws(()=>C.ribbedSlabTakeoff(5,1,.25,.06,.12,10,1),'rib widths cannot exceed slab width');
 const stair=C.stairTakeoff({width:1,rise:2.8,going:.28,steps:10,waist:.15,landing:1.2,count:1});
-near(stair.volume,1*Math.hypot(2.8,2.8)*.15+1*2.8*2.8/2+1*1.2*.15);near(stair.waistVolume,Math.hypot(2.8,2.8)*.15);near(stair.stepsVolume,2.8*2.8/2);near(stair.landingVolume,1.2*.15);assert.equal('formwork' in stair,false);
+near(stair.volume,1*Math.hypot(2.8,2.8)*.15+1*.28*2.8/2+1*1.2*.15);near(stair.waistVolume,Math.hypot(2.8,2.8)*.15);near(stair.stepsVolume,.28*2.8/2);near(stair.landingVolume,1.2*.15);assert.equal('formwork' in stair,false);
 const wall=C.wallTakeoff({length:5,height:3,openings:2,wallDepth:.2,brickL:.3,brickH:.2,brickD:.1,joint:.01,waste:5});
 near(wall.netArea,13);
 assert.equal(wall.bricks,210);
