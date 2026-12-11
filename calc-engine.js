@@ -133,6 +133,12 @@
     const produced=newBins.map(x=>Number((stock-x.used).toFixed(6))).filter(x=>x>1e-6);
     const reusedCuts=oldBins.reduce((sum,x)=>sum+x.used,0);
     return {newBars:newBins.length,reusedOffcutCount:oldBins.filter(x=>x.used>0).length,reusedLengthM:reusedCuts,remainingOffcutsM:[...remainingOld,...produced].sort((a,b)=>b-a),producedOffcutsM:produced,requiredM:sorted.reduce((a,b)=>a+b,0)};
+  function summarizeOffcuts(offcutsM){
+    if(!Array.isArray(offcutsM)||offcutsM.some(x=>!positive(x)||Number(x)>=12)) throw new RangeError('Invalid offcut list');
+    const counts=new Map();
+    for(const value of offcutsM){const length=Number((Number(value)).toFixed(6));counts.set(length,(counts.get(length)||0)+1);}
+    return [...counts.entries()].map(([lengthM,count])=>({lengthM,count})).sort((a,b)=>b.lengthM-a.lengthM);
+  }
   }
   function allocateProjectRebar(rows,count=1,availableOffcutsByDiameter={}){
     if(!Array.isArray(rows)||rows.length<1||!Number.isInteger(count)||count<1||count>10000||!availableOffcutsByDiameter||typeof availableOffcutsByDiameter!=='object'||Array.isArray(availableOffcutsByDiameter)) throw new RangeError('Invalid project reinforcement allocation');
@@ -175,5 +181,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,foundationGridTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,foundationGridTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
