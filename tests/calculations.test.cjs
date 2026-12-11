@@ -136,7 +136,9 @@ assert.ok(app.includes("const sync=()=>{diaY.value=dia.value;spaceY.value=space.
 assert.ok(app.includes('coverDeductionCm')&&app.includes('bendLengthCm'),'foundation length deduction and bends must be explicit inputs');
 assert.ok(app.includes('lapLengthCm')&&app.includes("allowLap:vals.foundationType==='strip'"),'long strip foundations must use a user-entered designed lap');
 assert.ok(app.includes('foundationGridSummary'),'foundation result must report bar counts by direction');
-assert.ok(app.includes('عدد القضبان في الأساس الواحد')&&app.includes('عدد القضبان في جميع الأساسات'),'foundation result must separate per-foundation and project-wide bar counts');
+assert.ok(app.includes('عدد القضبان في الأساس الواحد')&&app.includes('طول القضيب الواحد بعد الثنيات'),'foundation result must show integer bar count and unit cut length per foundation');
+assert.ok(app.includes('كمية خرسانة الأساس الواحد')&&app.includes('كمية خرسانة كامل الأساسات'),'foundation result must show concrete volume per foundation and total');
+assert.ok(app.includes('عدد قضبان 12م التي يجب قصها')&&app.includes('عدد القطع المتبقية من جميع عمليات القص'),'foundation result must show commercial 12m bars to cut and total leftover pieces');
 assert.ok(app.includes('طول قضيب التسليح بعد الثنيات')&&app.includes('أطوال قطع القضيب التجاري لكل سيخ'),'foundation result must distinguish installed bar length from commercial cut segments');
 assert.ok(app.includes("hints.join(tool==='foundations'?'\\n':' · ')"),'foundation result must display each quantity on a separate line');
 
