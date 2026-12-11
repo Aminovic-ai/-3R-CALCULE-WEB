@@ -139,12 +139,12 @@ assert.ok(app.includes('foundationGridSummary'),'foundation result must report b
 assert.ok(app.includes('عدد القضبان في الأساس الواحد')&&app.includes('طول القضيب الواحد بعد الثنيات'),'foundation result must show integer bar count and unit cut length per foundation');
 assert.ok(app.includes('كمية خرسانة الأساس الواحد')&&app.includes('كمية خرسانة كامل الأساسات'),'foundation result must show concrete volume per foundation and total');
 assert.ok(app.includes('عدد قضبان 12م التي يجب قصها')&&app.includes('عدد القطع المتبقية من جميع عمليات القص'),'foundation result must show commercial 12m bars to cut and total leftover pieces');
-assert.ok(app.includes('طول قضيب التسليح بعد الثنيات')&&app.includes('أطوال قطع القضيب التجاري لكل سيخ'),'foundation result must distinguish installed bar length from commercial cut segments');
+assert.ok(app.includes('طول القضيب الواحد بعد الثنيات')&&app.includes('تقسيم القضيب الواحد للقص'),'foundation result must distinguish installed bar length from commercial cut segments');
 assert.ok(app.includes("hints.join(tool==='foundations'?'\\n':' · ')"),'foundation result must display each quantity on a separate line');
 
 
 assert.ok(app.includes("tool==='foundations'?fmt(out.extra2)+' m³'"),'foundation results must show concrete volume as the primary result');
-assert.ok(app.includes("كمية الحديد الإجمالية:"),'foundation results must show total steel mass');
+assert.ok(!app.includes("كمية الحديد الإجمالية:"),'foundation results must not lead with decimal steel mass instead of workshop bar counts');
 assert.ok(app.includes("foundations:['foundationType','length','width','height','count','barDiameterX','barSpacingX','barDiameterY','barSpacingY','lapLengthCm']"),'foundation form should contain essential inputs and optional lap');
 assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,lapLengthCm:0,concreteWaste:0"),'foundation agreed bend, deduction and lap defaults must be explicit');
 assert.ok(app.includes('<details class="price-panel">'),'unit prices should be collapsed to keep the calculation form uncluttered');
