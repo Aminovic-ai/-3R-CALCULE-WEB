@@ -124,6 +124,8 @@ const longStrip=C.foundationGridTakeoff(15,1.8,1,{diameterX:12,diameterY:10,spac
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,spacingXcm:0,spacingYcm:20}));
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:250}));
 assert.ok(app.includes('foundationGridTakeoff'),'foundations must use automatic two-direction reinforcement takeoff');
+assert.ok(app.includes("tool==='foundations'&&k==='barDiameterY'?'<input id=\"f-barDiameterY\" type=\"hidden\" value=\"12\">'"),'foundation form must not require a second manually entered bar diameter');
+assert.ok(app.includes("const sync=()=>{diaY.value=dia.value;spaceY.value=space.value;calculate()}") ,'one foundation bar diameter and spacing must drive both reinforcement directions');
 assert.ok(app.includes('coverDeductionCm')&&app.includes('bendLengthCm'),'foundation length deduction and bends must be explicit inputs');
 assert.ok(app.includes('lapLengthCm')&&app.includes("allowLap:vals.foundationType==='strip'"),'long strip foundations must use a user-entered designed lap');
 assert.ok(app.includes('foundationGridSummary'),'foundation result must report bar counts by direction');
