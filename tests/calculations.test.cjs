@@ -138,7 +138,7 @@ assert.ok(app.includes('lapLengthCm')&&app.includes("allowLap:vals.foundationTyp
 assert.ok(app.includes('foundationGridSummary'),'foundation result must report bar counts by direction');
 assert.ok(app.includes('عدد القضبان في الأساس الواحد')&&app.includes('عدد القضبان في جميع الأساسات'),'foundation result must separate per-foundation and project-wide bar counts');
 assert.ok(app.includes('طول قضيب التسليح بعد الثنيات')&&app.includes('أطوال قطع القضيب التجاري لكل سيخ'),'foundation result must distinguish installed bar length from commercial cut segments');
-assert.ok(app.includes("hints.join(tool==='foundations'?'\\\\n':' · ')"),'foundation result must display each quantity on a separate line');
+assert.ok(app.includes("hints.join(tool==='foundations'?'\\n':' · ')"),'foundation result must display each quantity on a separate line');
 
 
 assert.ok(app.includes("tool==='foundations'?fmt(out.extra2)+' m³'"),'foundation results must show concrete volume as the primary result');
