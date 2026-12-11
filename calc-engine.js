@@ -68,21 +68,31 @@
     return {count,baseCount,sharedBoundaryDeducted:sharedBoundaryAlreadyCounted,actualSpacingCm:baseCount>1?regionLengthM/(baseCount-1)*100:0};
   }
   function foundationGridTakeoff(lengthM,widthM,count,options={}) {
-    const {diameterX=12,diameterY=12,spacingXcm,spacingYcm,deductionCm=5,bendLengthCm=20,stockLengthM=12}=options;
+    const {diameterX=12,diameterY=12,spacingXcm,spacingYcm,deductionCm=5,bendLengthCm=20,stockLengthM=12,allowLap=false,lapLengthCm=0}=options;
     const allowed=[6,8,10,12,14,16,18,20,22,25,28,32];
-    if (![lengthM,widthM,count,diameterX,diameterY,spacingXcm,spacingYcm,deductionCm,bendLengthCm,stockLengthM].every(finite) || lengthM<=0 || widthM<=0 || !Number.isInteger(count) || count<1 || count>10000 || !allowed.includes(Number(diameterX)) || !allowed.includes(Number(diameterY)) || spacingXcm<=0 || spacingYcm<=0 || deductionCm<0 || deductionCm>=Math.min(lengthM,widthM)*100 || bendLengthCm<0 || stockLengthM!==12) throw new RangeError('Invalid foundation reinforcement inputs');
-    const deductionM=deductionCm/100, bendM=bendLengthCm/100;
+    if (![lengthM,widthM,count,diameterX,diameterY,spacingXcm,spacingYcm,deductionCm,bendLengthCm,stockLengthM,lapLengthCm].every(finite) || lengthM<=0 || widthM<=0 || !Number.isInteger(count) || count<1 || count>10000 || !allowed.includes(Number(diameterX)) || !allowed.includes(Number(diameterY)) || spacingXcm<=0 || spacingYcm<=0 || deductionCm<0 || deductionCm>=Math.min(lengthM,widthM)*100 || bendLengthCm<0 || stockLengthM!==12 || lapLengthCm<0 || lapLengthCm>=1200) throw new RangeError('Invalid foundation reinforcement inputs');
+    const deductionM=deductionCm/100, bendM=bendLengthCm/100, lapM=lapLengthCm/100;
     const make=(direction,runM,distributionM,diameter,spacingCm)=>{
       const clearRun=runM-deductionM, clearDistribution=distributionM;
       if(clearRun<=0 || clearDistribution<=0) throw new RangeError('Invalid foundation clear dimensions');
       const qty=Math.ceil(clearDistribution/(spacingCm/100)-1e-9)+1;
       if(!Number.isSafeInteger(qty) || qty<2 || qty>10000) throw new RangeError('Invalid foundation bar count');
-      const actualSpacingCm=clearDistribution/(qty-1)*100, baseLength=clearRun, length=baseLength+2*bendM;
-      if(length>stockLengthM+1e-9) throw new RangeError('Foundation bar cut exceeds 12 m');
-      return {kind:direction,direction,diameter:Number(diameter),qty,length,baseLength,lapLength:0,anchorageLength:0,hookLength:2*bendM,spacing:spacingCm,actualSpacing:actualSpacingCm,regionLength:clearDistribution,sharedBoundary:false,bendEachEndCm:bendLengthCm,deductionCm};
+      const actualSpacingCm=clearDistribution/(qty-1)*100, baseLength=clearRun, installedLength=baseLength+2*bendM;
+      let cutLengths=[installedLength],lapCount=0;
+      if(installedLength>stockLengthM+1e-9){
+        if(!allowLap || lapM<=0) throw new RangeError('Long strip bars require a positive designed lap length');
+        const segmentCount=Math.ceil((installedLength-lapM)/(stockLengthM-lapM)-1e-12);
+        if(!Number.isSafeInteger(segmentCount)||segmentCount<2||segmentCount>100) throw new RangeError('Invalid lap segmentation');
+        const finalLength=installedLength-stockLengthM*(segmentCount-1)+lapM*(segmentCount-1);
+        cutLengths=Array(segmentCount-1).fill(stockLengthM).concat(finalLength);
+        if(cutLengths.some(x=>!positive(x)||x>stockLengthM+1e-9)) throw new RangeError('Invalid commercial bar cuts');
+        lapCount=segmentCount-1;
+      }
+      const cutLength=cutLengths.reduce((sum,x)=>sum+x,0);
+      return {kind:direction,direction,diameter:Number(diameter),qty,length:cutLength,cutLengths,installedLength,lapLength:lapM,lapLengthCm,lapCount,baseLength,anchorageLength:0,hookLength:2*bendM,spacing:spacingCm,actualSpacing:actualSpacingCm,regionLength:clearDistribution,sharedBoundary:false,bendEachEndCm:bendLengthCm,deductionCm};
     };
     const bars=[make('gridX',lengthM,widthM,diameterX,spacingXcm),make('gridY',widthM,lengthM,diameterY,spacingYcm)];
-    return {bars,count,totalPieces:bars.reduce((sum,row)=>sum+row.qty*count,0),totalLengthM:bars.reduce((sum,row)=>sum+row.qty*row.length*count,0)};
+    return {bars,count,totalPieces:bars.reduce((sum,row)=>sum+row.qty*row.cutLengths.length*count,0),physicalBars:bars.reduce((sum,row)=>sum+row.qty*count,0),totalLengthM:bars.reduce((sum,row)=>sum+row.qty*row.length*count,0)};
   }
   function cutPlan(cutLengthsM,stockLengthM=12){
     const stock=Number(stockLengthM);

@@ -120,17 +120,19 @@ const foundationGrid=C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,
 assert.equal(foundationGrid.bars[0].qty,13);near(foundationGrid.bars[0].baseLength,1.95);near(foundationGrid.bars[0].length,2.35);near(foundationGrid.bars[0].hookLength,.4);near(foundationGrid.bars[0].actualSpacing,15);near(foundationGrid.bars[0].regionLength,1.8);near(foundationGrid.bars[1].actualSpacing,20);near(foundationGrid.bars[1].regionLength,2);
 assert.equal(foundationGrid.bars[1].qty,11);near(foundationGrid.bars[1].baseLength,1.75);near(foundationGrid.bars[1].length,2.15);assert.equal(foundationGrid.totalPieces,24);
 const twoFootings=C.foundationGridTakeoff(2,1.8,2,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:5,bendLengthCm:20});assert.equal(twoFootings.totalPieces,48);
+const longStrip=C.foundationGridTakeoff(15,1.8,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:5,bendLengthCm:20,allowLap:true,lapLengthCm:60});assert.deepEqual(longStrip.bars[0].cutLengths,[12,3.95]);near(longStrip.bars[0].installedLength,15.35);near(longStrip.bars[0].length,15.95);assert.equal(longStrip.bars[0].lapCount,1);assert.equal(longStrip.totalPieces,longStrip.bars[0].qty*2+longStrip.bars[1].qty);assert.throws(()=>C.foundationGridTakeoff(15,1.8,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:5,bendLengthCm:20,allowLap:true,lapLengthCm:0}));assert.throws(()=>C.foundationGridTakeoff(15,1.8,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:5,bendLengthCm:20,allowLap:false,lapLengthCm:60}));
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,spacingXcm:0,spacingYcm:20}));
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:250}));
 assert.ok(app.includes('foundationGridTakeoff'),'foundations must use automatic two-direction reinforcement takeoff');
 assert.ok(app.includes('coverDeductionCm')&&app.includes('bendLengthCm'),'foundation length deduction and bends must be explicit inputs');
+assert.ok(app.includes('lapLengthCm')&&app.includes("allowLap:vals.foundationType==='strip'"),'long strip foundations must use a user-entered designed lap');
 assert.ok(app.includes('foundationGridSummary'),'foundation result must report bar counts by direction');
 
 
 assert.ok(app.includes("tool==='foundations'?fmt(out.extra2)+' m³'"),'foundation results must show concrete volume as the primary result');
 assert.ok(app.includes("كمية الحديد الإجمالية:"),'foundation results must show total steel mass');
-assert.ok(app.includes("foundations:['foundationType','length','width','height','count','barDiameterX','barSpacingX','barDiameterY','barSpacingY']"),'foundation form should contain only essential inputs');
-assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,concreteWaste:0"),'foundation agreed bend, deduction and waste defaults must be explicit');
+assert.ok(app.includes("foundations:['foundationType','length','width','height','count','barDiameterX','barSpacingX','barDiameterY','barSpacingY','lapLengthCm']"),'foundation form should contain essential inputs and optional lap');
+assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,lapLengthCm:0,concreteWaste:0"),'foundation agreed bend, deduction and lap defaults must be explicit');
 assert.ok(app.includes('<details class="price-panel">'),'unit prices should be collapsed to keep the calculation form uncluttered');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
