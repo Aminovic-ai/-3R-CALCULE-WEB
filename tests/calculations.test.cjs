@@ -46,7 +46,7 @@ assert.ok(app.includes('projectAllocation:true')&&app.includes('!out.projectAllo
 assert.ok(app.includes('projectOffcutSummary(p)'),'saved projects must show remaining rebar stock');
 assert.ok(app.includes('reinforcementRowsSummary=tool===\'foundations\'?\'\':rows.map'),'columns and beams must show each reinforcement row count, diameter, and unit cut length');
 assert.ok(app.includes('CalcEngine.allocateProjectRebar(rows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{})'),'all reinforced elements must reuse and update project offcuts by diameter');
-assert.ok(app.includes("' قضيب تجاري 12م · البواقي: '")&&app.includes('offcutPiecesText(plan.offcutsM)'),'foundation result must show commercial 12m bar count and offcut piece counts with lengths');
+assert.ok(app.includes("' — عدد قضبان 12م التي يجب قصها: '")&&app.includes('offcutPiecesText(plan.offcutsM)'),'foundation result must show commercial 12m bar count and offcut piece counts with lengths');
 assert.ok(app.includes('g.count+\' قطعة × \'+fmt(g.lengthM)+\'م\''),'project rebar stock must group offcuts by diameter, piece count, and length');
 
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
