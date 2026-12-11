@@ -80,7 +80,7 @@
       const actualSpacingCm=clearDistribution/(qty-1)*100, baseLength=clearRun, installedLength=baseLength+2*bendM;
       let cutLengths=[installedLength],lapCount=0;
       if(installedLength>stockLengthM+1e-9){
-        if(!allowLap || lapM<=0) throw new RangeError('Long strip bars require a positive designed lap length');
+        if(!allowLap || direction!=='gridX' || lapM<=0) throw new RangeError('Only the longitudinal bars of a strip foundation may use a designed lap');
         const segmentCount=Math.ceil((installedLength-lapM)/(stockLengthM-lapM)-1e-12);
         if(!Number.isSafeInteger(segmentCount)||segmentCount<2||segmentCount>100) throw new RangeError('Invalid lap segmentation');
         const finalLength=installedLength-stockLengthM*(segmentCount-1)+lapM*(segmentCount-1);
