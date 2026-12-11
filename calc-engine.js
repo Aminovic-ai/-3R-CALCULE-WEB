@@ -133,12 +133,6 @@
     const produced=newBins.map(x=>Number((stock-x.used).toFixed(6))).filter(x=>x>1e-6);
     const reusedCuts=oldBins.reduce((sum,x)=>sum+x.used,0);
     return {newBars:newBins.length,reusedOffcutCount:oldBins.filter(x=>x.used>0).length,reusedLengthM:reusedCuts,remainingOffcutsM:[...remainingOld,...produced].sort((a,b)=>b-a),producedOffcutsM:produced,requiredM:sorted.reduce((a,b)=>a+b,0)};
-  function summarizeOffcuts(offcutsM){
-    if(!Array.isArray(offcutsM)||offcutsM.some(x=>!positive(x)||Number(x)>=12)) throw new RangeError('Invalid offcut list');
-    const counts=new Map();
-    for(const value of offcutsM){const length=Number((Number(value)).toFixed(6));counts.set(length,(counts.get(length)||0)+1);}
-    return [...counts.entries()].map(([lengthM,count])=>({lengthM,count})).sort((a,b)=>b.lengthM-a.lengthM);
-  }
   }
   function allocateProjectRebar(rows,count=1,availableOffcutsByDiameter={}){
     if(!Array.isArray(rows)||rows.length<1||!Number.isInteger(count)||count<1||count>10000||!availableOffcutsByDiameter||typeof availableOffcutsByDiameter!=='object'||Array.isArray(availableOffcutsByDiameter)) throw new RangeError('Invalid project reinforcement allocation');
@@ -163,6 +157,12 @@
       allocations.push({diameter:Number(diameter),pieces:cuts.length,requiredM:plan.requiredM,newBars:plan.newBars,reusedOffcutCount:plan.reusedOffcutCount,reusedLengthM:plan.reusedLengthM,producedOffcutsM:plan.producedOffcutsM,remainingOffcutsM:plan.remainingOffcutsM});
     }
     return {stockByDiameter:nextStock,allocations};
+  }
+  function summarizeOffcuts(offcutsM){
+    if(!Array.isArray(offcutsM)||offcutsM.some(x=>!positive(x)||Number(x)>=12)) throw new RangeError('Invalid offcut list');
+    const counts=new Map();
+    for(const value of offcutsM){const length=Number((Number(value)).toFixed(6));counts.set(length,(counts.get(length)||0)+1);}
+    return [...counts.entries()].map(([lengthM,count])=>({lengthM,count})).sort((a,b)=>b.lengthM-a.lengthM);
   }
   function finishTakeoff(v){
     const {area,tileL=0,tileW=0,waste=0,coats=0,coverage=0,plasterThickness=0}=v;
