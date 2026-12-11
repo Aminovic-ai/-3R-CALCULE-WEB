@@ -163,11 +163,13 @@ let out;if(['foundations','beam','column','voile'].includes(tool)){const rows=to
  const lines=lang==='ar'?[
   name+' — Ø'+first.diameter,
   'عدد القضبان في الأساس الواحد: '+fmt(first.qty,0)+' قضيب',
+  'عدد القضبان في كامل الأساسات: '+fmt(totalCount,0)+' قضيب',
   'طول القضيب الواحد بعد الثنيات'+(first.lapCount?' والتراكب':'')+': '+fmt(first.installedLength)+' م',
   (first.cutLengths?.length>1?'تقسيم القضيب الواحد للقص: ':'طول القص للقضيب الواحد: ')+segments.join(' + ')+' م'
  ]:[
   name+' — Ø'+first.diameter,
   'Barres par fondation : '+fmt(first.qty,0),
+  'Barres pour toutes les fondations : '+fmt(totalCount,0),
   'Longueur unitaire après pliage'+(first.lapCount?' et recouvrement':'')+' : '+fmt(first.installedLength)+' m',
   'Découpe par barre : '+segments.join(' + ')+' m'
  ];
