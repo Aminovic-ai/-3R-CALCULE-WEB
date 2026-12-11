@@ -44,6 +44,8 @@ assert.ok(app.includes('CalcEngine.allocateProjectRebar(rows,Number(record.vals.
 assert.ok(app.includes('if(!save())')&&app.includes('p.items=previousItems'),'failed local storage writes must roll back saved project items and rebar stock');
 assert.ok(app.includes('projectAllocation:true')&&app.includes('!out.projectAllocation'),'project stock reuse must price only newly purchased commercial bars, including when no new bar is needed');
 assert.ok(app.includes('projectOffcutSummary(p)'),'saved projects must show remaining rebar stock');
+assert.ok(app.includes("' قضيب تجاري 12م · البواقي: '")&&app.includes('offcutPiecesText(plan.offcutsM)'),'foundation result must show commercial 12m bar count and offcut piece counts with lengths');
+assert.ok(app.includes('g.count+\' قطعة × \'+fmt(g.lengthM)+\'م\''),'project rebar stock must group offcuts by diameter, piece count, and length');
 
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
 const defaultsStart=app.indexOf('const fieldDefaults={');
@@ -85,6 +87,9 @@ const ties2=C.countTies(1.25,15);
 assert.equal(ties2.count,10); assert.ok(ties2.actualSpacingCm<=15);
 const plan=C.cutPlan([7,5,4,4],12);
 assert.equal(plan.bars,2); near(plan.requiredM,20); near(plan.offcutTotalM,4);assert.deepEqual(plan.barLoadsM,[12,8]);const stringPlan=C.cutPlan(['7','5','4','4'],'12');near(stringPlan.requiredM,20);assert.equal(stringPlan.bars,2);
+assert.deepEqual(C.summarizeOffcuts(Array(20).fill(1)),[{lengthM:1,count:20}],'twenty one-metre offcuts must be tracked as twenty separate pieces');
+assert.deepEqual(C.summarizeOffcuts([1,1,0.5,2,0.5]),[{lengthM:2,count:1},{lengthM:1,count:2},{lengthM:0.5,count:2}]);
+assert.throws(()=>C.summarizeOffcuts([12]));
 const multiDia=C.allocateProjectRebar([{diameter:12,qty:1,length:5},{diameter:10,qty:1,length:4}],2,{'12':[6],'10':[4,4]});
 assert.equal(multiDia.allocations.length,2);
 const dia12=multiDia.allocations.find(x=>x.diameter===12),dia10=multiDia.allocations.find(x=>x.diameter===10);
