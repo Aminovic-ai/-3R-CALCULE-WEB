@@ -420,3 +420,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .project-materials{margin-top:14px;padding:14px;border:1px solid #dce6f1;border-radius:14px;background:#fbfdff;min-width:0}
 .materials-head{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}.materials-head>b{color:var(--navy);font-size:13px}.materials-head>small,.materials-note{color:var(--muted);font-size:10px}
 .materials-table-wrap{width:100%;overflow-x:auto}.materials-table{width:100%;border-collapse:collapse;font-size:11px;min-width:570px}.materials-table th,.materials-table td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}.materials-table th{color:var(--muted);font-weight:700;background:#f1f6fc}.materials-table td small{display:block;font-size:9px;color:var(--muted)}.material-shortage{color:#b45309;font-weight:800}.material-surplus{color:#167c65;font-weight:800}.materials-note{display:block;margin-top:8px}
+
+/* Project purchase list action */
+.purchase-list-button{white-space:nowrap}
+.project-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+@media(max-width:520px){.purchase-list-button{flex:1 1 100%}}
