@@ -192,3 +192,13 @@ assert.ok(app.includes('function deleteProjectExpense(index,itemIndex)'),'actual
 assert.ok(app.includes('data-budget=')&&app.includes('data-expense-add=')&&app.includes('data-expense-del='),'budget controls must be wired in project cards');
 assert.ok(app.includes('remainingBudget')&&app.includes('budgetUsed'),'budget metrics must be translated');
 assert.ok(css.includes('.budget-metrics{')&&css.includes('.budget-track{'),'budget panel must be responsive and styled');
+
+assert.ok(app.includes('function buildMaterialNeeds(record,allocations)'), 'saved calculations must produce structured material requirements');
+assert.ok(app.includes('function projectMaterialTotals(p)'), 'project material requirements must aggregate saved calculations');
+assert.ok(app.includes('function setMaterialPurchased(index,key)'), 'project material purchases must be editable');
+assert.ok(app.includes('materialNeeds:buildMaterialNeeds(record,allocations)'), 'saved records must persist material requirements');
+assert.ok(app.includes("concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['foundations','concrete','slab','stair'].includes(record.tool)"), 'foundation concrete must be included in project concrete summary');
+assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements must be grouped by diameter and 12m commercial bars');
+assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
+assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
+assert.ok(sw.includes('3r-calcule-pwa-v85'), 'offline cache must be bumped for the material planner');
