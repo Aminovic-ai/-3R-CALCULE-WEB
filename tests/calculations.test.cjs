@@ -231,3 +231,8 @@ assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0
 assert.ok(app.includes('سجل المشتريات')&&app.includes('السعر غير مسجل'), 'purchase history must show records with missing prices clearly');
 assert.ok(app.includes('data-purchase-add')&&app.includes('data-purchase-del'), 'purchase register controls must be wired');
 assert.ok(sw.includes('3r-calcule-pwa-v88'), 'offline cache must be bumped for purchase ledger');
+
+assert.ok(app.includes('new Date(cleanDate+\'T00:00:00\').toISOString().slice(0,10)!==cleanDate'), 'purchase register must reject impossible calendar dates');
+assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)"), 'priced purchases must be included in actual budget totals');
+assert.ok(app.includes("(p.purchaseLog||[]).map(x=>'<tr>"), 'printable project report must include purchase records');
+assert.ok(app.includes('بعض المشتريات بلا سعر')&&app.includes('المجموع الفعلي جزئي'), 'unpriced purchases must be disclosed as excluded from actual totals');
