@@ -219,3 +219,5 @@ assert.ok(app.includes("priceConcrete")&&app.includes("priceBrick")&&app.include
 assert.ok(app.includes("price-bar-'+match[1]"), 'rebar prices must match the 12m bar diameter');
 assert.ok(app.includes('estimateHtml')&&app.includes("Prix unitaire")&&app.includes("Coût estimatif"), 'print list must show unit prices and estimated subtotals');
 assert.ok(sw.includes('3r-calcule-pwa-v87'), 'offline cache must be bumped for v87');
+
+assert.ok(app.includes('الأسعار مأخوذة من لوحة أسعار الوحدة المحفوظة على هذا الهاتف')&&app.includes('prix proviennent du référentiel local enregistré sur cet appareil'), 'purchase estimate must disclose its local saved price source');
