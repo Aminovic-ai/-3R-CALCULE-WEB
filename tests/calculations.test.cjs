@@ -201,7 +201,7 @@ assert.ok(app.includes("concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['
 assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements must be grouped by diameter and 12m commercial bars');
 assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
 assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
-assert.ok(sw.includes('3r-calcule-pwa-v86'), 'offline cache must be bumped for the printable purchase list');
+assert.ok(sw.includes('3r-calcule-pwa-v87'), 'offline cache must be bumped for purchase cost estimates');
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
 assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
@@ -210,4 +210,14 @@ assert.ok(app.includes('function printProjectPurchaseList(p)')&&app.includes('wi
 assert.ok(app.includes("Number(a.key.split(':')[1])-Number(b.key.split(':')[1])"), 'rebar purchase rows must be sorted by diameter');
 assert.ok(app.includes('data.legacy?'), 'purchase list must warn about legacy calculations with incomplete material details');
 assert.ok(css.includes('.purchase-list-button{')&&css.includes('@media(max-width:520px){.purchase-list-button'), 'purchase-list action must adapt to mobile layouts');
-assert.ok(sw.includes('3r-calcule-pwa-v86'), 'offline cache must be bumped for v86');
+assert.ok(sw.includes('3r-calcule-pwa-v87'), 'offline cache must be bumped for v87');
+
+assert.ok(app.includes('function purchasePriceId(key)'), 'purchase cost must map each material to its saved unit price');
+assert.ok(app.includes('function projectPurchaseEstimate(data)'), 'purchase list must estimate remaining material costs');
+assert.ok(app.includes('missingCount')&&app.includes('estimate.complete'), 'missing prices must mark the estimate incomplete');
+assert.ok(app.includes("priceConcrete")&&app.includes("priceBrick")&&app.includes("priceMortar")&&app.includes("pricePipe")&&app.includes("priceCable")&&app.includes("priceTile")&&app.includes("pricePaint")&&app.includes("pricePlaster"), 'all material types must use existing unit-price fields');
+assert.ok(app.includes("price-bar-'+match[1]"), 'rebar prices must match the 12m bar diameter');
+assert.ok(app.includes('estimateHtml')&&app.includes("Prix unitaire")&&app.includes("Coût estimatif"), 'print list must show unit prices and estimated subtotals');
+assert.ok(sw.includes('3r-calcule-pwa-v87'), 'offline cache must be bumped for v87');
+
+assert.ok(app.includes('الأسعار مأخوذة من لوحة أسعار الوحدة المحفوظة على هذا الهاتف')&&app.includes('prix proviennent du référentiel local enregistré sur cet appareil'), 'purchase estimate must disclose its local saved price source');
