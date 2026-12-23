@@ -211,3 +211,11 @@ assert.ok(app.includes("Number(a.key.split(':')[1])-Number(b.key.split(':')[1])"
 assert.ok(app.includes('data.legacy?'), 'purchase list must warn about legacy calculations with incomplete material details');
 assert.ok(css.includes('.purchase-list-button{')&&css.includes('@media(max-width:520px){.purchase-list-button'), 'purchase-list action must adapt to mobile layouts');
 assert.ok(sw.includes('3r-calcule-pwa-v86'), 'offline cache must be bumped for v86');
+
+assert.ok(app.includes('function purchasePriceId(key)'), 'purchase cost must map each material to its saved unit price');
+assert.ok(app.includes('function projectPurchaseEstimate(data)'), 'purchase list must estimate remaining material costs');
+assert.ok(app.includes('missingCount')&&app.includes('estimate.complete'), 'missing prices must mark the estimate incomplete');
+assert.ok(app.includes("priceConcrete")&&app.includes("priceBrick")&&app.includes("priceMortar")&&app.includes("pricePipe")&&app.includes("priceCable")&&app.includes("priceTile")&&app.includes("pricePaint")&&app.includes("pricePlaster"), 'all material types must use existing unit-price fields');
+assert.ok(app.includes("price-bar-'+match[1]"), 'rebar prices must match the 12m bar diameter');
+assert.ok(app.includes('estimateHtml')&&app.includes("Prix unitaire")&&app.includes("Coût estimatif"), 'print list must show unit prices and estimated subtotals');
+assert.ok(sw.includes('3r-calcule-pwa-v87'), 'offline cache must be bumped for v87');
