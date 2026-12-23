@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='3r-calcule-pwa-v79';
+const CACHE_NAME='3r-calcule-pwa-v80';
 const APP_SHELL=[
   './',
   './index.html',
