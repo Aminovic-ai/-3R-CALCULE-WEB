@@ -395,6 +395,32 @@ function printProjectPurchaseList(p){
  const win=window.open('','_blank');if(!win){alert(ar?'اسمح بفتح نافذة قائمة الشراء من المتصفح.':'Autorisez la fenêtre de la liste d’achat dans le navigateur.');return;}
  win.document.open();win.document.write(html);win.document.close();win.focus();
 }
+function registerProjectPurchase(index){
+ const p=projects[index];if(!p)return;
+ const data=projectMaterialTotals(p);if(!data.items.length)return;
+ const menu=data.items.map((n,j)=>(j+1)+'. '+(lang==='ar'?n.labelAr:n.labelFr)).join('\n');
+ const choice=prompt(t('purchaseMaterial')+'\n'+menu);if(choice===null)return;
+ const selected=Number(choice),item=data.items[selected-1];if(!Number.isInteger(selected)||!item)return;
+ const rawQty=prompt(t('purchaseQty'));if(rawQty===null)return;
+ const quantity=Number(rawQty.replace(',','.')),isBar=item.key.startsWith('rebar:');
+ if(!Number.isFinite(quantity)||quantity<=0||(isBar&&!Number.isInteger(quantity))){alert(t('purchaseLogInvalid'));return;}
+ const priceId=purchasePriceId(item.key),saved=priceId?priceBook[priceId]:undefined;
+ const rawPrice=prompt(t('purchaseUnitPrice'),saved===undefined?'':String(saved));if(rawPrice===null)return;
+ const unitPrice=rawPrice.trim()===''?null:Number(rawPrice.replace(',','.'));
+ if(unitPrice!==null&&(!Number.isFinite(unitPrice)||unitPrice<0)){alert(t('purchaseLogInvalid'));return;}
+ const supplier=prompt(t('purchaseSupplier'),'')||'';
+ const date=prompt(t('purchaseDatePrompt'),new Date().toISOString().slice(0,10));if(date===null)return;
+ const record={id:'buy-'+Date.now().toString(36),materialKey:item.key,labelAr:item.labelAr,labelFr:item.labelFr,unitAr:item.unitAr,unitFr:item.unitFr,quantity,unitPrice,amountDA:unitPrice===null?null:quantity*unitPrice,supplier:supplier.trim(),date:date.trim()};
+ const oldQty=Number(p.materialPurchases?.[item.key]||0);p.materialPurchases=p.materialPurchases||{};p.purchaseLog=p.purchaseLog||[];
+ p.materialPurchases[item.key]=oldQty+quantity;p.purchaseLog.push(record);
+ if(!save()){p.materialPurchases[item.key]=oldQty;p.purchaseLog.pop();renderProjects();return;}alert(t('purchaseLogSaved'));
+}
+function deleteProjectPurchase(index,itemIndex){
+ const p=projects[index],record=p?.purchaseLog?.[itemIndex];if(!record||!confirm(t('purchaseLogDelete')))return;
+ const oldQty=Number(p.materialPurchases?.[record.materialKey]||0),old=p.purchaseLog.splice(itemIndex,1)[0];
+ p.materialPurchases[record.materialKey]=Math.max(0,oldQty-Number(record.quantity||0));
+ if(!save()){p.purchaseLog.splice(itemIndex,0,old);p.materialPurchases[record.materialKey]=oldQty;renderProjects();}
+}
 function projectBudgetMarkup(p,i){
  const ar=lang==='ar',items=p.items||[],estimated=items.reduce((n,x)=>n+Number(x.summary?.costDA??x.cost?.total??0),0),actual=(p.expenses||[]).reduce((n,x)=>n+Number(x.amountDA||0),0),budget=Number(p.budgetDA||0),remaining=budget-actual,percent=budget>0?actual/budget*100:null;
  const expenses=(p.expenses||[]).map((x,j)=>'<div class="budget-expense"><span>'+esc(x.description||'—')+' · '+esc(x.date||'')+'</span><b>'+fmt(x.amountDA)+' DA</b><button type="button" class="delete" data-expense-del="'+i+':'+j+'" aria-label="'+(ar?'حذف المصروف':'Supprimer la dépense')+'">×</button></div>').join('');
