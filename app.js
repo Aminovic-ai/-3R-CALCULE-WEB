@@ -399,24 +399,24 @@ function registerProjectPurchase(index){
  const p=projects[index];if(!p)return;
  const data=projectMaterialTotals(p);if(!data.items.length)return;
  const menu=data.items.map((n,j)=>(j+1)+'. '+(lang==='ar'?n.labelAr:n.labelFr)).join('\n');
- const choice=prompt(t('purchaseMaterial')+'\n'+menu);if(choice===null)return;
+ const choice=prompt((lang==='ar'?'اختر رقم المادة المراد شراؤها':'Choisissez le numéro du matériau')+'\n'+menu);if(choice===null)return;
  const selected=Number(choice),item=data.items[selected-1];if(!Number.isInteger(selected)||!item)return;
- const rawQty=prompt(t('purchaseQty'));if(rawQty===null)return;
+ const rawQty=prompt((lang==='ar'?'الكمية المشتراة':'Quantité achetée'));if(rawQty===null)return;
  const quantity=Number(rawQty.replace(',','.')),isBar=item.key.startsWith('rebar:');
- if(!Number.isFinite(quantity)||quantity<=0||(isBar&&!Number.isInteger(quantity))){alert(t('purchaseLogInvalid'));return;}
+ if(!Number.isFinite(quantity)||quantity<=0||(isBar&&!Number.isInteger(quantity))){alert((lang==='ar'?'تحقق من الكمية والسعر؛ عدد القضبان يجب أن يكون صحيحاً.':'Vérifiez la quantité et le prix ; le nombre de barres doit être entier.'));return;}
  const priceId=purchasePriceId(item.key),saved=priceId?priceBook[priceId]:undefined;
- const rawPrice=prompt(t('purchaseUnitPrice'),saved===undefined?'':String(saved));if(rawPrice===null)return;
+ const rawPrice=prompt((lang==='ar'?'سعر الوحدة بالدينار (اتركه فارغاً إذا غير معروف)':'Prix unitaire en DA (laisser vide si inconnu)'),saved===undefined?'':String(saved));if(rawPrice===null)return;
  const unitPrice=rawPrice.trim()===''?null:Number(rawPrice.replace(',','.'));
  if(unitPrice!==null&&(!Number.isFinite(unitPrice)||unitPrice<0)){alert(t('purchaseLogInvalid'));return;}
- const supplier=prompt(t('purchaseSupplier'),'')||'';
- const date=prompt(t('purchaseDatePrompt'),new Date().toISOString().slice(0,10));if(date===null)return;
+ const supplier=prompt((lang==='ar'?'اسم المورد (اختياري)':'Fournisseur (facultatif)'),'')||'';
+ const date=prompt((lang==='ar'?'تاريخ الشراء YYYY-MM-DD':'Date d’achat AAAA-MM-JJ'),new Date().toISOString().slice(0,10));if(date===null)return;
  const record={id:'buy-'+Date.now().toString(36),materialKey:item.key,labelAr:item.labelAr,labelFr:item.labelFr,unitAr:item.unitAr,unitFr:item.unitFr,quantity,unitPrice,amountDA:unitPrice===null?null:quantity*unitPrice,supplier:supplier.trim(),date:date.trim()};
  const oldQty=Number(p.materialPurchases?.[item.key]||0);p.materialPurchases=p.materialPurchases||{};p.purchaseLog=p.purchaseLog||[];
  p.materialPurchases[item.key]=oldQty+quantity;p.purchaseLog.push(record);
- if(!save()){p.materialPurchases[item.key]=oldQty;p.purchaseLog.pop();renderProjects();return;}alert(t('purchaseLogSaved'));
+ if(!save()){p.materialPurchases[item.key]=oldQty;p.purchaseLog.pop();renderProjects();return;}alert((lang==='ar'?'تم تسجيل عملية الشراء.':'Achat enregistré.'));
 }
 function deleteProjectPurchase(index,itemIndex){
- const p=projects[index],record=p?.purchaseLog?.[itemIndex];if(!record||!confirm(t('purchaseLogDelete')))return;
+ const p=projects[index],record=p?.purchaseLog?.[itemIndex];if(!record||!confirm((lang==='ar'?'تأكيد حذف عملية الشراء؟':'Confirmer la suppression de cet achat ?')))return;
  const oldQty=Number(p.materialPurchases?.[record.materialKey]||0),old=p.purchaseLog.splice(itemIndex,1)[0];
  p.materialPurchases[record.materialKey]=Math.max(0,oldQty-Number(record.quantity||0));
  if(!save()){p.purchaseLog.splice(itemIndex,0,old);p.materialPurchases[record.materialKey]=oldQty;renderProjects();}
