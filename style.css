@@ -211,3 +211,94 @@ footer{padding-bottom:25px}
  .stage-nav a{padding-inline:8px}
  .bottom-nav-item{font-size:11px}
 }
+
+/* Professional workspace v2 — clear page states and persistent navigation */
+:root{--surface:#fff;--surface-soft:#f7faff;--border:#dfe7f1;--accent:#174f91;--accent-deep:#0b2850;--gold:#d7ad55}
+body{min-height:100vh;min-height:100dvh}
+.top{position:sticky;top:0;z-index:50;height:74px;padding-inline:max(4vw,20px);border-bottom:1px solid rgba(214,225,239,.9)}
+main{width:min(1180px,100%);padding:28px clamp(14px,3vw,34px) 112px}
+.welcome{min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(22px,4vw,40px)}
+.welcome-copy{position:relative;z-index:1}
+.welcome h1{line-height:1.35;letter-spacing:-.35px}
+.welcome p{font-size:14px;line-height:1.9}
+.stats{position:relative;z-index:1;margin-top:8px}
+.stats div{min-width:125px;padding:10px 15px;border-radius:14px}
+.section{margin:30px 0}
+.section-head{align-items:end;margin-bottom:17px}
+.section-head h2{font-size:clamp(19px,2.4vw,24px);letter-spacing:-.2px}
+.stage-nav{top:74px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;white-space:nowrap}
+.stage-nav::-webkit-scrollbar{display:none}
+.stage-nav a{flex:0 0 auto}
+.stage-nav a.selected{font-weight:900;transform:translateY(-1px)}
+.tool-groups{gap:18px}
+.tool-group{border:1px solid #e4ebf4;box-shadow:0 10px 26px rgba(13,42,78,.045)}
+.tool-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tool-group-head h3{margin:0 0 4px;font-size:clamp(14px,1.8vw,17px);font-weight:900;color:#12345c}
+.tool-group-head p{margin:0;color:#71839a;font-size:11px;line-height:1.7}
+.group-count{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:12px;background:#edf4fc;color:#174f91;font-size:12px;font-weight:900}
+.tool-group-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tool-group .tool{min-height:144px;align-items:flex-start;justify-content:flex-start;border:1px solid #e2eaf3;background:linear-gradient(160deg,#fff,#fbfdff);text-align:start}
+.tool-group .tool b{font-size:13px;line-height:1.5}
+.tool-group .tool small{font-size:10px;line-height:1.6}
+.tool-group .tool.active{border-color:#8fb5db;box-shadow:0 0 0 2px rgba(23,79,145,.08),0 8px 20px rgba(13,42,78,.05)}
+.workspace-card{display:none}
+.calculator-mode #workspaceCard{display:block;max-width:920px;margin:18px auto 0;min-height:calc(100dvh - 190px);border-radius:22px}
+.calculator-mode main{padding-top:18px}
+.calculator-mode .bottom-nav{display:flex}
+.calculator-mode #navCalc{display:flex}
+.calculator-mode #workspaceCard .workspace-nav{display:flex}
+.calculator-mode .workspace-nav{position:sticky;top:82px;z-index:10;padding:5px 0 12px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+.calculator-mode #backToTools{min-height:40px}
+.projects-mode #welcomeSection,.projects-mode #toolsSection,.projects-mode #safetySection,.projects-mode #workspaceCard{display:none!important}
+.projects-mode #projectsSection{display:block;min-height:calc(100dvh - 190px);margin:16px auto 0;padding:clamp(16px,3vw,28px);border:1px solid #e2eaf3;border-radius:22px;background:#fff;box-shadow:0 12px 32px rgba(12,39,77,.055)}
+.projects-mode .section-head{padding-bottom:15px;border-bottom:1px solid #edf1f6}
+.projects{gap:12px}
+.project{border:1px solid #e2eaf3;border-radius:16px;background:linear-gradient(145deg,#fff,#fbfdff);transition:border-color .18s,transform .18s,box-shadow .18s}
+.project:hover{border-color:#b6cce2;transform:translateY(-1px);box-shadow:0 9px 22px rgba(13,42,78,.06)}
+.project b{color:#17385e;font-size:14px}
+.project small{display:block;line-height:1.8;margin-top:4px}
+.project-actions button{min-height:36px;padding-inline:13px;font-weight:800}
+.bottom-nav{width:min(560px,calc(100% - 28px));left:50%;right:auto;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));border:1px solid rgba(215,226,239,.96);border-radius:18px;padding:7px;gap:5px;box-shadow:0 12px 35px rgba(12,39,77,.16)}
+.bottom-nav-item{flex:1;min-width:0;min-height:47px;border-radius:13px;font-size:12px;transition:background .16s,color .16s}
+.bottom-nav-item[hidden]{display:none!important}
+.bottom-nav-item.active{background:linear-gradient(145deg,#eaf2fc,#f5f8fd);border-color:#d5e3f2;color:#123e75}
+.bottom-nav-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:rgba(23,79,145,.08);font-size:17px}
+.bottom-nav-item.active .bottom-nav-icon{background:#174f91;color:#fff}
+footer{padding:18px 15px 92px}
+button:focus-visible,a:focus-visible{outline:3px solid #e4b64e;outline-offset:3px}
+@media(max-width:700px){
+ .top{height:66px;padding-inline:14px}
+ .logo-img{width:47px;height:47px}
+ main{padding:16px 12px 105px}
+ .welcome{min-height:0;padding:22px 18px;border-radius:20px}
+ .welcome h1{font-size:24px}
+ .welcome p{font-size:12px}
+ .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .stats div{min-width:0;padding:8px 9px}
+ .stats b{font-size:12px}
+ .stats small{font-size:9px;line-height:1.5}
+ .section{margin:23px 0}
+ .stage-nav{top:66px;margin:0 -3px 12px;padding:7px}
+ .tool-groups{gap:11px}
+ .tool-group{padding:12px}
+ .tool-group-head{margin-bottom:10px}
+ .tool-group-head p{font-size:10px}
+ .tool-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tool-group .tool{min-height:120px;padding:11px;border-radius:14px}
+ .tool-group .tool-icon{width:39px;height:39px}
+ .tool-group .tool b{font-size:12px}
+ .tool-group .tool small{font-size:9px}
+ .calculator-mode main{padding:12px 10px 100px}
+ .calculator-mode #workspaceCard{min-height:calc(100dvh - 155px);margin:0;padding:14px;border-radius:17px}
+ .calculator-mode .workspace-nav{top:66px}
+ .projects-mode #projectsSection{margin-top:8px;padding:14px;border-radius:17px}
+ .bottom-nav{bottom:max(7px,env(safe-area-inset-bottom));width:calc(100% - 22px)}
+ .bottom-nav-item{min-height:46px;padding:7px 5px;gap:6px;font-size:11px}
+ footer{padding-bottom:88px}
+}
+@media(max-width:380px){
+ .welcome h1{font-size:21px}
+ .stats small{font-size:8px}
+ .tool-group .tool{min-height:112px}
+ .bottom-nav-item{font-size:10px}
+}
