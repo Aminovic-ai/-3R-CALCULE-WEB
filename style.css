@@ -425,6 +425,3 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .purchase-list-button{white-space:nowrap}
 .project-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 @media(max-width:520px){.purchase-list-button{flex:1 1 100%}}
-
-/* Purchase estimate summary */
-.purchase-estimate{border:1px solid #c9d9eb;border-radius:9px;padding:12px;background:#f3f7fc}
