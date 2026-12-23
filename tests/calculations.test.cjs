@@ -185,3 +185,10 @@ assert.ok(app.includes('data-edit-item=')&&app.includes("root.querySelectorAll('
 assert.ok(app.includes('p.items[editingTarget.itemIndex]=savedItem'),'saving an edited calculation must replace the original record, not duplicate it');
 assert.ok(app.includes("item.stockBefore||p.items.slice(0,itemIndex).some(x=>Array.isArray(x.rebarAllocation)"),'rebar edits must guard stock history and newer dependent allocations');
 assert.ok(css.includes('.ledger-actions{')&&css.includes('.edit-mode-note{'),'edit actions and edit mode must be styled');
+
+assert.ok(app.includes('function projectBudgetMarkup(p,i)'),'projects must show budget and actual expense summaries');
+assert.ok(app.includes('function setProjectBudget(index)')&&app.includes('function addProjectExpense(index)'),'project budget and expense actions must be implemented');
+assert.ok(app.includes('function deleteProjectExpense(index,itemIndex)'),'actual expenses must be individually removable');
+assert.ok(app.includes('data-budget=')&&app.includes('data-expense-add=')&&app.includes('data-expense-del='),'budget controls must be wired in project cards');
+assert.ok(app.includes('remainingBudget')&&app.includes('budgetUsed'),'budget metrics must be translated');
+assert.ok(css.includes('.budget-metrics{')&&css.includes('.budget-track{'),'budget panel must be responsive and styled');
