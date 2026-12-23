@@ -302,3 +302,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e4b64e;outline-offset:3p
  .tool-group .tool{min-height:112px}
  .bottom-nav-item{font-size:10px}
 }
+
+/* Keep secondary destinations out of the home dashboard until selected */
+#projectsSection{display:none}
+.projects-mode #projectsSection{display:block}
