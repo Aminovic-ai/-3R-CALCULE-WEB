@@ -156,6 +156,15 @@ assert.ok(app.includes('total.costDA+=Number(s.costDA??item.cost?.total??0)'),'f
 assert.ok(app.includes('foundationProjectSummaryText(p)'),'foundation summary must be displayed in project card');
 assert.ok(css.includes('.foundation-summary{'),'foundation summary must have a distinct compact panel');
 
+assert.ok(app.includes("localStorage.getItem('3r-prices')")&&app.includes("localStorage.setItem('3r-prices'"),'unit prices must persist locally between tools and sessions');
+assert.ok(app.includes("prices:priceBook")&&app.includes("version:2"),'version 2 backups must include the saved unit price book');
+assert.ok(app.includes("function printProjectReport(p)")&&app.includes("data-report="),'each project must offer a printable structured report');
+assert.ok(app.includes("result:tool==='foundations'?fmt(o.extra2)+' m³'"),'saved foundation result must use concrete volume as its primary result');
+assert.ok(app.includes("const installedX=vals.length-vals.coverDeductionCm/100")&&app.includes("installedY>12+1e-9"),'foundation inputs must validate long-axis lap rules before calculating');
+assert.ok(app.includes("let out;try{if(['foundations','beam','column','voile'].includes(tool))")&&app.includes("catch(error){invalid();return}if(!Number.isFinite(out.main))"),'calculation engine errors must become visible validation states, not uncaught UI exceptions');
+assert.throws(()=>C.foundationGridTakeoff(13,1,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'isolated foundation bars longer than 12m must be rejected without a designed lap');
+assert.throws(()=>C.foundationGridTakeoff(2,13,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,allowLap:true,lapLengthCm:60}), 'transverse bars cannot silently use the longitudinal strip lap');
+assert.throws(()=>C.foundationGridTakeoff(2,1.8,10001,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'foundation quantity must remain bounded');
 console.log('3R-CALCULE calculation tests: PASS');
 
 assert.equal([...page.matchAll(/id="stage-(prep|foundation|structure|masonry|technical|finishing|management)"/g)].length,7,'each construction stage must have a unique navigation target');
