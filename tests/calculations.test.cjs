@@ -210,7 +210,7 @@ assert.ok(app.includes('function printProjectPurchaseList(p)')&&app.includes('wi
 assert.ok(app.includes("Number(a.key.split(':')[1])-Number(b.key.split(':')[1])"), 'rebar purchase rows must be sorted by diameter');
 assert.ok(app.includes('data.legacy?'), 'purchase list must warn about legacy calculations with incomplete material details');
 assert.ok(css.includes('.purchase-list-button{')&&css.includes('@media(max-width:520px){.purchase-list-button'), 'purchase-list action must adapt to mobile layouts');
-assert.ok(sw.includes('3r-calcule-pwa-v86'), 'offline cache must be bumped for v86');
+assert.ok(sw.includes('3r-calcule-pwa-v87'), 'offline cache must be bumped for v87');
 
 assert.ok(app.includes('function purchasePriceId(key)'), 'purchase cost must map each material to its saved unit price');
 assert.ok(app.includes('function projectPurchaseEstimate(data)'), 'purchase list must estimate remaining material costs');
