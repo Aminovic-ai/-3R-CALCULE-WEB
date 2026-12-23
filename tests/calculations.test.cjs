@@ -165,6 +165,8 @@ assert.ok(app.includes("let out;try{if(['foundations','beam','column','voile'].i
 assert.throws(()=>C.foundationGridTakeoff(13,1,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'isolated foundation bars longer than 12m must be rejected without a designed lap');
 assert.throws(()=>C.foundationGridTakeoff(2,13,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,allowLap:true,lapLengthCm:60}), 'transverse bars cannot silently use the longitudinal strip lap');
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,10001,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'foundation quantity must remain bounded');
+assert.ok(app.includes("['concrete','slab','stair'].includes(record.tool)&&o.label==='volume'"),'excavation volumes must never be included in project concrete totals');
+assert.ok(app.includes("if(confirm(t('deleteConfirm')))"),'deleting a project must require explicit confirmation in the UI');
 console.log('3R-CALCULE calculation tests: PASS');
 
 assert.equal([...page.matchAll(/id="stage-(prep|foundation|structure|masonry|technical|finishing|management)"/g)].length,7,'each construction stage must have a unique navigation target');
