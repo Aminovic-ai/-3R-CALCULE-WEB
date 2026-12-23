@@ -409,7 +409,7 @@ function registerProjectPurchase(index){
  const unitPrice=rawPrice.trim()===''?null:Number(rawPrice.replace(',','.'));
  if(unitPrice!==null&&(!Number.isFinite(unitPrice)||unitPrice<0)){alert(t('purchaseLogInvalid'));return;}
  const supplier=prompt((lang==='ar'?'اسم المورد (اختياري)':'Fournisseur (facultatif)'),'')||'';
- const date=prompt((lang==='ar'?'تاريخ الشراء YYYY-MM-DD':'Date d’achat AAAA-MM-JJ'),new Date().toISOString().slice(0,10));if(date===null)return;const cleanDate=date.trim();if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(cleanDate)||Number.isNaN(Date.parse(cleanDate+'T00:00:00'))){alert(lang==='ar'?'تاريخ غير صحيح.':'Date invalide.');return;}
+ const date=prompt((lang==='ar'?'تاريخ الشراء YYYY-MM-DD':'Date d’achat AAAA-MM-JJ'),new Date().toISOString().slice(0,10));if(date===null)return;const cleanDate=date.trim();if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(cleanDate)||Number.isNaN(Date.parse(cleanDate+'T00:00:00'))){alert(lang==='ar'?'تاريخ غير صحيح.':'Date invalide.');return;}
  const record={id:'buy-'+Date.now().toString(36),materialKey:item.key,labelAr:item.labelAr,labelFr:item.labelFr,unitAr:item.unitAr,unitFr:item.unitFr,quantity,unitPrice,amountDA:unitPrice===null?null:quantity*unitPrice,supplier:supplier.trim(),date:cleanDate};
  const oldQty=Number(p.materialPurchases?.[item.key]||0);p.materialPurchases=p.materialPurchases||{};p.purchaseLog=p.purchaseLog||[];
  p.materialPurchases[item.key]=oldQty+quantity;p.purchaseLog.push(record);
