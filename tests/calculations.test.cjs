@@ -202,3 +202,12 @@ assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements 
 assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
 assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
 assert.ok(sw.includes('3r-calcule-pwa-v85'), 'offline cache must be bumped for the material planner');
+
+assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
+assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
+assert.ok(app.includes("data-purchase-list=")&&app.includes("root.querySelectorAll('[data-purchase-list]')"), 'each project must expose a wired printable purchase-list action');
+assert.ok(app.includes('function printProjectPurchaseList(p)')&&app.includes('window.print()'), 'purchase list must support printing and PDF export');
+assert.ok(app.includes("Number(a.key.split(':')[1])-Number(b.key.split(':')[1])"), 'rebar purchase rows must be sorted by diameter');
+assert.ok(app.includes('data.legacy?'), 'purchase list must warn about legacy calculations with incomplete material details');
+assert.ok(css.includes('.purchase-list-button{')&&css.includes('@media(max-width:520px){.purchase-list-button'), 'purchase-list action must adapt to mobile layouts');
+assert.ok(sw.includes('3r-calcule-pwa-v86'), 'offline cache must be bumped for v86');
