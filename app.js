@@ -234,7 +234,7 @@ function projectLedgerMarkup(p,projectIndex){
 }
 function editSavedItem(projectIndex,itemIndex){
  const p=projects[projectIndex],item=p?.items?.[itemIndex];if(!p||!item?.details)return;
- if(Array.isArray(item.rebarAllocation)&&item.rebarAllocation.length&&p.items.slice(0,itemIndex).some(x=>Array.isArray(x.rebarAllocation)&&x.rebarAllocation.length)){alert(t('editBlocked'));return;}
+ if(Array.isArray(item.rebarAllocation)&&item.rebarAllocation.length&&(!item.stockBefore||p.items.slice(0,itemIndex).some(x=>Array.isArray(x.rebarAllocation)&&x.rebarAllocation.length))){alert(t('editBlocked'));return;}
  editingTarget={projectIndex,itemIndex};
  tool=item.tool;
  document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));
