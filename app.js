@@ -310,7 +310,7 @@ function saveCalc(){
  const stockBefore=JSON.parse(JSON.stringify(p.rebarOffcutsByDiameter||{}));
  const record={...last,vals:{...last.vals}};
  let allocationResult=null,allocations=null;
- try{allocationResult=allocateSavedRebar(p,record);allocations=allocationResult?.allocations||null}catch(error){alert(t('invalidBars'));return}
+ try{allocationResult=allocateSavedRebar(p,record);allocations=allocationResult?.allocations||null}catch(error){if(previousStock===undefined)delete p.rebarOffcutsByDiameter;else p.rebarOffcutsByDiameter=previousStock;alert(t('invalidBars'));return}
  if(allocations){
   const adjusted={...record.out,projectAllocation:true,stockByDiameter:allocations.map(x=>({diameter:x.diameter,bars:x.newBars}))};
   record.cost=calculateCost(record.tool,adjusted);
