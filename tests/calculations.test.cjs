@@ -165,7 +165,7 @@ assert.ok(app.includes("let out;try{if(['foundations','beam','column','voile'].i
 assert.throws(()=>C.foundationGridTakeoff(13,1,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'isolated foundation bars longer than 12m must be rejected without a designed lap');
 assert.throws(()=>C.foundationGridTakeoff(2,13,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,allowLap:true,lapLengthCm:60}), 'transverse bars cannot silently use the longitudinal strip lap');
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,10001,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'foundation quantity must remain bounded');
-assert.ok(app.includes("['concrete','slab','stair'].includes(record.tool)&&o.label==='volume'"),'excavation volumes must never be included in project concrete totals');
+assert.ok(app.includes("['foundations','concrete','slab','stair'].includes(record.tool)&&o.label==='volume'"),'foundation, concrete, slab and stair volumes must be included while excavation is excluded from project concrete totals');
 assert.ok(app.includes("if(confirm(t('deleteConfirm')))"),'deleting a project must require explicit confirmation in the UI');
 assert.ok(app.includes('function projectLedgerMarkup(p,projectIndex)')&&app.includes("data-del-item=\"'+projectIndex+':'+i+'\""),'projects must expose an individual saved-calculation ledger');
 assert.ok(app.includes('function deleteSavedItem(projectIndex,itemIndex)')&&app.includes('stockBefore:allocations?stockBefore:null'),'individual rebar calculation deletion must restore its recorded pre-allocation stock snapshot');
