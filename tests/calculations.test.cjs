@@ -165,7 +165,7 @@ assert.ok(app.includes("let out;try{if(['foundations','beam','column','voile'].i
 assert.throws(()=>C.foundationGridTakeoff(13,1,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'isolated foundation bars longer than 12m must be rejected without a designed lap');
 assert.throws(()=>C.foundationGridTakeoff(2,13,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,allowLap:true,lapLengthCm:60}), 'transverse bars cannot silently use the longitudinal strip lap');
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,10001,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'foundation quantity must remain bounded');
-assert.ok(app.includes("['concrete','slab','stair'].includes(record.tool)&&o.label==='volume'"),'excavation volumes must never be included in project concrete totals');
+assert.ok(app.includes("['foundations','concrete','slab','stair'].includes(record.tool)&&o.label==='volume'"),'foundation, concrete, slab and stair volumes must be included while excavation is excluded from project concrete totals');
 assert.ok(app.includes("if(confirm(t('deleteConfirm')))"),'deleting a project must require explicit confirmation in the UI');
 assert.ok(app.includes('function projectLedgerMarkup(p,projectIndex)')&&app.includes("data-del-item=\"'+projectIndex+':'+i+'\""),'projects must expose an individual saved-calculation ledger');
 assert.ok(app.includes('function deleteSavedItem(projectIndex,itemIndex)')&&app.includes('stockBefore:allocations?stockBefore:null'),'individual rebar calculation deletion must restore its recorded pre-allocation stock snapshot');
@@ -192,3 +192,13 @@ assert.ok(app.includes('function deleteProjectExpense(index,itemIndex)'),'actual
 assert.ok(app.includes('data-budget=')&&app.includes('data-expense-add=')&&app.includes('data-expense-del='),'budget controls must be wired in project cards');
 assert.ok(app.includes('remainingBudget')&&app.includes('budgetUsed'),'budget metrics must be translated');
 assert.ok(css.includes('.budget-metrics{')&&css.includes('.budget-track{'),'budget panel must be responsive and styled');
+
+assert.ok(app.includes('function buildMaterialNeeds(record,allocations)'), 'saved calculations must produce structured material requirements');
+assert.ok(app.includes('function projectMaterialTotals(p)'), 'project material requirements must aggregate saved calculations');
+assert.ok(app.includes('function setMaterialPurchased(index,key)'), 'project material purchases must be editable');
+assert.ok(app.includes('materialNeeds:buildMaterialNeeds(record,allocations)'), 'saved records must persist material requirements');
+assert.ok(app.includes("concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['foundations','concrete','slab','stair'].includes(record.tool)"), 'foundation concrete must be included in project concrete summary');
+assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements must be grouped by diameter and 12m commercial bars');
+assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
+assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
+assert.ok(sw.includes('3r-calcule-pwa-v85'), 'offline cache must be bumped for the material planner');
