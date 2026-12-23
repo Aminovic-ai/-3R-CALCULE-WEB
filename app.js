@@ -327,7 +327,7 @@ function deriveMaterialNeeds(item){
 function projectMaterialTotals(p){
  const totals=new Map();let legacy=0;
  (p.items||[]).forEach(item=>{
-  const needs=deriveMaterialNeeds(item);if(!needs.length&&!Array.isArray(item.materialNeeds)&&!item.details)legacy++;
+  const needs=deriveMaterialNeeds(item);if((!needs.length&&!Array.isArray(item.materialNeeds)&&!item.details)||(Array.isArray(item.details?.reinforcementRows)&&item.details.reinforcementRows.length>0&&!Array.isArray(item.rebarAllocation)))legacy++;
   needs.forEach(n=>{const old=totals.get(n.key)||{...n,quantity:0,reusedPieces:0,cutPieces:0,requiredLengthM:0};old.quantity+=Number(n.quantity||0);old.reusedPieces+=Number(n.reusedPieces||0);old.cutPieces+=Number(n.cutPieces||0);old.requiredLengthM+=Number(n.requiredLengthM||0);totals.set(n.key,old);});
  });
  return {items:[...totals.values()].sort((a,b)=>a.key.localeCompare(b.key)),legacy};
