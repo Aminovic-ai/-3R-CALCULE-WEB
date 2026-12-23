@@ -201,7 +201,7 @@ assert.ok(app.includes("concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['
 assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements must be grouped by diameter and 12m commercial bars');
 assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
 assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
-assert.ok(sw.includes('3r-calcule-pwa-v87'), 'offline cache must be bumped for purchase cost estimates');
+assert.ok(sw.includes('3r-calcule-pwa-v88'), 'offline cache must be bumped for purchase cost estimates');
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
 assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
@@ -221,3 +221,13 @@ assert.ok(app.includes('estimateHtml')&&app.includes("Prix unitaire")&&app.inclu
 assert.ok(sw.includes('3r-calcule-pwa-v87'), 'offline cache must be bumped for v87');
 
 assert.ok(app.includes('الأسعار مأخوذة من لوحة أسعار الوحدة المحفوظة على هذا الهاتف')&&app.includes('prix proviennent du référentiel local enregistré sur cet appareil'), 'purchase estimate must disclose its local saved price source');
+
+assert.ok(app.includes('function registerProjectPurchase(index)'), 'project purchase register action must exist');
+assert.ok(app.includes('function deleteProjectPurchase(index,itemIndex)'), 'purchase log deletion must exist');
+assert.ok(app.includes('p.purchaseLog.push(record)'), 'purchase records must persist in each project');
+assert.ok(app.includes('p.materialPurchases[item.key]=oldQty+quantity'), 'purchase registration must update aggregate purchased quantities');
+assert.ok(app.includes('oldQty-Number(record.quantity||0)'), 'deleting a purchase must reverse its purchased quantity');
+assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)"), 'actual project budget must include priced material purchases');
+assert.ok(app.includes('purchaseHistory')&&app.includes('purchaseUnpriced'), 'purchase history must show records with missing prices clearly');
+assert.ok(app.includes('data-purchase-add')&&app.includes('data-purchase-del'), 'purchase register controls must be wired');
+assert.ok(sw.includes('3r-calcule-pwa-v88'), 'offline cache must be bumped for purchase ledger');
