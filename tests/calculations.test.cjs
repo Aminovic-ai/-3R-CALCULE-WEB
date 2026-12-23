@@ -179,3 +179,9 @@ assert.equal([...page.matchAll(/class="stage-nav"/g)].length,1,'home page must p
 for(const id of ['prep','foundation','structure','masonry','technical','finishing','management']){
   assert.ok(page.includes('href="#stage-'+id+'"'),'missing quick navigation link for '+id);
 }
+
+assert.ok(app.includes('function editSavedItem(projectIndex,itemIndex)'),'saved calculations must be editable from the project ledger');
+assert.ok(app.includes('data-edit-item=')&&app.includes("root.querySelectorAll('[data-edit-item]')"),'project ledger must expose a working edit action');
+assert.ok(app.includes('p.items[editingTarget.itemIndex]=savedItem'),'saving an edited calculation must replace the original record, not duplicate it');
+assert.ok(app.includes("item.stockBefore||p.items.slice(0,itemIndex).some(x=>Array.isArray(x.rebarAllocation)"),'rebar edits must guard stock history and newer dependent allocations');
+assert.ok(css.includes('.ledger-actions{')&&css.includes('.edit-mode-note{'),'edit actions and edit mode must be styled');
