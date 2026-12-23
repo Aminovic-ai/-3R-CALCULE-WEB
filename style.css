@@ -406,3 +406,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .welcome{padding:22px 19px}
  .welcome:before{width:150px;height:150px;inset:auto -60px -95px auto}
 }
+.project-ledger{margin-top:12px;border:1px solid var(--line,#dce6f1);border-radius:10px;padding:9px 12px;background:rgba(238,245,252,.55)}.project-ledger>summary{cursor:pointer;font-weight:700;color:var(--blue,#174f91);font-size:.9rem}.ledger-list{display:grid;gap:7px;margin-top:10px}.ledger-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px;border-radius:8px;background:var(--surface,#fff);border:1px solid var(--line,#e3eaf2)}.ledger-row>div{min-width:0;display:grid;gap:3px}.ledger-row small{color:var(--muted,#64748b);font-size:.78rem}.ledger-delete{white-space:nowrap;font-size:.78rem;padding:6px 9px}@media(max-width:520px){.ledger-row{align-items:flex-start;flex-direction:column}.ledger-delete{align-self:flex-end}}\n
