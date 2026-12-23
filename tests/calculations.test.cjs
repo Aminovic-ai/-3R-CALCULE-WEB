@@ -167,6 +167,11 @@ assert.throws(()=>C.foundationGridTakeoff(2,13,1,{diameterX:12,diameterY:10,spac
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,10001,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'foundation quantity must remain bounded');
 assert.ok(app.includes("['concrete','slab','stair'].includes(record.tool)&&o.label==='volume'"),'excavation volumes must never be included in project concrete totals');
 assert.ok(app.includes("if(confirm(t('deleteConfirm')))"),'deleting a project must require explicit confirmation in the UI');
+assert.ok(app.includes('function projectLedgerMarkup(p,projectIndex)')&&app.includes("data-del-item=\"'+projectIndex+':'+i+'\""),'projects must expose an individual saved-calculation ledger');
+assert.ok(app.includes('function deleteSavedItem(projectIndex,itemIndex)')&&app.includes('stockBefore:allocations?stockBefore:null'),'individual rebar calculation deletion must restore its recorded pre-allocation stock snapshot');
+assert.ok(app.includes('laterRebarExists')&&app.includes('stockHistoryRequired'),'deleting a rebar calculation must be blocked when later allocations or missing stock history make rollback unsafe');
+assert.ok(app.includes("data-rename=\"'+i+'\"")&&app.includes("const name=prompt(t('nameProject'),p.name)"),'project names must be editable');
+assert.ok(app.includes('const grouped=Object.values(items.reduce(')&&app.includes('groupedRows'),'project report must group costs and incomplete pricing by work item');
 console.log('3R-CALCULE calculation tests: PASS');
 
 assert.equal([...page.matchAll(/id="stage-(prep|foundation|structure|masonry|technical|finishing|management)"/g)].length,7,'each construction stage must have a unique navigation target');
