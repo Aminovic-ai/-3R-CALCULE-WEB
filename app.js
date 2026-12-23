@@ -231,7 +231,7 @@ function printProjectReport(p){
 function projectLedgerMarkup(p,projectIndex){
  const items=p.items||[],ar=lang==='ar';
  if(!items.length)return '';
- return '<details class="project-ledger"><summary>'+(ar?'دفتر الحسابات':'Registre des calculs')+' · '+items.length+'</summary><div class="ledger-list">'+items.map((x,i)=>'<div class="ledger-row"><div><b>'+esc(t(x.tool))+(x.stage?' · '+esc(t(x.stage)):'')+'</b><small>'+esc(x.result||'—')+' · '+esc(x.date?new Date(x.date).toLocaleDateString(ar?'ar-DZ':'fr-FR'):'')+(x.cost?' · '+fmt(x.cost.total||0)+' DA'+(x.cost.complete===false?' · '+(ar?'سعر ناقص':'prix manquant'):''):'')+'</small></div><button type="button" class="delete ledger-delete" data-del-item="'+projectIndex+':'+i+'">'+t('deleteItem')+'</button></div>').join('')+'</div></details>';
+ return '<details class="project-ledger"><summary>'+(ar?'دفتر الحسابات':'Registre des calculs')+' · '+items.length+'</summary><div class="ledger-list">'+items.map((x,i)=>'<div class="ledger-row"><div><b>'+esc(t(x.tool))+(x.stage?' · '+esc(t(x.stage)):'')+'</b><small>'+esc(x.result||'—')+' · '+esc(x.date?new Date(x.date).toLocaleDateString(ar?'ar-DZ':'fr-FR'):'')+(x.cost?' · '+fmt(x.cost.total||0)+' DA'+(x.cost.complete===false?' · '+(ar?'سعر ناقص':'prix manquant'):''):'')+'</small></div><div class="ledger-actions"><button type="button" class="view ledger-edit" data-edit-item="'+projectIndex+':'+i+'">'+t('editItem')+'</button><button type="button" class="delete ledger-delete" data-del-item="'+projectIndex+':'+i+'">'+t('deleteItem')+'</button></div></div>').join('')+'</div></details>';
 }
 function editSavedItem(projectIndex,itemIndex){
  const p=projects[projectIndex],item=p?.items?.[itemIndex];if(!p||!item?.details)return;
