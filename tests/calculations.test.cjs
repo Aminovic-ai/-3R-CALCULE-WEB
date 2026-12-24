@@ -147,7 +147,7 @@ assert.ok(app.includes("tool==='foundations'?fmt(out.extra2)+' m³'"),'foundatio
 assert.ok(!app.includes("كمية الحديد الإجمالية:"),'foundation results must not lead with decimal steel mass instead of workshop bar counts');
 assert.ok(app.includes("foundations:['foundationType','length','width','height','count','barDiameterX','barSpacingX','barDiameterY','barSpacingY','lapLengthCm']"),'foundation form should contain essential inputs and optional lap');
 assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,lapLengthCm:0,concreteWaste:0"),'foundation agreed bend, deduction and lap defaults must be explicit');
-assert.ok(app.includes('<details class="price-panel">'),'unit prices should be collapsed to keep the calculation form uncluttered');
+assert.ok(app.includes('function renderPriceBook()')&&app.includes('id="priceBookFields"')&&app.includes('id="savePriceBook"'),'material prices must be managed on a dedicated reusable page');\nassert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');\nassert.ok(html.includes('id="pricesSection"')&&html.includes('id="navPrices"'),'the material price book must have its own navigation page');\nassert.ok(sw.includes('3r-calcule-pwa-v93'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
