@@ -499,7 +499,7 @@ function saveCalc(){
  alert(t('savedMsg'));
 }
 function setPrimaryNav(active){
- const ids=['navHome','navCalc','navProjects'];
+ const ids=['navHome','navCalc','navProjects','navPrices'];
  ids.forEach(id=>{const el=$('#'+id);if(!el)return;const on=id===active;el.classList.toggle('active',on);if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
  const calc=$('#navCalc');if(calc)calc.hidden=!document.body.classList.contains('calculator-mode');
 }
