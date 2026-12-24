@@ -149,7 +149,7 @@ assert.ok(app.includes("foundations:['foundationType','length','width','height',
 assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,lapLengthCm:0,concreteWaste:0"),'foundation agreed bend, deduction and lap defaults must be explicit');
 assert.ok(app.includes('function renderPriceBook()')&&app.includes("$('#priceBookFields')")&&app.includes("$('#savePriceBook')"),'material prices must be managed on a dedicated reusable page');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
-assert.ok(html.includes('id="pricesSection"')&&html.includes('id="navPrices"'),'the material price book must have its own navigation page');
+assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
 assert.ok(sw.includes('3r-calcule-pwa-v93'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
