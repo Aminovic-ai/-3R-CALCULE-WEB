@@ -67,6 +67,18 @@
     if(count>10000) throw new RangeError('Too many ties in zone');
     return {count,baseCount,sharedBoundaryDeducted:sharedBoundaryAlreadyCounted,actualSpacingCm:baseCount>1?regionLengthM/(baseCount-1)*100:0};
   }
+  function foundationColumnTakeoff(options={}) {
+    const {lengthM,widthM,concreteHeightM,verticalBarLengthM,verticalBarsPerColumn,foundationCount,barDiameterMm=12,starterBendCm=70,tieDiameterMm=8,tieSpacingCm,tieCoverCm=3,tieHookExtensionsCm=24}=options;
+    const allowed=[6,8,10,12,14,16,18,20,22,25,28,32];
+    if (![lengthM,widthM,concreteHeightM,verticalBarLengthM,verticalBarsPerColumn,foundationCount,barDiameterMm,starterBendCm,tieDiameterMm,tieSpacingCm,tieCoverCm,tieHookExtensionsCm].every(finite) || !positive(lengthM)||!positive(widthM)||!positive(concreteHeightM)||!positive(verticalBarLengthM)||!Number.isInteger(verticalBarsPerColumn)||verticalBarsPerColumn<1||verticalBarsPerColumn>50||!Number.isInteger(foundationCount)||foundationCount<1||foundationCount>10000||!allowed.includes(Number(barDiameterMm))||!allowed.includes(Number(tieDiameterMm))||starterBendCm<=0||starterBendCm>300||tieSpacingCm<=0||tieCoverCm<0||tieHookExtensionsCm<=0) throw new RangeError('Invalid foundation column inputs');
+    const starterLengthM=verticalBarLengthM+starterBendCm/100;
+    if(starterLengthM>12+1e-9) throw new RangeError('Foundation starter bar exceeds 12 m');
+    const ties=countTies(concreteHeightM,tieSpacingCm);
+    const tieLengthM=tieCutLength(widthM,lengthM,tieCoverCm,tieDiameterMm,tieHookExtensionsCm);
+    if(tieLengthM>12+1e-9||ties.count*foundationCount>10000||verticalBarsPerColumn*foundationCount>10000) throw new RangeError('Foundation column reinforcement exceeds limits');
+    const concretePerColumnM3=lengthM*widthM*concreteHeightM;
+    return {starterLengthM,starterBendCm,starterVerticalLengthM:verticalBarLengthM,starterBarsPerColumn:verticalBarsPerColumn,starterBarsTotal:verticalBarsPerColumn*foundationCount,starterDiameterMm:Number(barDiameterMm),tiesPerColumn:ties.count,tiesTotal:ties.count*foundationCount,tieActualSpacingCm:ties.actualSpacingCm,tieSpacingCm,tieLengthM,tieDiameterMm:Number(tieDiameterMm),tieCoverCm,tieHookExtensionsCm,concretePerColumnM3,concreteTotalM3:concretePerColumnM3*foundationCount,foundationCount};
+  }
   function foundationGridTakeoff(lengthM,widthM,count,options={}) {
     const {diameterX=12,diameterY=12,spacingXcm,spacingYcm,deductionCm=5,bendLengthCm=20,stockLengthM=12,allowLap=false,lapLengthCm=0}=options;
     const allowed=[6,8,10,12,14,16,18,20,22,25,28,32];
@@ -181,5 +193,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,foundationGridTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,foundationGridTakeoff,foundationColumnTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
