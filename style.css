@@ -519,3 +519,86 @@ main{max-width:1160px;padding:28px 22px 116px}
  .tool-group .tool{grid-template-columns:34px minmax(0,1fr);column-gap:7px}
  .tool-group .tool-icon{width:33px;height:33px}
 }
+
+
+/* v91 — Clear, compact home information architecture */
+#projectsSection{display:none}
+.welcome{
+ min-height:0;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);
+ gap:22px;padding:25px 30px;border-radius:20px;
+}
+.welcome h1{font-size:clamp(25px,3.3vw,34px);margin:8px 0}
+.welcome p{font-size:13px}
+.stats{grid-template-columns:1fr;gap:7px;max-width:245px}
+.stats div{padding:9px 12px}
+.stats b{font-size:15px}
+#toolsSection{margin-top:25px}
+#toolsSection>.section-head{margin-bottom:12px}
+#toolsSection .section-head h2{font-size:23px}
+.stage-nav{
+ position:sticky;top:78px;z-index:30;display:flex;flex-wrap:nowrap;
+ overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;
+ gap:7px;margin:0 0 15px;padding:8px;border-radius:13px;
+ background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
+}
+.stage-nav::-webkit-scrollbar{display:none}
+.stage-nav a{flex:0 0 auto;min-width:max-content;padding:9px 13px;font-size:11px}
+.stage-nav a.selected{transform:none}
+.stage-reset{flex:0 0 auto;white-space:nowrap}
+.tool-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.tool-group{padding:15px;border-radius:16px;box-shadow:0 4px 15px rgba(18,43,73,.035)}
+.tool-group-head{padding-bottom:10px;margin-bottom:10px}
+.tool-group-head h3{font-size:13px}
+.tool-group-head p{font-size:9px}
+.group-count{display:none}
+.tool-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tool-group .tool{
+ min-height:76px;padding:9px;grid-template-columns:36px minmax(0,1fr);
+ column-gap:8px;border-radius:11px;
+}
+.tool-group .tool-icon{width:34px;height:34px;border-radius:10px}
+.tool-group .tool-icon svg{width:20px;height:20px}
+.tool-group .tool b{font-size:10px;line-height:1.45}
+.tool-group .tool small{font-size:8px;line-height:1.4}
+.tool-group-grid:has(.tool:only-child){grid-template-columns:minmax(0,1fr)}
+.tool-group-grid:has(.tool:only-child) .tool{min-height:64px}
+#stage-structure .tool-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#projectsSection{margin-top:25px}
+@media(max-width:760px){
+ main{padding:13px 12px 105px}
+ .top{height:64px}
+ .welcome{grid-template-columns:minmax(0,1fr);gap:12px;padding:19px 17px;border-radius:17px}
+ .welcome h1{font-size:23px;line-height:1.35;margin:6px 0}
+ .welcome p{font-size:11px;line-height:1.7}
+ .welcome .eyebrow{font-size:9px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:none;width:100%}
+ .stats div{align-items:flex-start;justify-content:center;gap:3px;padding:8px 7px}
+ .stats b{font-size:12px}
+ .stats small{font-size:8px;line-height:1.35;text-align:start}
+ #toolsSection{margin-top:19px}
+ #toolsSection .section-head h2{font-size:19px}
+ #toolsSection .section-head .eyebrow{font-size:9px}
+ .stage-nav{top:64px;gap:6px;margin:0 -1px 11px;padding:7px;border-radius:11px}
+ .stage-nav a{padding:8px 11px;font-size:10px}
+ .tool-groups{grid-template-columns:minmax(0,1fr);gap:9px}
+ .tool-group{padding:12px;border-radius:14px}
+ .tool-group-head{padding-bottom:8px;margin-bottom:8px}
+ .tool-group-head h3{font-size:12px}
+ .tool-group-head p{font-size:9px}
+ .tool-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .tool-group .tool{min-height:67px;padding:8px;grid-template-columns:34px minmax(0,1fr);column-gap:7px}
+ .tool-group .tool-icon{width:32px;height:32px}
+ .tool-group .tool b{font-size:10px}
+ .tool-group .tool small{font-size:8px}
+ #stage-structure .tool-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ .welcome{padding:17px 14px}
+ .welcome h1{font-size:21px}
+ .stats b{font-size:11px}
+ .stats small{font-size:7px}
+ .stage-nav a{padding:8px 9px;font-size:9px}
+ .tool-group .tool{grid-template-columns:30px minmax(0,1fr);column-gap:6px}
+ .tool-group .tool-icon{width:29px;height:29px}
+ .tool-group .tool-icon svg{width:18px;height:18px}
+}
