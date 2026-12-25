@@ -14,9 +14,7 @@ assert.ok(css.includes('@media(max-width:650px){')&&css.includes('.workspace-car
 assert.ok(css.includes('.fields>.field{'),'calculator input fields must have consistent visual grouping');
 assert.equal([...page.matchAll(/data-stage="[^"]+"/g)].length,7,'home page must have seven ordered construction stages');
 assert.equal([...page.matchAll(/class="tool-group-head" role="button" tabindex="0"/g)].length,7,'each construction category must be an accessible home-page entry');
-assert.ok(app.includes("document.body.classList.add('home-categories-mode')")&&app.includes("document.body.classList.add('stage-detail-mode')"),'home must show category tiles and open a dedicated stage page');
-assert.ok(app.includes("event.target.closest('#backToCategories')")&&app.includes("showTools();return;"),'each stage page must provide a working return-to-home action');
-assert.ok(css.includes('.home-categories-mode .tool-group-grid{display:none!important}')&&css.includes('.stage-detail-mode .tool-group-grid{display:grid}'),'home hides calculator tools until a category is opened');
+
 const toolButtons=[...page.matchAll(/<button class="tool[^"]*" data-tool="([^"]+)"/g)];
 assert.equal(toolButtons.length,14,'all fourteen calculator tools must be visible in the grouped home page');
 assert.equal(new Set(toolButtons.map(x=>x[1])).size,14,'calculator tool IDs must be unique');
@@ -26,6 +24,9 @@ assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focu
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+assert.ok(app.includes("document.body.classList.add('home-categories-mode')")&&app.includes("document.body.classList.add('stage-detail-mode')"),'home must show category tiles and open a dedicated stage page');
+assert.ok(app.includes("event.target.closest('#backToCategories')")&&app.includes("showTools();return;"),'each stage page must provide a working return-to-home action');
+assert.ok(css.includes('.home-categories-mode .tool-group-grid{display:none!important}')&&css.includes('.stage-detail-mode .tool-group-grid{display:grid}'),'home hides calculator tools until a category is opened');
 assert.ok(app.includes("tieBar:\"الكادرات\""),'Arabic reinforcement UI must call ties Kader');
 assert.ok(app.includes("tieRegionLength:'طول منطقة الكادرات (م)'"),'Arabic tie-zone label must use Kader');
 assert.ok(app.includes("tieSpacing:'المسافة القصوى بين الكادرات (سم)'"),'Arabic spacing label must use Kader');
