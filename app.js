@@ -564,25 +564,29 @@ function setPrimaryNav(active){
  const calc=$('#navCalc');if(calc)calc.hidden=!document.body.classList.contains('calculator-mode');
 }
 function showAllStages(){
- document.querySelectorAll('.tool-group').forEach(group=>group.hidden=false);
+ document.body.classList.remove('stage-detail-mode');
+ document.body.classList.add('home-categories-mode');
+ document.querySelectorAll('.tool-group').forEach(group=>{group.hidden=false;group.querySelector('#backToCategories')?.remove();});
  document.querySelectorAll('.stage-nav a').forEach(link=>{link.classList.remove('selected');link.removeAttribute('aria-current');});
  const reset=$('#showAllStages');if(reset)reset.hidden=true;
 }
 function showStage(stageId){
  const target=document.getElementById(stageId);if(!target)return;
- document.body.classList.remove('calculator-mode','projects-mode');
- document.querySelectorAll('.tool-group').forEach(group=>group.hidden=group!==target);
+ document.body.classList.remove('calculator-mode','projects-mode','prices-mode','home-categories-mode');
+ document.body.classList.add('stage-detail-mode');
+ document.querySelectorAll('.tool-group').forEach(group=>{group.hidden=group!==target;group.querySelector('#backToCategories')?.remove();});
+ target.insertAdjacentHTML('afterbegin','<button type="button" id="backToCategories" class="ghost stage-back">← '+(lang==='ar'?'العودة إلى الرئيسية':'Retour à l’accueil')+'</button>');
  document.querySelectorAll('.stage-nav a').forEach(link=>{const selected=link.getAttribute('href')==='#'+stageId;link.classList.toggle('selected',selected);if(selected)link.setAttribute('aria-current','step');else link.removeAttribute('aria-current');});
- const reset=$('#showAllStages');if(reset)reset.hidden=false;
+ const reset=$('#showAllStages');if(reset)reset.hidden=true;
  setPrimaryNav('navHome');$('#toolsSection')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function showTools(){document.body.classList.remove('calculator-mode','projects-mode','prices-mode');showAllStages();setPrimaryNav('navHome');window.scrollTo({top:0,behavior:'smooth'});}
-function showCalculator(){document.body.classList.remove('projects-mode','prices-mode');document.body.classList.add('calculator-mode');setPrimaryNav('navCalc');window.scrollTo({top:0,behavior:'smooth'});}
-function showProjectsPage(){document.body.classList.remove('calculator-mode','prices-mode');document.body.classList.add('projects-mode');showProjectList();setPrimaryNav('navProjects');window.scrollTo({top:0,behavior:'smooth'});}
+function showCalculator(){document.body.classList.remove('projects-mode','prices-mode','home-categories-mode','stage-detail-mode');document.body.classList.add('calculator-mode');setPrimaryNav('navCalc');window.scrollTo({top:0,behavior:'smooth'});}
+function showProjectsPage(){document.body.classList.remove('calculator-mode','prices-mode','home-categories-mode','stage-detail-mode');document.body.classList.add('projects-mode');showProjectList();setPrimaryNav('navProjects');window.scrollTo({top:0,behavior:'smooth'});}
 $('#navHome')?.addEventListener('click',showTools);
 $('#navCalc')?.addEventListener('click',showCalculator);
 $('#navProjects')?.addEventListener('click',showProjectsPage);
-function showPricesPage(){document.body.classList.remove('calculator-mode','projects-mode');document.body.classList.add('prices-mode');setPrimaryNav('navPrices');renderPriceBook();window.scrollTo({top:0,behavior:'smooth'});}
+function showPricesPage(){document.body.classList.remove('calculator-mode','projects-mode','home-categories-mode','stage-detail-mode');document.body.classList.add('prices-mode');setPrimaryNav('navPrices');renderPriceBook();window.scrollTo({top:0,behavior:'smooth'});}
 $('#navPrices')?.addEventListener('click',showPricesPage);
 document.addEventListener('click',event=>{
  const button=event.target.closest('#savePriceBook');
@@ -615,6 +619,14 @@ document.addEventListener('click',event=>{
 },true);
 $('#showAllStages')?.addEventListener('click',showAllStages);
 document.querySelectorAll('.stage-nav a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showStage(link.getAttribute('href').slice(1));}));
+document.addEventListener('click',event=>{
+ if(event.target.closest('#backToCategories')){event.preventDefault();showTools();return;}
+ const head=event.target.closest('.tool-group-head');
+ if(head&&document.body.classList.contains('home-categories-mode'))showStage(head.closest('.tool-group')?.id);
+});
+document.querySelectorAll('.tool-group-head').forEach(head=>head.addEventListener('keydown',event=>{
+ if((event.key==='Enter'||event.key===' ')&&document.body.classList.contains('home-categories-mode')){event.preventDefault();showStage(head.closest('.tool-group')?.id);}
+}));
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));drawTool();showCalculator();});
 $('#backToTools').onclick=showTools;
 $('#lang').onclick=()=>{lang=lang==='ar'?'fr':'ar';renderText();drawTool();renderProjects();renderPriceBook();const status=$('#priceBookStatus');if(status&&!status.hidden)status.textContent=t('pricesSaved');if(activeProjectIndex!==null)renderProjectDetail(activeProjectIndex)};
