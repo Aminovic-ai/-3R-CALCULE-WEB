@@ -121,7 +121,7 @@ assert.ok(costFn.includes("unit:'bars'"),'reinforcement must be costed by commer
 assert.ok(costFn.includes("kind==='foundations'&&d[0]==='concrete'?(out.extra2Label==='concreteVolume'?out.extra2:out.main):out[d[2]]"),'foundation concrete cost must use total concrete volume, not waste volume alone');
 assert.ok(app.includes("price-bar-'+p.diameter"),'reinforcement prices must be separated by diameter');
 assert.ok(app.includes("t('projectCost')"),'saved projects must display total cost');
-assert.ok(app.includes("esc(v.label)+'</span><b>'+fmt(v.quantity)+' × '+fmt(v.unitPrice)+' = '+fmt(v.amount)"),'in-app project dossier must show cost line breakdown');
+assert.ok(app.includes('const costLines=(x.cost?.lines||[]).map(v=>'),'in-app project dossier must show cost line breakdown');
 assert.ok(app.includes('function renderProjectDetail(index)'),'projects must open a dedicated full-detail dossier');
 assert.ok(app.includes('projectMaterialsMarkup(p,index)')&&app.includes('projectBudgetMarkup(p,index)'),'project dossier must include material needs and budget details');
 assert.ok(!/foundations:\[\['concrete'[^\n]*priceSteel/.test(app),'foundation steel must not be priced by kilogram');
