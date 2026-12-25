@@ -75,6 +75,16 @@
     if(clearWidth<=0||clearHeight<=0) throw new RangeError('Epingle cover exceeds section');
     return clearWidth+2*clearHeight+hookExtensionsCm/100;
   }
+  function columnTieZones(heightM,endZoneLengthM=0.8,endSpacingCm=10,middleSpacingCm=15){
+    if(![heightM,endZoneLengthM,endSpacingCm,middleSpacingCm].every(finite)||endZoneLengthM<=0||endSpacingCm<=0||middleSpacingCm<=0||heightM<=2*endZoneLengthM+middleSpacingCm/100) throw new RangeError('Invalid column tie zones');
+    const middleLengthM=Number(heightM)-2*Number(endZoneLengthM);
+    const definitions=[
+      {key:'bottom',lengthM:Number(endZoneLengthM),spacingCm:Number(endSpacingCm),sharedBoundaryAlreadyCounted:false},
+      {key:'middle',lengthM:middleLengthM,spacingCm:Number(middleSpacingCm),sharedBoundaryAlreadyCounted:true},
+      {key:'top',lengthM:Number(endZoneLengthM),spacingCm:Number(endSpacingCm),sharedBoundaryAlreadyCounted:true}
+    ];
+    return definitions.map(zone=>{const count=countTies(zone.lengthM,zone.spacingCm,zone.sharedBoundaryAlreadyCounted);const deductions=zone.key==='middle'?2:(zone.sharedBoundaryAlreadyCounted?1:0);return {...zone,...count,count:Math.max(1,count.baseCount-deductions),sharedBoundaryDeducted:deductions>0};});
+  }
   function countTies(regionLengthM,maxSpacingCm,sharedBoundaryAlreadyCounted=false){
     if(!positive(regionLengthM)||!positive(maxSpacingCm)||typeof sharedBoundaryAlreadyCounted!=='boolean') throw new RangeError('Invalid tie zone');
     const baseCount=Math.ceil(regionLengthM/(maxSpacingCm/100)-1e-9)+1;
@@ -208,5 +218,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,diamondTieSide,rectangularTieCutLength,foundationGridTakeoff,foundationColumnTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,epingleCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,diamondTieSide,rectangularTieCutLength,columnTieZones,foundationGridTakeoff,foundationColumnTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,epingleCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
