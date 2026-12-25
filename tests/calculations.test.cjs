@@ -149,7 +149,9 @@ assert.ok(app.includes("tool==='foundations'?fmt(out.extra2)+' m³'"),'foundatio
 assert.ok(!app.includes("كمية الحديد الإجمالية:"),'foundation results must not lead with decimal steel mass instead of workshop bar counts');
 assert.ok(app.includes("foundations:['foundationType','length','width','height','count','barDiameterX','barSpacingX','barDiameterY','barSpacingY','lapLengthCm']"),'foundation form should contain essential inputs and optional lap');
 assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,lapLengthCm:0,concreteWaste:0"),'foundation agreed bend, deduction and lap defaults must be explicit');
-assert.ok(app.includes('function renderPriceBook()')&&app.includes("$('#priceBookFields')")&&app.includes("$('#savePriceBook')"),'material prices must be managed on a dedicated reusable page');
+assert.ok(app.includes('function renderPriceBook()')&&app.includes("$('#priceBookFields')")&&app.includes("closest('#savePriceBook')"),'material prices must be managed on a dedicated reusable page with delegated save handling');
+assert.ok(app.includes("document.addEventListener('click',event=>")&&app.includes("closest('#savePriceBook')")&&app.includes("status.textContent=t('pricesSaved')"),'price saving must use a resilient delegated click handler and show visible confirmation');
+assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
 assert.ok(sw.includes('3r-calcule-pwa-v97'),'offline cache must be bumped for the dedicated price book');
