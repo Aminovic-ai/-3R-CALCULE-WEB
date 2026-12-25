@@ -575,7 +575,12 @@ function showStage(stageId){
  document.body.classList.remove('calculator-mode','projects-mode','prices-mode','home-categories-mode');
  document.body.classList.add('stage-detail-mode');
  document.querySelectorAll('.tool-group').forEach(group=>{group.hidden=group!==target;group.querySelector('#backToCategories')?.remove();});
- target.insertAdjacentHTML('afterbegin','<button type="button" id="backToCategories" class="ghost stage-back">← '+(lang==='ar'?'العودة إلى الرئيسية':'Retour à l’accueil')+'</button>');
+ const back=document.createElement('button');
+ back.type='button';back.id='backToCategories';back.className='ghost stage-back';
+ back.textContent='← '+(lang==='ar'?'العودة إلى الرئيسية':'Retour à l’accueil');
+ back.setAttribute('aria-label',lang==='ar'?'العودة إلى الرئيسية':'Retour à l’accueil');
+ back.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();showTools();});
+ target.prepend(back);
  document.querySelectorAll('.stage-nav a').forEach(link=>{const selected=link.getAttribute('href')==='#'+stageId;link.classList.toggle('selected',selected);if(selected)link.setAttribute('aria-current','step');else link.removeAttribute('aria-current');});
  const reset=$('#showAllStages');if(reset)reset.hidden=true;
  setPrimaryNav('navHome');$('#toolsSection')?.scrollIntoView({behavior:'smooth',block:'start'});
