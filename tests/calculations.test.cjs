@@ -26,6 +26,9 @@ const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
 assert.ok(app.includes("document.body.classList.add('home-categories-mode')")&&app.includes("document.body.classList.add('stage-detail-mode')"),'home must show category tiles and open a dedicated stage page');
+assert.ok(page.includes('id="pricesBackHome"'),'prices page must include a dedicated home return button');
+assert.ok(app.includes("back.onclick=showTools"),'prices page back button must return directly to the home categories');
+assert.ok(css.includes('.prices-back{display:flex;')&&css.includes('touch-action:manipulation'),'prices back button must be visible and tappable');
 assert.ok(app.includes("back.addEventListener('click'")&&app.includes("event.stopPropagation();showTools();"),'each dynamically created stage back button must own a direct click handler');
 assert.ok(app.includes("target.prepend(back)"),'stage back button must be inserted before the stage content');
 assert.ok(css.includes('.stage-back{position:relative;z-index:5;')&&css.includes('touch-action:manipulation'),'stage back button must remain visible and tappable on mobile');
@@ -166,7 +169,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v106'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v107'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
