@@ -638,3 +638,48 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 .prices-mode #pricesSection{display:block!important;max-width:760px;min-height:0;margin:0 auto;padding:clamp(14px,3vw,24px)}
 .prices-mode #pricesSection .price-book-intro{margin:4px 0 16px}
 .prices-mode #pricesSection .price-book-fields{gap:14px}
+
+/* v103: isolated projects index and full project dossier */
+.projects-mode .top,.projects-mode .bottom-nav,.projects-mode footer{display:none!important}
+.projects-mode main{padding-top:12px!important;padding-bottom:24px!important}
+.projects-mode #projectsSection{max-width:920px;min-height:0;margin:0 auto;padding:clamp(12px,3vw,24px);border:1px solid #e2eaf3;border-radius:22px;background:#fff;box-shadow:0 12px 32px rgba(12,39,77,.055)}
+.projects-mode #projectListView[hidden],.projects-mode #projectDetailView[hidden]{display:none!important}
+.project-list-actions,.project-detail-toolbar,.project-detail-toolbar-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.project-list-actions{justify-content:flex-end}
+.project-detail-toolbar{justify-content:space-between;margin-bottom:18px}
+.project-detail-toolbar-actions{justify-content:flex-end}
+.project-detail-title{padding:20px;border-radius:17px;background:linear-gradient(120deg,#eaf4ff,#f7f9ff);border:1px solid #e0eaf6}
+.project-detail-title h2{margin:5px 0;color:#17385e;font-size:clamp(22px,4vw,30px)}
+.project-detail-title p{margin:0;color:#718197;font-size:12px}
+.project-detail-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.project-detail-metrics>div{min-width:0;padding:13px;border:1px solid #e2eaf3;border-radius:13px;background:#fff}
+.project-detail-metrics small,.project-detail-metrics b{display:block}
+.project-detail-metrics small{font-size:10px;color:#718197}
+.project-detail-metrics b{margin-top:5px;color:#1769aa;font-size:16px;overflow-wrap:anywhere}
+.project-detail-section{margin-top:20px}
+.project-detail-section>h3{font-size:16px;color:#183451;margin:0 0 10px}
+.project-calculations{display:grid;gap:13px}
+.project-calculation{padding:15px;border:1px solid #e0e8f2;border-radius:15px;background:#fff;box-shadow:0 5px 16px rgba(13,42,78,.035)}
+.project-calculation-head,.project-calculation-head>div:first-child{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.project-calculation-head>div:first-child{justify-content:flex-start}
+.project-calculation-head small{display:block;color:#718197;font-size:10px}
+.project-calc-number{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#eaf4ff;color:#1769aa;font-weight:900}
+.project-detail-result{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:11px 13px;border-radius:11px;background:#f1f7fd}
+.project-detail-result small{color:#718197;font-size:11px}
+.project-detail-result b{color:#1769aa;font-size:18px}
+.project-detail-extra{white-space:pre-line;font-size:12px;color:#536b84}
+.project-detail-sub{margin-top:12px;padding-top:11px;border-top:1px solid #edf1f6}
+.project-detail-sub> b{display:block;margin-bottom:8px;color:#244b73;font-size:12px}
+.project-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.project-detail-pair{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:9px;background:#f7f9fc;font-size:11px}
+.project-detail-pair span{color:#718197}
+.project-detail-pair b{text-align:end;overflow-wrap:anywhere}
+.project-detail-table{overflow-x:auto}
+.project-detail-table table{width:100%;border-collapse:collapse;font-size:11px}
+.project-detail-table th,.project-detail-table td{padding:8px;border:1px solid #e3ebf4;text-align:start;white-space:nowrap}
+.project-detail-table th{background:#f1f6fb;color:#244b73}
+.project-detail-total{display:block;margin-top:8px;color:#1769aa}
+.project-detail-warning{display:block;color:#a76518;margin-top:5px}
+.project-detail-bottom{display:flex;justify-content:flex-start;margin-top:18px}
+.projects-mode .project{width:100%}
+@media(max-width:650px){.project-detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.project-calculation-head{align-items:flex-start;flex-direction:column}.project-detail-grid{grid-template-columns:1fr}.project-detail-toolbar{align-items:stretch;flex-direction:column}.project-detail-toolbar>button,.project-detail-toolbar-actions button{flex:1}.project-list-actions{width:100%;justify-content:space-between}.projects-mode #projectsSection{padding:12px;border-radius:16px}}
