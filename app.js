@@ -565,7 +565,7 @@ document.addEventListener('click',event=>{
  }
  status.textContent=t('pricesSaved');
  status.hidden=false;
-});
+},true);
 $('#showAllStages')?.addEventListener('click',showAllStages);
 document.querySelectorAll('.stage-nav a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showStage(link.getAttribute('href').slice(1));}));
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));drawTool();showCalculator();});
