@@ -243,3 +243,7 @@ assert.ok(!app.includes("new Date(cleanDate+'T00:00:00').toISOString()"), 'purch
 assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)"), 'priced purchases must be included in actual budget totals');
 assert.ok(app.includes("(p.purchaseLog||[]).map(x=>'<tr>"), 'printable project report must include purchase records');
 assert.ok(app.includes('بعض المشتريات بلا سعر')&&app.includes('المجموع الفعلي جزئي'), 'unpriced purchases must be disclosed as excluded from actual totals');
+
+assert.ok(typeof CalcEngine.epingleCutLength==='function','epingle cut length helper must be exported');
+assert.ok(Math.abs(CalcEngine.epingleCutLength(0.30,0.50,3,8,20)-0.30+0.03+0.008-0.20-0.03-0.008)<1e-9,'epingle length must include its U shape and two hook extensions');
+assert.ok(app.includes("['tieLarge'")&&app.includes("['tieSmall'")&&app.includes("['epingle'"),'column double cadres and beam epingle must be separate reinforcement rows');
