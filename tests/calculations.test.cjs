@@ -244,6 +244,11 @@ assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0
 assert.ok(app.includes("(p.purchaseLog||[]).map(x=>'<tr>"), 'printable project report must include purchase records');
 assert.ok(app.includes('بعض المشتريات بلا سعر')&&app.includes('المجموع الفعلي جزئي'), 'unpriced purchases must be disclosed as excluded from actual totals');
 
+assert.ok(typeof CalcEngine.diamondTieSide==='function','double-cadre side helper must be exported');
+near(CalcEngine.diamondTieSide(.25,.25),Math.SQRT2*.125);
+near(CalcEngine.diamondTieSide(.25,.20),Math.hypot(.125,.10));
+assert.throws(()=>CalcEngine.diamondTieSide(0,.25));
+assert.ok(app.includes('syncColumnSmallTieDimensions')&&app.includes('ضلع الكادر الصغير المحسوب'),'column small cadre dimensions must auto-follow the large cadre as a four-equal-side diamond');
 assert.ok(typeof CalcEngine.epingleCutLength==='function','epingle cut length helper must be exported');
 const epingleOffset=3/100+8/2000;
 assert.ok(Math.abs(CalcEngine.epingleCutLength(0.30,0.50,3,8,20)-((0.30-2*epingleOffset)+2*(0.50-2*epingleOffset)+0.20))<1e-9,'epingle length must include its U shape and two hook extensions');
