@@ -607,3 +607,11 @@ main{max-width:1160px;padding:28px 22px 116px}
 
 /* Visible confirmation for the reusable material price book */
 .price-book-status{margin:12px 0 0;padding:12px 14px;border:1px solid #b8dfca;border-radius:12px;background:#f0faf4;color:#17643a;font-weight:700;text-align:center;line-height:1.7}
+
+/* Clear, readable diameter labels in the reusable rebar price list */
+.price-book-group .price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.price-book-group .field{min-width:0;padding:12px;border:1px solid #dce7f2;border-radius:12px;background:#fbfdff}
+.price-book-group .field label{display:block;min-height:2.8em;margin-bottom:8px;color:var(--navy);font-size:13px;font-weight:800;line-height:1.65;overflow-wrap:anywhere}
+.price-book-group .field label small{display:block;margin-top:3px;color:#8a6a28;font-size:11px;font-weight:700}
+.price-book-group .field input{width:100%;min-width:0}
+@media(max-width:420px){.price-book-group .price-grid{grid-template-columns:1fr}.price-book-group .field label{min-height:0}}
