@@ -57,6 +57,10 @@
     if(![widthM,heightM].every(finite)||widthM<=0||heightM<=0) throw new RangeError('Invalid double-cadre dimensions');
     return Math.hypot(Number(widthM)/2,Number(heightM)/2);
   }
+  function rectangularTieCutLength(widthM,heightM,hookExtensionsCm){
+    if(![widthM,heightM,hookExtensionsCm].every(finite)||widthM<=0||heightM<=0||hookExtensionsCm<=0) throw new RangeError('Invalid rectangular tie dimensions');
+    return 2*(Number(widthM)+Number(heightM))+Number(hookExtensionsCm)/100;
+  }
   function tieCutLength(widthM,heightM,coverCm,diameterMm,hookExtensionsCm=0){
     if(![widthM,heightM,coverCm,diameterMm,hookExtensionsCm].every(finite)||widthM<=0||heightM<=0||coverCm<0||diameterMm<=0||hookExtensionsCm<=0) throw new RangeError('Invalid tie dimensions');
     const axisOffset=coverCm/100+diameterMm/2000;
@@ -204,5 +208,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,diamondTieSide,foundationGridTakeoff,foundationColumnTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,epingleCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,diamondTieSide,rectangularTieCutLength,foundationGridTakeoff,foundationColumnTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,epingleCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
