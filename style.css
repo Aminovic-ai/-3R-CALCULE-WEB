@@ -630,3 +630,11 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 .prices-mode #welcomeSection,.prices-mode #toolsSection,.prices-mode #workspaceCard,.prices-mode #projectsSection,.prices-mode #safetySection{display:none!important}
 .prices-mode #pricesSection{display:block!important}
 .price-link-panel small{line-height:1.7}
+
+
+/* v102: focused material-price screen */
+.prices-mode .top,.prices-mode .bottom-nav,.prices-mode footer{display:none!important}
+.prices-mode main{padding-top:12px!important;padding-bottom:24px!important}
+.prices-mode #pricesSection{display:block!important;max-width:760px;min-height:0;margin:0 auto;padding:clamp(14px,3vw,24px)}
+.prices-mode #pricesSection .price-book-intro{margin:4px 0 16px}
+.prices-mode #pricesSection .price-book-fields{gap:14px}
