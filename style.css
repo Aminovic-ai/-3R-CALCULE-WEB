@@ -635,6 +635,7 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 /* v102: focused material-price screen */
 .prices-mode .top,.prices-mode .bottom-nav,.prices-mode footer{display:none!important}
 .prices-mode main{padding-top:12px!important;padding-bottom:24px!important}
+.prices-back{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:48px;margin:0 0 14px;padding:10px 14px;border:1px solid #cbdced;border-radius:12px;background:#f2f7fd;color:#174f91;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .prices-mode #pricesSection{display:block!important;max-width:760px;min-height:0;margin:0 auto;padding:clamp(14px,3vw,24px)}
 .prices-mode #pricesSection .price-book-intro{margin:4px 0 16px}
 .prices-mode #pricesSection .price-book-fields{gap:14px}
