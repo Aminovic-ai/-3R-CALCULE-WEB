@@ -257,6 +257,9 @@ assert.ok(Math.abs(CalcEngine.epingleCutLength(0.30,0.50,3,8,20)-((0.30-2*epingl
 assert.ok(app.includes("['tieLarge'")&&app.includes("['tieSmall'")&&app.includes("['epingle'"),'column double cadres and beam epingle must be separate reinforcement rows');
 
 
+assert.ok(app.includes('تفاصيل قص الحديد والكادرات')&&app.includes('خطة القضبان التجارية 12م والبقايا'),'project report must expose individual reinforcement cuts and 12m stock/offcut allocation');
+assert.ok(app.includes('reusedLengthM')&&app.includes('producedOffcutsM'),'project report must show reused steel length and new offcuts');
+
 // Double-cadre column rows are pooled by diameter and cut from 12m commercial bars.
 const largeCadreLength=C.rectangularTieCutLength(.25,.25,20);
 const smallCadreSide=C.diamondTieSide(.25,.25);
