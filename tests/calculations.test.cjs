@@ -257,6 +257,8 @@ assert.ok(Math.abs(CalcEngine.epingleCutLength(0.30,0.50,3,8,20)-((0.30-2*epingl
 assert.ok(app.includes("['tieLarge'")&&app.includes("['tieSmall'")&&app.includes("['epingle'"),'column double cadres and beam epingle must be separate reinforcement rows');
 
 
+const serviceWorker=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+assert.match(serviceWorker,/3r-calcule-pwa-v97/,'PWA cache version must advance whenever deployed application assets change');
 assert.ok(app.includes('تفاصيل قص الحديد والكادرات')&&app.includes('خطة القضبان التجارية 12م والبقايا'),'project report must expose individual reinforcement cuts and 12m stock/offcut allocation');
 assert.ok(app.includes('reusedLengthM')&&app.includes('producedOffcutsM'),'project report must show reused steel length and new offcuts');
 
