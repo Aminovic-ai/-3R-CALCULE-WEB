@@ -720,3 +720,28 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
  .stage-detail-mode .tool-group{padding:11px}
  .stage-detail-mode .tool-group-head h3{font-size:17px}
 }
+
+
+/* v105: vivid, consistent construction-stage icon system */
+.home-categories-mode .tool-group-head{gap:12px}
+.stage-icon{position:relative;isolation:isolate;display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:19px;color:#fff;box-shadow:0 9px 18px rgba(20,55,95,.18),inset 0 1px 0 rgba(255,255,255,.42);transition:transform .22s ease,filter .22s ease}
+.stage-icon:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 58%);z-index:-1}
+.stage-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.tool-group-head:hover .stage-icon{transform:translateY(-3px) rotate(-3deg);filter:saturate(1.15)}
+.stage-icon-prep{background:linear-gradient(145deg,#f59e0b,#d97706)}
+.stage-icon-foundation{background:linear-gradient(145deg,#0ea5e9,#2563eb)}
+.stage-icon-structure{background:linear-gradient(145deg,#6366f1,#4338ca)}
+.stage-icon-masonry{background:linear-gradient(145deg,#f97316,#dc4b27)}
+.stage-icon-technical{background:linear-gradient(145deg,#14b8a6,#0f766e)}
+.stage-icon-finishing{background:linear-gradient(145deg,#ec4899,#be185d)}
+.stage-icon-management{background:linear-gradient(145deg,#8b5cf6,#5b21b6)}
+.home-categories-mode .tool-group-head>div{flex:1;min-width:0}
+.home-categories-mode .tool-group-head:after{content:"‹";font-size:24px;background:#edf3fb;color:#315b86}
+.stage-detail-mode .stage-icon{flex-basis:52px;width:52px;height:52px;border-radius:16px}
+.stage-detail-mode .stage-icon svg{width:30px;height:30px}
+@media(max-width:520px){
+ .home-categories-mode .tool-group-head{min-height:116px;padding:12px 9px;gap:7px}
+ .stage-icon{flex-basis:43px;width:43px;height:43px;border-radius:14px}
+ .stage-icon svg{width:27px;height:27px}
+ .home-categories-mode .tool-group-head:after{flex-basis:22px;width:22px;height:22px;font-size:20px}
+}
