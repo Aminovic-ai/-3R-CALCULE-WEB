@@ -36,7 +36,7 @@ assert.ok(app.includes('لا تترك امتداد الخطافات صفراً')
 assert.ok(app.includes('r.autoCutLength>0&&r.coverCm>0&&r.hookExtensionsCm>0'),'automatic tie rows must reject zero hook extension at form validation');
 assert.ok(app.includes('لتجنب احتساب الخرسانة مرتين')&&app.includes('éviter les doubles comptages'),'beam and column takeoff must warn about concrete overlap double-counting');
 assert.ok(app.includes('spacing.hidden=!tie'),'tie spacing input must be hidden for ordinary longitudinal bars');
-assert.ok(app.includes("let wasTie=kind.value==='tie'" )&&app.includes("qty.value=isTie?'':String(tool==='foundations'?5:tool==='column'?4:2)"),'switching between cadre and longitudinal bar must reset quantity instead of reusing the auto-count');
+assert.ok(app.includes("let wasTie=isTieKind(kind.value)" )&&app.includes("qty.value=isTie?'':String(tool==='foundations'?5:tool==='column'?4:2)"),'switching between cadre and longitudinal bar must reset quantity instead of reusing the auto-count');
 assert.ok(app.includes("const concreteBase=tool==='beam'?vals.length*vals.width*vals.height*multiplier:tool==='column'?vals.height*vals.width*vals.depth*multiplier"),'beam and column concrete quantities must multiply section volume by element length/height and count exactly once');
 assert.ok(app.includes('const len=r.qty*r.length*multiplier'),'reinforcement pieces must multiply per-element quantity by element count exactly once');
 assert.ok(app.includes('allocateSavedRebar(p,record)')&&app.includes('rebarOffcutsByDiameter'),'saved project calculations must persist rebar remnants by diameter');
@@ -152,7 +152,7 @@ assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,lapLengthCm:0,concret
 assert.ok(app.includes('function renderPriceBook()')&&app.includes("$('#priceBookFields')")&&app.includes("$('#savePriceBook')"),'material prices must be managed on a dedicated reusable page');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v94'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v95'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
@@ -206,7 +206,7 @@ assert.ok(app.includes("concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['
 assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements must be grouped by diameter and 12m commercial bars');
 assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
 assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
-assert.ok(sw.includes('3r-calcule-pwa-v94'), 'offline cache must be bumped for purchase cost estimates');
+assert.ok(sw.includes('3r-calcule-pwa-v95'), 'offline cache must be bumped for purchase cost estimates');
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
 assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
@@ -215,7 +215,7 @@ assert.ok(app.includes('function printProjectPurchaseList(p)')&&app.includes('wi
 assert.ok(app.includes("Number(a.key.split(':')[1])-Number(b.key.split(':')[1])"), 'rebar purchase rows must be sorted by diameter');
 assert.ok(app.includes('data.legacy?'), 'purchase list must warn about legacy calculations with incomplete material details');
 assert.ok(css.includes('.purchase-list-button{')&&css.includes('@media(max-width:520px){.purchase-list-button'), 'purchase-list action must adapt to mobile layouts');
-assert.ok(sw.includes('3r-calcule-pwa-v94'), 'offline cache must be bumped for v87');
+assert.ok(sw.includes('3r-calcule-pwa-v95'), 'offline cache must be bumped for v87');
 
 assert.ok(app.includes('function purchasePriceId(key)'), 'purchase cost must map each material to its saved unit price');
 assert.ok(app.includes('function projectPurchaseEstimate(data)'), 'purchase list must estimate remaining material costs');
@@ -223,7 +223,7 @@ assert.ok(app.includes('missingCount')&&app.includes('estimate.complete'), 'miss
 assert.ok(app.includes("priceConcrete")&&app.includes("priceBrick")&&app.includes("priceMortar")&&app.includes("pricePipe")&&app.includes("priceCable")&&app.includes("priceTile")&&app.includes("pricePaint")&&app.includes("pricePlaster"), 'all material types must use existing unit-price fields');
 assert.ok(app.includes("price-bar-'+match[1]"), 'rebar prices must match the 12m bar diameter');
 assert.ok(app.includes('estimateHtml')&&app.includes("Prix unitaire")&&app.includes("Coût estimatif"), 'print list must show unit prices and estimated subtotals');
-assert.ok(sw.includes('3r-calcule-pwa-v94'), 'offline cache must be bumped for v87');
+assert.ok(sw.includes('3r-calcule-pwa-v95'), 'offline cache must be bumped for v87');
 
 assert.ok(app.includes('الأسعار مأخوذة من لوحة أسعار الوحدة المحفوظة على هذا الهاتف')&&app.includes('prix proviennent du référentiel local enregistré sur cet appareil'), 'purchase estimate must disclose its local saved price source');
 
@@ -235,7 +235,7 @@ assert.ok(app.includes('oldQty-Number(record.quantity||0)'), 'deleting a purchas
 assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)"), 'actual project budget must include priced material purchases');
 assert.ok(app.includes('سجل المشتريات')&&app.includes('السعر غير مسجل'), 'purchase history must show records with missing prices clearly');
 assert.ok(app.includes('data-purchase-add')&&app.includes('data-purchase-del'), 'purchase register controls must be wired');
-assert.ok(sw.includes('3r-calcule-pwa-v94'), 'offline cache must be bumped for purchase ledger');
+assert.ok(sw.includes('3r-calcule-pwa-v95'), 'offline cache must be bumped for purchase ledger');
 
 assert.ok(app.includes('dateParts=/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/')&&app.includes('check.getFullYear()===year&&check.getMonth()===month-1&&check.getDate()===day'), 'purchase register must validate calendar dates using local date parts without UTC shifts');
 assert.ok(app.includes('now.getFullYear()')&&app.includes('now.getMonth()+1')&&app.includes('now.getDate()'), 'purchase date default must use the phone local date');
@@ -243,3 +243,8 @@ assert.ok(!app.includes("new Date(cleanDate+'T00:00:00').toISOString()"), 'purch
 assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)"), 'priced purchases must be included in actual budget totals');
 assert.ok(app.includes("(p.purchaseLog||[]).map(x=>'<tr>"), 'printable project report must include purchase records');
 assert.ok(app.includes('بعض المشتريات بلا سعر')&&app.includes('المجموع الفعلي جزئي'), 'unpriced purchases must be disclosed as excluded from actual totals');
+
+assert.ok(typeof CalcEngine.epingleCutLength==='function','epingle cut length helper must be exported');
+const epingleOffset=3/100+8/2000;
+assert.ok(Math.abs(CalcEngine.epingleCutLength(0.30,0.50,3,8,20)-((0.30-2*epingleOffset)+2*(0.50-2*epingleOffset)+0.20))<1e-9,'epingle length must include its U shape and two hook extensions');
+assert.ok(app.includes("['tieLarge'")&&app.includes("['tieSmall'")&&app.includes("['epingle'"),'column double cadres and beam epingle must be separate reinforcement rows');
