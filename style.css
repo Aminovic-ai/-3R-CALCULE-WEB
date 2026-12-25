@@ -709,7 +709,7 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 .stage-detail-mode .tool-group-head h3{font-size:19px}
 .stage-detail-mode .tool-group-head p{font-size:12px}
 .stage-detail-mode .tool-group-grid{display:grid}
-.stage-back{width:100%;min-height:45px;margin-bottom:8px;text-align:start;background:#f5f8fc}
+.stage-back{position:relative;z-index:5;display:flex!important;align-items:center;justify-content:flex-start;width:100%;min-height:48px;margin:0 0 12px;padding:10px 14px;text-align:start;background:#f5f8fc;color:#174f91;border:1px solid #cbdced;border-radius:12px;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(max-width:520px){
  .home-categories-mode .tool-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .home-categories-mode .tool-group{border-radius:15px}
