@@ -246,7 +246,7 @@ assert.ok(app.includes('بعض المشتريات بلا سعر')&&app.includes(
 
 assert.ok(typeof C.diamondTieSide==='function','double-cadre side helper must be exported');
 near(C.diamondTieSide(.25,.25),Math.SQRT2*.125);
-near(C.rectangularTieCutLength(.25,.25,20),1.40);
+near(C.rectangularTieCutLength(.25,.25,20),1.20);
 near(C.rectangularTieCutLength(C.diamondTieSide(.25,.25),C.diamondTieSide(.25,.25),20),4*Math.SQRT2*.125+.20);
 near(C.diamondTieSide(.25,.20),Math.hypot(.125,.10));
 assert.throws(()=>C.diamondTieSide(0,.25));
