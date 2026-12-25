@@ -591,7 +591,13 @@ function showProjectsPage(){document.body.classList.remove('calculator-mode','pr
 $('#navHome')?.addEventListener('click',showTools);
 $('#navCalc')?.addEventListener('click',showCalculator);
 $('#navProjects')?.addEventListener('click',showProjectsPage);
-function showPricesPage(){document.body.classList.remove('calculator-mode','projects-mode','home-categories-mode','stage-detail-mode');document.body.classList.add('prices-mode');setPrimaryNav('navPrices');renderPriceBook();window.scrollTo({top:0,behavior:'smooth'});}
+function showPricesPage(){
+ const back=$('#pricesBackHome');
+ if(back){
+  back.textContent='← '+(lang==='ar'?'العودة إلى الرئيسية':'Retour à l’accueil');
+  back.onclick=showTools;
+ }
+document.body.classList.remove('calculator-mode','projects-mode','home-categories-mode','stage-detail-mode');document.body.classList.add('prices-mode');setPrimaryNav('navPrices');renderPriceBook();window.scrollTo({top:0,behavior:'smooth'});}
 $('#navPrices')?.addEventListener('click',showPricesPage);
 document.addEventListener('click',event=>{
  const button=event.target.closest('#savePriceBook');
