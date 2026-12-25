@@ -150,7 +150,7 @@ assert.ok(!app.includes("كمية الحديد الإجمالية:"),'foundation
 assert.ok(app.includes("foundations:['foundationType','length','width','height','count','barDiameterX','barSpacingX','barDiameterY','barSpacingY','lapLengthCm']"),'foundation form should contain essential inputs and optional lap');
 assert.ok(app.includes("coverDeductionCm:5,bendLengthCm:20,lapLengthCm:0,concreteWaste:0"),'foundation agreed bend, deduction and lap defaults must be explicit');
 assert.ok(app.includes('function renderPriceBook()')&&app.includes("$('#priceBookFields')")&&app.includes("closest('#savePriceBook')"),'material prices must be managed on a dedicated reusable page with delegated save handling');
-assert.ok(app.includes("t('priceBar')+' Ø'+d"),'each saved rebar price field must display its own diameter next to the bar price label');
+assert.ok(app.includes("'حديد قطر Ø'+d+' — سعر القضيب 12 متر'")&&app.includes("'Fer Ø'+d+' — Prix de la barre 12 m'")&&app.includes("'price-bar-'+d"),'each saved rebar price field must display its own diameter and 12m bar label in Arabic and French');
 assert.ok(app.includes("'price-bar-'+d"),'each rebar diameter must keep a distinct saved price key');
 assert.ok(app.includes("document.addEventListener('click',event=>")&&app.includes("closest('#savePriceBook')")&&app.includes("status.textContent=t('pricesSaved')"),'price saving must use a resilient delegated click handler and show visible confirmation');
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
