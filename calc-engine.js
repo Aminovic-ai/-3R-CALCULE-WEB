@@ -83,7 +83,7 @@
       {key:'middle',lengthM:middleLengthM,spacingCm:Number(middleSpacingCm),sharedBoundaryAlreadyCounted:true},
       {key:'top',lengthM:Number(endZoneLengthM),spacingCm:Number(endSpacingCm),sharedBoundaryAlreadyCounted:true}
     ];
-    return definitions.map(zone=>{const count=countTies(zone.lengthM,zone.spacingCm,zone.sharedBoundaryAlreadyCounted);const deductions=zone.key==='middle'?2:(zone.sharedBoundaryAlreadyCounted?1:0);return {...zone,...count,count:Math.max(1,count.baseCount-deductions),sharedBoundaryDeducted:deductions>0};});
+    return definitions.map(zone=>{const count=countTies(zone.lengthM,zone.spacingCm,zone.sharedBoundaryAlreadyCounted);const deductions=zone.sharedBoundaryAlreadyCounted?1:0;return {...zone,...count,count:Math.max(1,count.baseCount-deductions),sharedBoundaryDeducted:deductions>0};});
   }
   function countTies(regionLengthM,maxSpacingCm,sharedBoundaryAlreadyCounted=false){
     if(!positive(regionLengthM)||!positive(maxSpacingCm)||typeof sharedBoundaryAlreadyCounted!=='boolean') throw new RangeError('Invalid tie zone');
