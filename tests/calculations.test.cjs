@@ -36,7 +36,7 @@ assert.ok(app.includes('لا تترك امتداد الخطافات صفراً')
 assert.ok(app.includes('r.autoCutLength>0&&r.coverCm>0&&r.hookExtensionsCm>0'),'automatic tie rows must reject zero hook extension at form validation');
 assert.ok(app.includes('لتجنب احتساب الخرسانة مرتين')&&app.includes('éviter les doubles comptages'),'beam and column takeoff must warn about concrete overlap double-counting');
 assert.ok(app.includes('spacing.hidden=!tie'),'tie spacing input must be hidden for ordinary longitudinal bars');
-assert.ok(app.includes("let wasTie=kind.value==='tie'" )&&app.includes("qty.value=isTie?'':String(tool==='foundations'?5:tool==='column'?4:2)"),'switching between cadre and longitudinal bar must reset quantity instead of reusing the auto-count');
+assert.ok(app.includes("let wasTie=isTieKind(kind.value)" )&&app.includes("qty.value=isTie?'':String(tool==='foundations'?5:tool==='column'?4:2)"),'switching between cadre and longitudinal bar must reset quantity instead of reusing the auto-count');
 assert.ok(app.includes("const concreteBase=tool==='beam'?vals.length*vals.width*vals.height*multiplier:tool==='column'?vals.height*vals.width*vals.depth*multiplier"),'beam and column concrete quantities must multiply section volume by element length/height and count exactly once');
 assert.ok(app.includes('const len=r.qty*r.length*multiplier'),'reinforcement pieces must multiply per-element quantity by element count exactly once');
 assert.ok(app.includes('allocateSavedRebar(p,record)')&&app.includes('rebarOffcutsByDiameter'),'saved project calculations must persist rebar remnants by diameter');
