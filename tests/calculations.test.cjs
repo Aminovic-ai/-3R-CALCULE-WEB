@@ -33,7 +33,7 @@ assert.ok(app.includes('volume calculé est celui d’un prisme rectangulaire')|
 assert.ok(app.includes('ما يتحققش من مقاومة القص أو التثبيت أو أطوال التراكب حسب الكود'),'beam and column takeoff must disclose missing structural checks');
 assert.ok(app.includes('يُخصم افتراضياً 5 سم من كل بُعد')&&app.includes('ضلع الكادر الصغير') ,'column double-cadre geometry and default deduction must be explained');
 assert.ok(app.includes('لا تترك امتداد الخطافات صفراً')&&app.includes('ne laissez pas les crochets à zéro'),'automatic tie cut length must require user-entered hook extensions in both languages');
-assert.ok(app.includes('r.autoCutLength>0&&r.coverCm>0&&r.hookExtensionsCm>0'),'automatic tie rows must reject zero hook extension at form validation');
+assert.ok(app.includes("r.autoCutLength>0&&((tool==='column'&&r.kind==='tieSmall')||r.coverCm>0)&&r.hookExtensionsCm>0"),'automatic double-cadre small rows must not require a hidden cover field, while all tie rows still require hook extensions');
 assert.ok(app.includes('لتجنب احتساب الخرسانة مرتين')&&app.includes('éviter les doubles comptages'),'beam and column takeoff must warn about concrete overlap double-counting');
 assert.ok(app.includes('spacing.hidden=!tie'),'tie spacing input must be hidden for ordinary longitudinal bars');
 assert.ok(app.includes("let wasTie=isTieKind(kind.value)" )&&app.includes("qty.value=isTie?'':String(tool==='foundations'?5:tool==='column'?4:2)"),'switching between cadre and longitudinal bar must reset quantity instead of reusing the auto-count');
@@ -255,3 +255,18 @@ assert.ok(typeof CalcEngine.epingleCutLength==='function','epingle cut length he
 const epingleOffset=3/100+8/2000;
 assert.ok(Math.abs(CalcEngine.epingleCutLength(0.30,0.50,3,8,20)-((0.30-2*epingleOffset)+2*(0.50-2*epingleOffset)+0.20))<1e-9,'epingle length must include its U shape and two hook extensions');
 assert.ok(app.includes("['tieLarge'")&&app.includes("['tieSmall'")&&app.includes("['epingle'"),'column double cadres and beam epingle must be separate reinforcement rows');
+
+
+// Double-cadre column rows are pooled by diameter and cut from 12m commercial bars.
+const largeCadreLength=C.rectangularTieCutLength(.25,.25,20);
+const smallCadreSide=C.diamondTieSide(.25,.25);
+const smallCadreLength=C.rectangularTieCutLength(smallCadreSide,smallCadreSide,20);
+const doubleCadreRows=[{diameter:8,qty:27,length:largeCadreLength},{diameter:8,qty:27,length:smallCadreLength}];
+const doubleCadrePlan=C.allocateProjectRebar(doubleCadreRows,1,{});
+assert.equal(doubleCadrePlan.allocations.length,1,'large and small cadres of the same diameter must share the same cutting pool');
+assert.equal(doubleCadrePlan.allocations[0].pieces,54,'both cadre rows must be included in the commercial-bar cut list');
+assert.ok(doubleCadrePlan.allocations[0].newBars>0,'double-cadre cuts must allocate commercial 12m bars');
+assert.ok(doubleCadrePlan.allocations[0].remainingOffcutsM.every(x=>x>0&&x<12),'remaining stock must be tracked as reusable offcuts shorter than 12m');
+const doubleCadreWithOffcut=C.allocateProjectRebar(doubleCadreRows,1,{'8':[1.3]});
+assert.equal(doubleCadreWithOffcut.allocations[0].reusedOffcutCount,1,'available same-diameter offcuts must be consumed before new 12m bars');
+assert.ok(doubleCadreWithOffcut.allocations[0].newBars<=doubleCadrePlan.allocations[0].newBars,'using an existing offcut must not increase new commercial-bar purchases');
