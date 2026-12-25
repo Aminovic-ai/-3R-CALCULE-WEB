@@ -56,7 +56,7 @@ function calculateCost(kind,out){
   for(const p of plans){
    required++;
    const raw=priceBook['price-bar-'+p.diameter]??'';
-   if(raw.trim()===''){complete=false;continue}
+   if(String(raw).trim()===''){complete=false;continue}
    const unitPrice=Number(raw);
    if(!Number.isFinite(unitPrice)||unitPrice<0){complete=false;continue}
    const amount=p.bars*unitPrice;
@@ -69,7 +69,7 @@ function calculateCost(kind,out){
   if(!Number.isFinite(quantity)||quantity<=0)continue;
   required++;
   const raw=priceBook[d[1]]??'';
-  if(raw.trim()===''){complete=false;continue}
+  if(String(raw).trim()===''){complete=false;continue}
   const unitPrice=Number(raw);
   if(!Number.isFinite(unitPrice)||unitPrice<0){complete=false;continue}
   const amount=quantity*unitPrice;
@@ -78,7 +78,7 @@ function calculateCost(kind,out){
  }
  for(const [key,label] of [['laborAmount','laborAmount'],['transportAmount','transportAmount'],['otherAmount','otherAmount']]){
   const raw=$('#price-'+key)?.value??'';
-  if(raw.trim()==='')continue;
+  if(String(raw).trim()==='')continue;
   const amount=Number(raw);
   if(Number.isFinite(amount)&&amount>=0){
    lines.push({label:t(label),quantity:1,unit:'da',unitPrice:amount,amount});

@@ -115,6 +115,7 @@ near(C.laborCost(2,500,3),3000);const drainage=C.drainageTakeoff(20,2,10);near(d
 assert.throws(()=>C.wallTakeoff({length:2,height:2,openings:5,brickL:.3,brickH:.2}));
 assert.throws(()=>C.cutPlan([13],12));assert.throws(()=>C.cutPlan(Array(10001).fill(1),12));assert.throws(()=>C.prismVolume(2,3,.2,1.5));assert.throws(()=>C.stairTakeoff({width:1,rise:2,going:.3,steps:8,waist:.15,count:1.5}));assert.throws(()=>C.finishTakeoff({area:5,coats:1.5,coverage:8}));
 const costFn=app.slice(app.indexOf('function calculateCost('),app.indexOf('\nfunction stageOptions'));
+assert.ok(costFn.includes('String(raw).trim()'), 'numeric prices imported from backups must be accepted safely');
 assert.ok(costFn.includes('if(!Number.isFinite(quantity)||quantity<=0)continue'),'zero or unavailable quantities must not require a unit price');
 assert.ok(costFn.includes("unit:'bars'"),'reinforcement must be costed by commercial bars');
 assert.ok(costFn.includes("kind==='foundations'&&d[0]==='concrete'?(out.extra2Label==='concreteVolume'?out.extra2:out.main):out[d[2]]"),'foundation concrete cost must use total concrete volume, not waste volume alone');
