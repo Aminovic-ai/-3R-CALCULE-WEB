@@ -31,7 +31,7 @@ assert.ok(!app.includes('الكانات')&&!app.includes('كانات')&&!app.inc
 assert.ok(!app.includes("L’cadre")&&!app.includes("d’cadres"),'French Cadre labels must use correct grammar');
 assert.ok(app.includes('volume calculé est celui d’un prisme rectangulaire')||app.includes('الحجم المحسوب متوازي مستطيلات فقط'),'foundation takeoff must disclose its rectangular-prism limitation');
 assert.ok(app.includes('ما يتحققش من مقاومة القص أو التثبيت أو أطوال التراكب حسب الكود'),'beam and column takeoff must disclose missing structural checks');
-assert.ok(app.includes('الحساب الآلي للكادر المستطيل الواحد فقط'),'Cadre calculator must disclose its single-rectangle geometry limit');
+assert.ok(app.includes('يُخصم افتراضياً 5 سم من كل بُعد')&&app.includes('ضلع الكادر الصغير') ,'column double-cadre geometry and default deduction must be explained');
 assert.ok(app.includes('لا تترك امتداد الخطافات صفراً')&&app.includes('ne laissez pas les crochets à zéro'),'automatic tie cut length must require user-entered hook extensions in both languages');
 assert.ok(app.includes('r.autoCutLength>0&&r.coverCm>0&&r.hookExtensionsCm>0'),'automatic tie rows must reject zero hook extension at form validation');
 assert.ok(app.includes('لتجنب احتساب الخرسانة مرتين')&&app.includes('éviter les doubles comptages'),'beam and column takeoff must warn about concrete overlap double-counting');
@@ -246,6 +246,8 @@ assert.ok(app.includes('بعض المشتريات بلا سعر')&&app.includes(
 
 assert.ok(typeof C.diamondTieSide==='function','double-cadre side helper must be exported');
 near(C.diamondTieSide(.25,.25),Math.SQRT2*.125);
+near(C.rectangularTieCutLength(.25,.25,20),1.40);
+near(C.rectangularTieCutLength(C.diamondTieSide(.25,.25),C.diamondTieSide(.25,.25),20),4*Math.SQRT2*.125+.20);
 near(C.diamondTieSide(.25,.20),Math.hypot(.125,.10));
 assert.throws(()=>C.diamondTieSide(0,.25));
 assert.ok(app.includes('syncColumnSmallTieDimensions')&&app.includes('ضلع الكادر الصغير المحسوب'),'column small cadre dimensions must auto-follow the large cadre as a four-equal-side diamond');
