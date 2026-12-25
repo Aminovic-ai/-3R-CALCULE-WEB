@@ -245,6 +245,6 @@ assert.ok(app.includes("(p.purchaseLog||[]).map(x=>'<tr>"), 'printable project r
 assert.ok(app.includes('بعض المشتريات بلا سعر')&&app.includes('المجموع الفعلي جزئي'), 'unpriced purchases must be disclosed as excluded from actual totals');
 
 assert.ok(typeof CalcEngine.epingleCutLength==='function','epingle cut length helper must be exported');
-const epingleOffset=0.03/100+8/2000;
+const epingleOffset=3/100+8/2000;
 assert.ok(Math.abs(CalcEngine.epingleCutLength(0.30,0.50,3,8,20)-((0.30-2*epingleOffset)+2*(0.50-2*epingleOffset)+0.20))<1e-9,'epingle length must include its U shape and two hook extensions');
 assert.ok(app.includes("['tieLarge'")&&app.includes("['tieSmall'")&&app.includes("['epingle'"),'column double cadres and beam epingle must be separate reinforcement rows');
