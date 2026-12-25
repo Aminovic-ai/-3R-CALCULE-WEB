@@ -655,3 +655,4 @@ $('#install').onclick=async()=>{if(!deferred)return;deferred.prompt();await defe
 if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderText();drawTool();renderProjects();showAllStages();setPrimaryNav('navHome');
 })();
+// v114: one shared column rebar diameter; all tie rows inherit it automatically.
