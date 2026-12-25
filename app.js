@@ -45,7 +45,7 @@ networks:[['pipe','pricePipe','main','m','daPerM'],['cable','priceCable','extra'
 function priceValue(id){const value=priceBook[id];return value!==undefined&&String(value).trim()!==''&&Number.isFinite(Number(value))&&Number(value)>=0?String(value):''}
 function savePriceBook(){try{localStorage.setItem('3r-prices',JSON.stringify(priceBook));return true}catch{alert(lang==='ar'?'تعذر حفظ قائمة الأسعار على هذا الجهاز.':'Impossible d’enregistrer les prix sur cet appareil.');return false}}
 function pricePanelMarkup(){return '<div class="price-link-panel"><div><b>'+t('unitPriceTitle')+'</b><small>'+t('pricesIntro')+'</small></div><button type="button" id="openPriceBook" class="backup-btn">'+t('openPrices')+'</button></div>'}
-function renderPriceBook(){const materials=[['priceExcavation','priceExcavation','daPerM3'],['priceBackfill','priceBackfill','daPerM3'],['priceConcrete','priceConcrete','daPerM3'],['pricePipe','pricePipe','daPerM'],['priceBrick','priceBrick','daPerUnit'],['priceMortar','priceMortar','daPerM3'],['priceBar','priceBar','daPerBar'],['priceTile','priceTile','daPerUnit'],['pricePaint','pricePaint','daPerLiter'],['pricePlaster','pricePlaster','daPerM3'],['priceCable','priceCable','daPerM']];const field=(id,label,unit)=>'<div class="field"><label for="pb-'+id+'">'+t(label)+' <small>('+t(unit)+')</small></label><input id="pb-'+id+'" data-price-id="'+id+'" type="number" min="0" step="any" inputmode="decimal" value="'+priceValue(id)+'" placeholder="0"></div>';$('#priceBookFields').innerHTML='<section class="price-book-group"><h3>'+t('priceMaterials')+'</h3><div class="price-grid">'+materials.map(x=>field(...x)).join('')+'</div></section><section class="price-book-group"><h3>'+t('priceRebar')+'</h3><div class="price-grid">'+[6,8,10,12,14,16,18,20,22,25,28,32].map(d=>field('price-bar-'+d,'priceBar','daPerBar')).join('')+'</div></section>';$('#savePriceBook').onclick=()=>{const next={...priceBook};for(const input of $('#priceBookFields').querySelectorAll('[data-price-id]')){const key=input.dataset.priceId,raw=input.value.trim();if(raw===''){delete next[key];continue}const value=Number(raw);if(!Number.isFinite(value)||value<0){input.focus();alert(t('enter'));return}next[key]=String(value)}const previous=priceBook;priceBook=next;if(!savePriceBook()){priceBook=previous;return}if(last&&document.body.classList.contains('calculator-mode'))calculate();alert(t('pricesSaved'));};}
+function renderPriceBook(){const materials=[['priceExcavation','priceExcavation','daPerM3'],['priceBackfill','priceBackfill','daPerM3'],['priceConcrete','priceConcrete','daPerM3'],['pricePipe','pricePipe','daPerM'],['priceBrick','priceBrick','daPerUnit'],['priceMortar','priceMortar','daPerM3'],['priceBar','priceBar','daPerBar'],['priceTile','priceTile','daPerUnit'],['pricePaint','pricePaint','daPerLiter'],['pricePlaster','pricePlaster','daPerM3'],['priceCable','priceCable','daPerM']];const field=(id,label,unit)=>'<div class="field"><label for="pb-'+id+'">'+t(label)+' <small>('+t(unit)+')</small></label><input id="pb-'+id+'" data-price-id="'+id+'" type="number" min="0" step="any" inputmode="decimal" value="'+priceValue(id)+'" placeholder="0"></div>';$('#priceBookFields').innerHTML='<section class="price-book-group"><h3>'+t('priceMaterials')+'</h3><div class="price-grid">'+materials.map(x=>field(...x)).join('')+'</div></section><section class="price-book-group"><h3>'+t('priceRebar')+'</h3><div class="price-grid">'+[6,8,10,12,14,16,18,20,22,25,28,32].map(d=>field('price-bar-'+d,'priceBar','daPerBar')).join('')+'</div></section>';}
 function calculateCost(kind,out){
  if(kind==='cost')return{total:out.main,lines:[],entered:1,required:0,complete:true};
  const defs=priceDefinitions[kind]||[],lines=[];
@@ -537,6 +537,35 @@ $('#navCalc')?.addEventListener('click',showCalculator);
 $('#navProjects')?.addEventListener('click',showProjectsPage);
 function showPricesPage(){document.body.classList.remove('calculator-mode','projects-mode');document.body.classList.add('prices-mode');setPrimaryNav('navPrices');renderPriceBook();window.scrollTo({top:0,behavior:'smooth'});}
 $('#navPrices')?.addEventListener('click',showPricesPage);
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#savePriceBook');
+ if(!button)return;
+ const fields=$('#priceBookFields');
+ if(!fields)return;
+ const next={...priceBook};
+ for(const input of fields.querySelectorAll('[data-price-id]')){
+  const key=input.dataset.priceId,raw=input.value.trim();
+  if(raw===''){delete next[key];continue}
+  const value=Number(raw);
+  if(!Number.isFinite(value)||value<0){input.focus();alert(t('enter'));return}
+  next[key]=String(value);
+ }
+ const previous=priceBook;
+ priceBook=next;
+ if(!savePriceBook()){priceBook=previous;return}
+ if(last&&document.body.classList.contains('calculator-mode'))calculate();
+ let status=$('#priceBookStatus');
+ if(!status){
+  status=document.createElement('p');
+  status.id='priceBookStatus';
+  status.className='price-book-status';
+  status.setAttribute('role','status');
+  status.setAttribute('aria-live','polite');
+  button.insertAdjacentElement('beforebegin',status);
+ }
+ status.textContent=t('pricesSaved');
+ status.hidden=false;
+});
 $('#showAllStages')?.addEventListener('click',showAllStages);
 document.querySelectorAll('.stage-nav a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showStage(link.getAttribute('href').slice(1));}));
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));drawTool();showCalculator();});
