@@ -68,12 +68,9 @@
     if(clearWidth<=0||clearHeight<=0) throw new RangeError('Tie cover exceeds section');
     return 2*(clearWidth+clearHeight)+hookExtensionsCm/100;
   }
-  function epingleCutLength(widthM,heightM,coverCm,diameterMm,hookExtensionsCm){
-    if(![widthM,heightM,coverCm,diameterMm,hookExtensionsCm].every(finite)||widthM<=0||heightM<=0||coverCm<0||diameterMm<=0||hookExtensionsCm<=0) throw new RangeError('Invalid epingle dimensions');
-    const axisOffset=coverCm/100+diameterMm/2000;
-    const clearWidth=widthM-2*axisOffset,clearHeight=heightM-2*axisOffset;
-    if(clearWidth<=0||clearHeight<=0) throw new RangeError('Epingle cover exceeds section');
-    return clearWidth+2*clearHeight+hookExtensionsCm/100;
+  function epingleCutLength(concreteHeightM){
+    if(!positive(concreteHeightM)||Number(concreteHeightM)<=0.05) throw new RangeError('Invalid concrete height for epingle');
+    return 2*(Number(concreteHeightM)-0.05)+0.15;
   }
   function columnTieZones(heightM,endZoneLengthM=0.8,endSpacingCm=10,middleSpacingCm=15){
     if(![heightM,endZoneLengthM,endSpacingCm,middleSpacingCm].every(finite)||endZoneLengthM<=0||endSpacingCm<=0||middleSpacingCm<=0||heightM<=2*endZoneLengthM+middleSpacingCm/100) throw new RangeError('Invalid column tie zones');
