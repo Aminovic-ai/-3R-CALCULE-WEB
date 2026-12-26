@@ -373,7 +373,7 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 
 // Project axis grid: unequal spacings define column intersections and feed the 3D model.
 assert.ok(app.includes('function parseGridSpacing(value)')&&app.includes('function projectGridMarkup(p)'), 'project must provide a compact unequal-spacing axis-grid editor');
-assert.ok(app.includes('gridColumnWidthM')&&app.includes('gridColumnLengthM')&&app.includes('gridColumnHeightM'), 'grid must persist column section and height in project geometry');
+assert.ok(app.includes('columnWidthM:widthCm/100')&&app.includes('columnLengthM:lengthCm/100')&&app.includes('columnHeightM:height'), 'grid must persist column section and height in project geometry');
 assert.ok(app.includes("gridGenerated:true,gridLabel:String.fromCharCode(65+i)"), 'grid intersections must generate columns in the 3D model');
 assert.ok(app.includes('data-grid-save')&&app.includes('data-grid-clear'), 'project grid editor must save and clear its layout');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v149'), 'service worker cache must advance for the axis grid feature');
