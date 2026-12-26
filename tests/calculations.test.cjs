@@ -239,8 +239,8 @@ assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must c
 assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
 assert.ok(app.includes("data-purchase-list=")&&app.includes("root.querySelectorAll('[data-purchase-list]')"), 'each project must expose a wired printable purchase-list action');
 assert.ok(app.includes('function printProjectPurchaseList(p)')&&app.includes('window.print()'), 'purchase list must support printing and PDF export');
-assert.ok(app.includes("isBeam?beamCadreTableHtml(rows,Number(vals.count||1)):columnSummaryTableHtml(summary)"), 'beam print report must use the same print flow and include the four beam takeoff tables');
-assert.ok(app.includes("tool==='beam'?beamCadreTableHtml(vals.reinforcementRows||[],Number(vals.count||1)):'';"), 'beam result table must use the beam count directly and not reference the out-of-scope multiplier');
+assert.ok(app.includes("isBeam?beamCadreTableHtml(rows,Number(vals.count||1),out):columnSummaryTableHtml(summary)"), 'beam print report must use the same print flow and include the four beam takeoff tables');
+assert.ok(app.includes("tool==='beam'?beamCadreTableHtml(vals.reinforcementRows||[],Number(vals.count||1),out):'';"), 'beam result table must use the beam count directly and include the material summary');
 assert.ok(app.includes("if(printButton){printButton.hidden=!['column','beam'].includes(tool)"), 'print result action must be available for both columns and beams');
 assert.ok(app.includes('@page{size:A4;margin:14mm}'), 'column and beam print reports must use A4 page sizing');
 assert.ok(app.includes("Number(a.key.split(':')[1])-Number(b.key.split(':')[1])"), 'rebar purchase rows must be sorted by diameter');
