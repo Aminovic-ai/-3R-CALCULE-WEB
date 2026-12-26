@@ -367,6 +367,6 @@ assert.ok(app.includes('function projectModel3DHtml(p)')&&app.includes("projectM
 assert.ok(app.includes("position:{x:Number($('#modelX')?.value||0),y:Number($('#modelY')?.value||0),z:Number($('#modelZ')?.value||0)}"),'every saved calculation must retain its project X/Y/Z placement');
 assert.ok(app.includes("data-model-rotate")&&app.includes('projectModelAngle'),'project model must support changing its viewing angle');
 assert.ok(app.includes("z:Number(pos.z||0)-(item.tool==='excavation'?H:0)"),'excavation geometry must extend downward from the entered ground elevation');
-assert.ok(app.includes('const placementGroups=new Map()')&&app.includes('same point')===false&&app.includes('may overlap')===false,'model must detect elements sharing identical placement coordinates');
+assert.ok(app.includes('const placementGroups=new Map()')&&app.includes('const stacked=')&&app.includes("stacked?'<p class=\"model3d-warning\">"),'model must detect elements sharing identical placement coordinates');
 assert.ok(indexHtml.includes('id="modelX"')&&indexHtml.includes('id="modelY"')&&indexHtml.includes('id="modelZ"'),'calculator must collect all three placement coordinates');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v147'),'service worker cache must refresh for the new model feature');
