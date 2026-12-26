@@ -360,3 +360,11 @@ assert.ok(app.includes('function beamMaterialsCostTableHtml(out={})'),'beam repo
 assert.ok(app.includes("priceBook['price-bar-'+p.diameter]")&&app.includes('out.stockByDiameter||[]'),'beam summary must price 12m bars separately for every steel diameter');
 assert.ok(app.includes('priceBook.priceConcrete')&&app.includes("ar?'الخرسانة':'Béton'"),'beam summary must show concrete volume and its unit price');
 assert.ok(app.includes("beamCadreTableHtml(vals.reinforcementRows||[],Number(vals.count||1),out)")&&app.includes('beamCadreTableHtml(rows,Number(vals.count||1),out)'),'beam material summary must appear both on screen and in the printable report');
+
+
+// Incremental project model: saved calculation geometry and placement must persist and render.
+assert.ok(app.includes('function projectModel3DHtml(p)')&&app.includes("projectModel3DHtml(p)"),'saved project detail must render the incremental geometric model');
+assert.ok(app.includes("position:{x:Number($('#modelX')?.value||0),y:Number($('#modelY')?.value||0),z:Number($('#modelZ')?.value||0)}"),'every saved calculation must retain its project X/Y/Z placement');
+assert.ok(app.includes("data-model-rotate")&&app.includes('projectModelAngle'),'project model must support changing its viewing angle');
+assert.ok(indexHtml.includes('id="modelX"')&&indexHtml.includes('id="modelY"')&&indexHtml.includes('id="modelZ"'),'calculator must collect all three placement coordinates');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v147'),'service worker cache must refresh for the new model feature');
