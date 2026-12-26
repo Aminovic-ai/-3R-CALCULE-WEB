@@ -533,7 +533,8 @@ function columnSummaryTableHtml(summary){
  const defs=[
   {key:'general',title:ar?'ملخص العمود':'Résumé du poteau',match:/عدد الأعمدة|Nombre de poteaux/i},
   {key:'main',title:ar?'الحديد الطولي':'Armatures longitudinales',match:/القضبان الطولية للعمود|قضبان العمود الطولية|Barres longitudinales/i},
-  {key:'cadres',title:ar?'الكادرات الكبيرة والصغيرة':'Grands et petits cadres',match:/الكادرات الكبيرة|الكادرات الصغيرة|Grands cadres|Petits cadres|الكادرات لكل عمود|Cadres par poteau/i},
+  {key:'large',title:ar?'الكادرات الكبيرة':'Grands cadres',match:/الكادرات الكبيرة|Grands cadres/i},
+  {key:'small',title:ar?'الكادرات الصغيرة':'Petits cadres',match:/الكادرات الصغيرة|Petits cadres/i},
   {key:'cut',title:ar?'خطة قص قضبان 12 متر':'Plan de coupe des barres de 12 m',match:/قضبان 12م|Barres de 12m|القضيب التجاري رقم|تقطيع الكادرات|Total des barres/i},
   {key:'offcuts',title:ar?'البقايا وإعادة الاستعمال':'Chutes et réemploi',match:/البقايا|chutes|قطع بقايا/i},
   {key:'concrete',title:ar?'الخرسانة':'Béton',match:/خرسانة|Béton/i},
