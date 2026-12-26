@@ -837,3 +837,9 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 
 /* Compact automatic beam reinforcement rows */
 .beam-row-title{grid-column:1/-1;color:var(--navy);font-weight:800;font-size:13px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+
+/* Keep long takeoff reports outside the compact result flex row. */
+.column-result-wrap{display:block;width:100%;min-width:0;margin:16px 0 0;}
+.column-result-wrap[hidden]{display:none!important}
+.column-result-wrap .column-result-report{width:100%;min-width:0}
+.column-result-wrap .column-result-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
