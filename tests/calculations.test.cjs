@@ -176,7 +176,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v116'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v117'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
@@ -313,3 +313,10 @@ assert.ok(app.includes('قضبان 12م لقص الكادرات وحدها'),'co
 assert.ok(app.includes('إجمالي قضبان 12م التي يجب قصها بعد تجميع كل القطع'),'column result must show the actual pooled 12m bar requirement by diameter');
 assert.ok(app.includes('Total des barres de 12m à couper après regroupement de toutes les pièces'),'French column result must include pooled 12m cutting totals');
 assert.ok(app.includes('تكلفة الخرسانة: ')&&app.includes('تكلفة الحديد: '),'column result must separate concrete and rebar costs');
+
+// Column report table is printable and remains attached to saved project calculations.
+assert.ok(app.includes('columnSummaryTableHtml')&&app.includes('column-result-table'),'column calculation results must render as a structured two-column table');
+assert.ok(app.includes('printColumnResult')&&app.includes('window.print()'),'column result must offer a dedicated print report');
+assert.ok(app.includes("columnTable:record.tool==='column'")&&app.includes('data-print-column'),'column report must be persisted and printable from the saved project detail');
+assert.ok(app.includes("split('\\n')"),'column summary rows must split on real newline characters for table rendering');
+assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('.save-calc{background:linear-gradient(135deg,#ffd54a'),'save calculation button must use the requested gold style');
