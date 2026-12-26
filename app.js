@@ -528,11 +528,29 @@ function projectOffcutSummary(p){
  return Object.entries(stock).filter(([,pieces])=>Array.isArray(pieces)&&pieces.length).sort((a,b)=>Number(a[0])-Number(b[0])).map(([dia,pieces])=>'Ø'+dia+': '+offcutPiecesText(pieces)).join(' · ');
 }
 function columnSummaryTableHtml(summary){
- const ar=lang==='ar',rows=String(summary||'').split('\n').map(line=>line.trim()).filter(Boolean).map(line=>{const i=line.indexOf(':');return i<0?{label:line,value:''}:{label:line.slice(0,i).trim(),value:line.slice(i+1).trim()};});
- const sectionFor=label=>{if(/القضبان الطولية للعمود|Barres longitudinales du poteau|قضبان العمود الطولية|barres longitudinales seules/i.test(label))return ar?'حديد العمود الطولي':'Armatures longitudinales';if(/الكادرات|cadres|Grands cadres|Petits cadres|تقطيع الكادرات/i.test(label))return ar?'الكادرات':'Cadres';if(/قضبان 12م|Barres de 12m|Total des barres|إجمالي قضبان|تقطيع الكادرات/i.test(label))return ar?'خطة قص القضبان التجارية 12م':'Plan de coupe des barres de 12 m';if(/البقايا|chutes/i.test(label))return ar?'البقايا وإعادة الاستعمال':'Chutes et réemploi';if(/خرسانة|Béton/i.test(label))return ar?'الخرسانة':'Béton';if(/تكلفة|Coût/i.test(label))return ar?'التكلفة':'Coût';return ar?'بيانات الحصر':'Données du métré';};
- let current='',body='';
- for(const r of rows){const section=sectionFor(r.label);if(section!==current){current=section;body+='<tr class="column-section-row"><th colspan="2">'+esc(section)+'</th></tr>';}body+='<tr><td>'+esc(r.label)+'</td><td>'+esc(r.value||'—')+'</td></tr>';}
- return '<div class="column-result-heading">'+(ar?'جدول حصر العمود: الحديد الطولي والكادرات والخرسانة':'Tableau de métré du poteau : armatures longitudinales, cadres et béton')+'</div><div class="column-result-scroll"><table class="column-result-table"><thead><tr><th>'+(ar?'البيان':'Désignation')+'</th><th>'+(ar?'الكمية والتفاصيل':'Quantité et détails')+'</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+ const ar=lang==='ar';
+ const lines=String(summary||'').split('\\n').map(x=>x.trim()).filter(Boolean);
+ const defs=[
+  {key:'general',title:ar?'ملخص العمود':'Résumé du poteau',match:/عدد الأعمدة|Nombre de poteaux/i},
+  {key:'main',title:ar?'الحديد الطولي':'Armatures longitudinales',match:/القضبان الطولية للعمود|قضبان العمود الطولية|Barres longitudinales/i},
+  {key:'cadres',title:ar?'الكادرات الكبيرة والصغيرة':'Grands et petits cadres',match:/الكادرات الكبيرة|الكادرات الصغيرة|Grands cadres|Petits cadres|الكادرات لكل عمود|Cadres par poteau/i},
+  {key:'cut',title:ar?'خطة قص قضبان 12 متر':'Plan de coupe des barres de 12 m',match:/قضبان 12م|Barres de 12m|القضيب التجاري رقم|تقطيع الكادرات|Total des barres/i},
+  {key:'offcuts',title:ar?'البقايا وإعادة الاستعمال':'Chutes et réemploi',match:/البقايا|chutes|قطع بقايا/i},
+  {key:'concrete',title:ar?'الخرسانة':'Béton',match:/خرسانة|Béton/i},
+  {key:'cost',title:ar?'التكلفة':'Coût',match:/تكلفة|Coût/i}
+ ];
+ const buckets=Object.fromEntries(defs.map(d=>[d.key,[]]));
+ for(const line of lines){
+  const colon=line.indexOf(':');
+  const row=colon<0?{label:line,value:'—'}:{label:line.slice(0,colon).trim(),value:line.slice(colon+1).trim()||'—'};
+  const def=defs.find(d=>d.match.test(line));
+  buckets[def?def.key:'general'].push(row);
+ }
+ const sections=defs.filter(d=>buckets[d.key].length).map(d=>{
+  const rows=buckets[d.key].map(r=>'<tr><td class="column-result-label">'+esc(r.label)+'</td><td class="column-result-value">'+esc(r.value)+'</td></tr>').join('');
+  return '<section class="column-result-section column-result-'+d.key+'"><h3>'+esc(d.title)+'</h3><div class="column-result-scroll"><table class="column-result-table"><thead><tr><th>'+(ar?'التفصيل':'Détail')+'</th><th>'+(ar?'النتيجة':'Résultat')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
+ }).join('');
+ return '<div class="column-result-report"><div class="column-result-heading">'+(ar?'كشف حديد وخرسانة العمود':'Métré des armatures et du béton du poteau')+'</div>'+sections+'</div>';
 }
 function printColumnResult(record){
  const summary=record?.out?.columnTakeoffSummary||record?.columnTable;if(!summary)return;
