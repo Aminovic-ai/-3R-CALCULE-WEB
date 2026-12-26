@@ -345,5 +345,8 @@ assert.ok(app.includes("const per=items.reduce((n,r)=>n+Number(r.qty||0),0)")&&a
 assert.ok(app.includes("tool==='beam'?Number(r.length).toFixed(2):fmt(r.length)"),'beam longitudinal bar lengths must display rounded to exactly two decimal places');
 assert.ok(app.includes("const lengths=[...new Set(items.map(r=>Number(r.length).toFixed(2)+' م'))].join('؛ ');"),'all beam table cut lengths must display exactly two decimal places in metres');
 assert.ok(app.includes("columnTable.hidden=!(tool==='column'&&out.columnTakeoffSummary)&&tool!=='beam';"),'beam takeoff table must always be visible after a valid beam calculation');
+const indexHtml=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+assert.ok(indexHtml.includes('class="result"><div><small data-i="result">')&&indexHtml.includes('</span></div><div id="columnResultTable" class="column-result-wrap" hidden></div>'),'takeoff report container must be outside the compact result flex row so it has full width');
+assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('.column-result-wrap[hidden]{display:none!important}'),'takeoff report must have explicit visible/hidden layout rules');
 assert.ok(app.includes("makeSection('bottom',labels.bottom)")&&app.includes("makeSection('top',labels.top)")&&app.includes("makeSection('tie',labels.tie)")&&app.includes("makeSection('epingle',labels.epingle)"),'beam result must provide separate professional tables for bottom/top bars, main cadres and linking epingles');
 assert.ok(app.includes("stock:'Barres de 12m à couper'")&&app.includes("offcutPiecesText(record.plan.offcutsM)"),'each beam reinforcement table must show commercial 12m bars and remaining offcuts');
