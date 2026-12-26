@@ -795,3 +795,26 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
  .column-result-table{font-size:10pt}
  .column-result-table th,.column-result-table td{padding:7px}
 }
+
+/* Structured column takeoff tables: keep their real columns on phones and allow horizontal scrolling. */
+.column-result-section.column-result-large{border-inline-start:4px solid #31978a}
+.column-result-section.column-result-small{border-inline-start:4px solid #6b83bd}
+.column-result-cut-title{padding:10px 13px 6px;color:#526d86;font-size:12px;font-weight:900}
+.column-takeoff-grid{min-width:720px;table-layout:auto}
+.column-takeoff-grid th,.column-takeoff-grid td{white-space:nowrap;text-align:center}
+.column-takeoff-grid th:first-child,.column-takeoff-grid td:first-child{width:auto}
+.column-cut-details{min-width:390px;table-layout:auto}
+.column-cut-details th,.column-cut-details td{text-align:center}
+@media(max-width:560px){
+ .column-result-section .column-takeoff-grid{display:table;width:max-content;min-width:720px}
+ .column-result-section .column-takeoff-grid thead{display:table-header-group}
+ .column-result-section .column-takeoff-grid tbody{display:table-row-group}
+ .column-result-section .column-takeoff-grid tr{display:table-row;padding:0}
+ .column-result-section .column-takeoff-grid th,.column-result-section .column-takeoff-grid td{display:table-cell;width:auto!important;padding:9px 11px;border:1px solid #e5ebf2}
+ .column-result-section .column-takeoff-grid td{font-size:12px}
+ .column-result-section .column-cut-details{display:table;width:100%;min-width:390px}
+ .column-result-section .column-cut-details thead{display:table-header-group}
+ .column-result-section .column-cut-details tbody{display:table-row-group}
+ .column-result-section .column-cut-details tr{display:table-row;padding:0}
+ .column-result-section .column-cut-details th,.column-result-section .column-cut-details td{display:table-cell;width:auto!important;padding:8px;border:1px solid #e5ebf2}
+}
