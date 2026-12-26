@@ -590,7 +590,7 @@ function columnSummaryTableHtml(summary){
 }
 function beamCadreTableHtml(rows,multiplier){
  const ar=lang==='ar';
- const labels=ar?{title:'جدول حصر حديد العوارض',bottom:'القضبان السفلية',top:'القضبان العلوية',tie:'الكادرات الرئيسية',epingle:'البانغلات الرابطة',diameter:'القطر',size:'المقاس',length:'طول القطعة',per:'العدد في العارضة',beams:'عدد العوارض',total:'العدد الإجمالي',spacing:'التباعد الفعلي',stock:'قضبان 12م للقص',offcuts:'البقايا بعد القص'}:{title:'Tableau de métré des poutres',bottom:'Barres inférieures',top:'Barres supérieures',tie:'Cadres principaux',epingle:'Épingles de liaison',diameter:'Diamètre',size:'Dimensions',length:'Longueur unitaire',per:'Par poutre',beams:'Nombre de poutres',total:'Quantité totale',spacing:'Espacement réel',stock:'Barres de 12m à couper',offcuts:'Chutes après coupe'};
+ const labels=ar?{title:'جدول حصر حديد العوارض',bottom:'القضبان السفلية',top:'القضبان العلوية',tie:'الكادرات الرئيسية',epingle:'البانغلات الرابطة',diameter:'القطر',size:'المقاس',length:'طول القطعة',per:'العدد في العارضة الواحدة',beams:'عدد العوارض',total:'العدد الإجمالي',spacing:'التباعد الفعلي',stock:'قضبان 12م للقص',offcuts:'البقايا بعد القص'}:{title:'Tableau de métré des poutres',bottom:'Barres inférieures',top:'Barres supérieures',tie:'Cadres principaux',epingle:'Épingles de liaison',diameter:'Diamètre',size:'Dimensions',length:'Longueur unitaire',per:'Par poutre',beams:'Nombre de poutres',total:'Quantité totale',spacing:'Espacement réel',stock:'Barres de 12m à couper',offcuts:'Chutes après coupe'};
  const cell=v=>'<td>'+esc(String(v??'—'))+'</td>';
  const sections=[];
  const makeSection=(kind,title)=>{
