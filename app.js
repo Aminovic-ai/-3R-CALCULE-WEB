@@ -529,7 +529,7 @@ function projectOffcutSummary(p){
 }
 function columnSummaryTableHtml(summary){
  const ar=lang==='ar';
- const labels=ar?{title:'كشف حديد وخرسانة العمود',main:'القضبان الطولية',large:'الكادرات الكبيرة',small:'الكادرات الصغيرة',size:'المقاس',per:'العدد في العمود',total:'العدد في جميع الأعمدة',diameter:'القطر',length:'طول القطعة',bars:'قضبان 12م للقص',offcuts:'البقايا بعد القص',cutTitle:'تفاصيل قص قضبان 12م',bar:'رقم القضيب 12م',used:'المستعمل',remain:'المتبقي',detail:'التفصيل'}:{title:'Métré des armatures et du béton du poteau',main:'Barres longitudinales',large:'Grands cadres',small:'Petits cadres',size:'Dimensions',per:'Quantité par poteau',total:'Quantité totale',diameter:'Diamètre',length:'Longueur unitaire',bars:'Barres de 12m à couper',offcuts:'Chutes après coupe',cutTitle:'Détail de coupe des barres de 12m',bar:'Barre de 12m',used:'Utilisé',remain:'Reste',detail:'Détail'};
+ const labels=ar?{title:'كشف حديد وخرسانة العمود',main:'القضبان الطولية',large:'الكادرات الكبيرة',small:'الكادرات الصغيرة',size:'المقاس',per:'العدد في العمود',total:'العدد في جميع الأعمدة',diameter:'القطر',length:'طول القطعة',bars:'قضبان 12م للقص',offcuts:'البقايا بعد القص',cutTitle:'تفاصيل قص قضبان 12م',used:'المستعمل',remain:'المتبقي',detail:'التفصيل'}:{title:'Métré des armatures et du béton du poteau',main:'Barres longitudinales',large:'Grands cadres',small:'Petits cadres',size:'Dimensions',per:'Quantité par poteau',total:'Quantité totale',diameter:'Diamètre',length:'Longueur unitaire',bars:'Barres de 12m à couper',offcuts:'Chutes après coupe',cutTitle:'Détail de coupe des barres de 12m',used:'Utilisé',remain:'Reste',detail:'Détail'};
  const groups={main:{},large:{},small:{}},cuts={main:[],large:[],small:[]},extras=[];
  const lines=String(summary||'').split('\n').map(x=>x.trim()).filter(Boolean);
  for(const line of lines){
@@ -540,8 +540,8 @@ function columnSummaryTableHtml(summary){
   const key=/^(القضبان الطولية|Barres longitudinales)/i.test(category)?'main':/^(الكادرات الكبيرة|Grands cadres)/i.test(category)?'large':/^(الكادرات الصغيرة|Petits cadres)/i.test(category)?'small':null;
   if(!key){extras.push(line);continue}
   if(/^(القضيب 12م رقم|barre 12m n°)/i.test(field)){
-   const m=field.match(/(?:رقم|n°)\s*(\d+)/i),u=value.match(/(?:المستعمل|utilisé)\s*([\d.,]+)\s*(?:م|m)?\s*[؛;]\s*(?:المتبقي|reste)\s*([\d.,]+)/i);
-   cuts[key].push({bar:m?m[1]:'—',used:u?u[1]+' m':'—',remain:u?u[2]+' m':'—'});continue;
+   const u=value.match(/(?:المستعمل|utilisé)\s*([\d.,]+)\s*(?:م|m)?\s*[؛;]\s*(?:المتبقي|reste)\s*([\d.,]+)/i);
+   cuts[key].push({used:u?u[1]+' m':'—',remain:u?u[2]+' m':'—'});continue;
   }
   const map=/المقاس|^dimensions$/i.test(field)?'size':/العدد في العمود الواحد|^par poteau$/i.test(field)?'per':/العدد في جميع الأعمدة|^total$/i.test(field)?'total':/^(?:القطر|قطر الحديد|diamètre)$/i.test(field)?'diameter':/طول القطعة الواحدة|^longueur unitaire$/i.test(field)?'length':/عدد قضبان 12م اللازمة للقص|^barres de 12m nécessaires$/i.test(field)?'bars':/البقايا بعد القص|^chutes après coupe$/i.test(field)?'offcuts':null;
   if(map)groups[key][map]=value;
@@ -553,7 +553,7 @@ function columnSummaryTableHtml(summary){
   const headers=isMain?(ar?['القطر','طول القضيب','العدد في العمود','العدد الكلي','قضبان 12م','البقايا']:['Diamètre','Longueur','Par poteau','Total','Barres 12m','Chutes']):(ar?['المقاس','العدد في العمود','العدد الكلي','القطر','قضبان 12م','البقايا']:['Dimensions','Par poteau','Total','Diamètre','Barres 12m','Chutes']);
   const values=isMain?[g.diameter,g.length,g.per,g.total,g.bars,g.offcuts]:[g.size,g.per,g.total,g.diameter,g.bars,g.offcuts];
   let html='<section class="column-result-section column-result-'+key+'"><h3>'+esc(title)+'</h3><div class="column-result-scroll"><table class="column-result-table column-takeoff-grid"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody><tr>'+values.map(cell).join('')+'</tr></tbody></table></div>';
-  if(cuts[key].length){html+='<div class="column-result-cut-title">'+esc(labels.cutTitle)+'</div><div class="column-result-scroll"><table class="column-result-table column-cut-details"><thead><tr><th>'+esc(labels.bar)+'</th><th>'+esc(labels.used)+'</th><th>'+esc(labels.remain)+'</th></tr></thead><tbody>'+cuts[key].map(x=>'<tr>'+cell(x.bar)+cell(x.used)+cell(x.remain)+'</tr>').join('')+'</tbody></table></div>';}
+  if(cuts[key].length){html+='<div class="column-result-cut-title">'+esc(labels.cutTitle)+'</div><div class="column-result-scroll"><table class="column-result-table column-cut-details"><thead><tr><th>'+esc(labels.used)+'</th><th>'+esc(labels.remain)+'</th></tr></thead><tbody>'+cuts[key].map(x=>'<tr>'+cell(x.used)+cell(x.remain)+'</tr>').join('')+'</tbody></table></div>';}
   return html+'</section>';
  };
  const sections=section('main',labels.main)+section('large',labels.large)+section('small',labels.small);
