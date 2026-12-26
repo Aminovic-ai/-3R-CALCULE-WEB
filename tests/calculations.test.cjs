@@ -176,7 +176,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v115'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v116'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
@@ -233,7 +233,7 @@ assert.ok(app.includes("concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['
 assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements must be grouped by diameter and 12m commercial bars');
 assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
 assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
-assert.ok(sw.includes('3r-calcule-pwa-v115'), 'offline cache must be bumped for purchase cost estimates');
+assert.ok(sw.includes('3r-calcule-pwa-v116'), 'offline cache must be bumped for purchase cost estimates');
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
 assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
@@ -242,7 +242,7 @@ assert.ok(app.includes('function printProjectPurchaseList(p)')&&app.includes('wi
 assert.ok(app.includes("Number(a.key.split(':')[1])-Number(b.key.split(':')[1])"), 'rebar purchase rows must be sorted by diameter');
 assert.ok(app.includes('data.legacy?'), 'purchase list must warn about legacy calculations with incomplete material details');
 assert.ok(css.includes('.purchase-list-button{')&&css.includes('@media(max-width:520px){.purchase-list-button'), 'purchase-list action must adapt to mobile layouts');
-assert.ok(sw.includes('3r-calcule-pwa-v115'), 'offline cache must be bumped for v87');
+assert.ok(sw.includes('3r-calcule-pwa-v116'), 'offline cache must be bumped for v87');
 
 assert.ok(app.includes('function purchasePriceId(key)'), 'purchase cost must map each material to its saved unit price');
 assert.ok(app.includes('function projectPurchaseEstimate(data)'), 'purchase list must estimate remaining material costs');
@@ -250,7 +250,7 @@ assert.ok(app.includes('missingCount')&&app.includes('estimate.complete'), 'miss
 assert.ok(app.includes("priceConcrete")&&app.includes("priceBrick")&&app.includes("priceMortar")&&app.includes("pricePipe")&&app.includes("priceCable")&&app.includes("priceTile")&&app.includes("pricePaint")&&app.includes("pricePlaster"), 'all material types must use existing unit-price fields');
 assert.ok(app.includes("price-bar-'+match[1]"), 'rebar prices must match the 12m bar diameter');
 assert.ok(app.includes('estimateHtml')&&app.includes("Prix unitaire")&&app.includes("Coût estimatif"), 'print list must show unit prices and estimated subtotals');
-assert.ok(sw.includes('3r-calcule-pwa-v115'), 'offline cache must be bumped for v87');
+assert.ok(sw.includes('3r-calcule-pwa-v116'), 'offline cache must be bumped for v87');
 
 assert.ok(app.includes('الأسعار مأخوذة من لوحة أسعار الوحدة المحفوظة على هذا الهاتف')&&app.includes('prix proviennent du référentiel local enregistré sur cet appareil'), 'purchase estimate must disclose its local saved price source');
 
@@ -262,7 +262,7 @@ assert.ok(app.includes('oldQty-Number(record.quantity||0)'), 'deleting a purchas
 assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)"), 'actual project budget must include priced material purchases');
 assert.ok(app.includes('سجل المشتريات')&&app.includes('السعر غير مسجل'), 'purchase history must show records with missing prices clearly');
 assert.ok(app.includes('data-purchase-add')&&app.includes('data-purchase-del'), 'purchase register controls must be wired');
-assert.ok(sw.includes('3r-calcule-pwa-v115'), 'offline cache must be bumped for purchase ledger');
+assert.ok(sw.includes('3r-calcule-pwa-v116'), 'offline cache must be bumped for purchase ledger');
 
 assert.ok(app.includes('dateParts=/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/')&&app.includes('check.getFullYear()===year&&check.getMonth()===month-1&&check.getDate()===day'), 'purchase register must validate calendar dates using local date parts without UTC shifts');
 assert.ok(app.includes('now.getFullYear()')&&app.includes('now.getMonth()+1')&&app.includes('now.getDate()'), 'purchase date default must use the phone local date');
@@ -288,7 +288,7 @@ assert.ok(app.includes("['tieLarge'")&&app.includes("['tieSmall'")&&app.includes
 
 
 const serviceWorker=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
-assert.match(serviceWorker,/3r-calcule-pwa-v115/,'PWA cache version must advance whenever deployed application assets change');
+assert.match(serviceWorker,/3r-calcule-pwa-v116/,'PWA cache version must advance whenever deployed application assets change');
 assert.ok(app.includes("renderProjects();renderPriceBook();const status=$('#priceBookStatus')"),'changing language must always rerender the dynamic material price page and refresh its confirmation');
 assert.ok(app.includes('تفاصيل قص الحديد والكادرات')&&app.includes('خطة القضبان التجارية 12م والبقايا'),'project report must expose individual reinforcement cuts and 12m stock/offcut allocation');
 assert.ok(app.includes('reusedLengthM')&&app.includes('producedOffcutsM'),'project report must show reused steel length and new offcuts');
@@ -306,3 +306,10 @@ assert.ok(doubleCadrePlan.allocations[0].remainingOffcutsM.every(x=>x>0&&x<12),'
 const doubleCadreWithOffcut=C.allocateProjectRebar(doubleCadreRows,1,{'8':[1.3]});
 assert.equal(doubleCadreWithOffcut.allocations[0].reusedOffcutCount,1,'available same-diameter offcuts must be consumed before new 12m bars');
 assert.ok(doubleCadreWithOffcut.allocations[0].newBars<=doubleCadrePlan.allocations[0].newBars,'using an existing offcut must not increase new commercial-bar purchases');
+
+// Column result must distinguish vertical bars, cadre cutting and pooled 12m stock by diameter.
+assert.ok(app.includes('القضبان الطولية للعمود:')&&app.includes('القضبان الطولية وحدها'),'column result must show the vertical-bar count, diameter and cut plan separately');
+assert.ok(app.includes('قضبان 12م لقص الكادرات وحدها'),'column result must show the 12m bars needed for cadre cuts by diameter');
+assert.ok(app.includes('إجمالي قضبان 12م التي يجب قصها بعد تجميع كل القطع'),'column result must show the actual pooled 12m bar requirement by diameter');
+assert.ok(app.includes('Total des barres de 12m à couper après regroupement de toutes les pièces'),'French column result must include pooled 12m cutting totals');
+assert.ok(app.includes('تكلفة الخرسانة: ')&&app.includes('تكلفة الحديد: '),'column result must separate concrete and rebar costs');
