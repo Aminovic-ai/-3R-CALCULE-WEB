@@ -340,7 +340,7 @@ assert.deepEqual('utilisé 3.25 m ; reste 8.75 m'.match(cutParser)?.slice(1),['3
 assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('.column-takeoff-grid,.column-cut-details{width:100%!important;min-width:0!important;table-layout:fixed!important'),'printed A4 column takeoff tables must fit the page width');
 
 assert.ok(app.includes("function beamCadreTableHtml(rows,multiplier)")&&app.includes("per:'العدد في العارضة الواحدة'")&&app.includes("'عدد العوارض'")&&app.includes("'العدد الإجمالي'"),'beam cadre table must clearly show per-beam count, beam count and total count');
-assert.ok(app.includes("items.reduce((n,r)=>n+Number(r.qty||0),0)")&&app.includes("const total=perBeam*multiplier"),'beam cadre total must multiply the calculated cadre count by the entered beam count');
+assert.ok(app.includes("const per=items.reduce((n,r)=>n+Number(r.qty||0),0)")&&app.includes("total=per*multiplier"),'beam cadre total must multiply the calculated cadre count by the entered beam count');
 
 assert.ok(app.includes("tool==='beam'?Number(r.length).toFixed(2):fmt(r.length)"),'beam longitudinal bar lengths must display rounded to exactly two decimal places');
 assert.ok(app.includes("makeSection('bottom',labels.bottom)")&&app.includes("makeSection('top',labels.top)")&&app.includes("makeSection('tie',labels.tie)")&&app.includes("makeSection('epingle',labels.epingle)"),'beam result must provide separate professional tables for bottom/top bars, main cadres and linking epingles');
