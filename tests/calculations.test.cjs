@@ -176,7 +176,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v134'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v135'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
@@ -296,6 +296,12 @@ assert.ok(app.includes('تفاصيل قص الحديد والكادرات')&&app
 assert.ok(app.includes('reusedLengthM')&&app.includes('producedOffcutsM'),'project report must show reused steel length and new offcuts');
 
 // Double-cadre column rows are pooled by diameter and cut from 12m commercial bars.
+// Beam reinforcement defaults: a 30x30 cm concrete section yields a 25x25 cm cage.
+assert.ok(Math.abs(C.tieCutLength(.30,.30,2.1,8,15)-1.15)<1e-9,'beam main cadre must be 25x25 cm with 15 cm total hook allowance (115 cm cut)');
+assert.ok(Math.abs(C.epingleCutLength(.30,.30,2.1,8,15)-0.90)<1e-9,'beam linking epingle must use the 25x25 cm internal section and 15 cm total hooks (90 cm cut)');
+assert.equal(C.countTies(4,13).count,32,'beam cadres and linking epingles must be counted at maximum 13 cm spacing');
+assert.ok(Math.abs((4-0.05+0.27+0.27)-4.49)<1e-9,'beam longitudinal bar length must deduct 5 cm and add 27 cm at each end');
+
 const largeCadreLength=C.rectangularTieCutLength(.25,.25,20);
 const smallCadreSide=C.diamondTieSide(.25,.25);
 const smallCadreLength=C.rectangularTieCutLength(smallCadreSide,smallCadreSide,20);
