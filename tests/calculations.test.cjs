@@ -280,7 +280,7 @@ assert.throws(()=>C.diamondTieSide(0,.25));
 assert.ok(app.includes('syncColumnSmallTieDimensions')&&app.includes('ضلع الكادر الصغير المحسوب'),'column small cadre dimensions must auto-follow the large cadre as a four-equal-side diamond');
 assert.ok(app.includes('syncColumnTieZones')&&app.includes('columnTieZones(height)'),'column cadres must be auto-distributed into bottom, middle and top zones');
 assert.ok(app.includes("for(let i=0;i<3;i++)addRebarRow('tieLarge')")&&app.includes("for(let i=0;i<3;i++)addRebarRow('tieSmall')"),'column page must create three automatic zones for each cadre type');
-assert.ok(app.includes('الكادرات الكبيرة لكل عمود')&&app.includes('الكادرات الصغيرة لكل عمود')&&app.includes('خرسانة العمود الواحد')&&app.includes('خرسانة جميع الأعمدة'),'column result must separately show cadre totals and concrete per column and total');
+assert.ok(app.includes("label+' — العدد في العمود الواحد: '")&&app.includes("label+' — العدد في جميع الأعمدة: '")&&app.includes('خرسانة العمود الواحد')&&app.includes('خرسانة جميع الأعمدة'),'column result must separately show large and small cadre quantities and concrete per column and total');
 assert.ok(typeof CalcEngine.epingleCutLength==='function','epingle cut length helper must be exported');
 const epingleOffset=3/100+8/2000;
 assert.ok(Math.abs(CalcEngine.epingleCutLength(0.30,0.50,3,8,20)-((0.30-2*epingleOffset)+2*(0.50-2*epingleOffset)+0.20))<1e-9,'epingle length must include its U shape and two hook extensions');
@@ -310,14 +310,14 @@ assert.ok(doubleCadreWithOffcut.allocations[0].newBars<=doubleCadrePlan.allocati
 // Column result must distinguish vertical bars, cadre cutting and pooled 12m stock by diameter.
 assert.ok(app.includes('القضبان الطولية — العدد في العمود الواحد:')&&app.includes('القضبان الطولية — القطر: Ø'),'column report must show longitudinal count and diameter in distinct rows');
 assert.ok(app.includes('القضبان الطولية — عدد قضبان 12م اللازمة للقص:')&&app.includes('القضبان الطولية — البقايا بعد القص:')&&app.includes('المتبقي '),'column report must show longitudinal 12m bar requirement and measured offcuts');
-assert.ok(app.includes('الكادرات الكبيرة — المقاس:')&&app.includes('الكادرات الكبيرة — العدد في العمود الواحد:')&&app.includes('الكادرات الكبيرة — العدد في جميع الأعمدة:')&&app.includes('الكادرات الكبيرة — عدد قضبان 12م اللازمة للقص:'),'large cadres must have a separate takeoff with size, per-column and total quantities, and 12m bars');
-assert.ok(app.includes('الكادرات الصغيرة — المقاس:')&&app.includes('الكادرات الصغيرة — العدد في العمود الواحد:')&&app.includes('الكادرات الصغيرة — العدد في جميع الأعمدة:')&&app.includes('الكادرات الصغيرة — عدد قضبان 12م اللازمة للقص:'),'small cadres must have a separate takeoff with size, per-column and total quantities, and 12m bars');
+assert.ok(app.includes("label+' — المقاس: '")&&app.includes("label+' — عدد قضبان 12م اللازمة للقص: '")&&app.includes("ar?'الكادرات الكبيرة':'Grands cadres'"),'large cadres must have a separate takeoff with size, quantities and 12m bars');
+assert.ok(app.includes("ar?'الكادرات الصغيرة':'Petits cadres'"),'small cadres must have a separate takeoff with size, quantities and 12m bars');
 assert.ok(app.includes('Grands cadres')&&app.includes('Petits cadres'),'French report must keep large and small cadre tables separate');
 assert.ok(app.includes('إجمالي قضبان 12م بعد تجميع جميع القطع — Ø'),'column report must also show the optimized pooled 12m bar total');
 assert.ok(app.includes('تكلفة الخرسانة: ')&&app.includes('تكلفة الحديد: '),'column result must separate concrete and rebar costs');
 
 // Column report table is printable and remains attached to saved project calculations.
-assert.ok(app.includes('columnSummaryTableHtml')&&app.includes('column-result-table')&&app.includes("key:'cut'")&&app.includes("key:'offcuts'"),'column calculation results must render as separate professional section tables');
+assert.ok(app.includes('columnSummaryTableHtml')&&app.includes('column-result-table')&&app.includes("key:'large'")&&app.includes("key:'small'")&&app.includes("key:'cut'")&&app.includes("key:'offcuts'"),'column calculation results must render as separate professional section tables');
 assert.ok(app.includes('printColumnResult')&&app.includes('window.print()'),'column result must offer a dedicated print report');
 assert.ok(app.includes("columnTable:record.tool==='column'")&&app.includes('data-print-column'),'column report must be persisted and printable from the saved project detail');
 assert.ok(app.includes("split('\\n')"),'column summary rows must split on real newline characters for table rendering');
