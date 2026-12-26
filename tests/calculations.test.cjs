@@ -317,8 +317,8 @@ assert.ok(app.includes('إجمالي قضبان 12م بعد تجميع جميع 
 assert.ok(app.includes('تكلفة الخرسانة: ')&&app.includes('تكلفة الحديد: '),'column result must separate concrete and rebar costs');
 
 // Column report table is printable and remains attached to saved project calculations.
-assert.ok(app.includes('columnSummaryTableHtml')&&app.includes('column-takeoff-grid')&&app.includes('column-cut-details')&&app.includes("section('large'")&&app.includes("section('small'"),'column calculation results must render as dedicated multi-column tables for longitudinal bars and both cadre types');
-assert.ok(app.includes("<th>'+esc(labels.used)+'</th><th>'+esc(labels.remain)+'</th>")&&!app.includes("cell(x.bar)"),'12m cutting details must show used and remaining lengths without numbered bar labels or sequence 1–66');
+assert.ok(app.includes('columnSummaryTableHtml')&&app.includes('column-takeoff-grid')&&!app.includes('column-cut-details')&&app.includes("section('large'")&&app.includes("section('small'"),'column calculation results must render as dedicated multi-column tables for longitudinal bars and both cadre types');
+assert.ok(!app.includes('column-cut-details')&&!app.includes('column-result-cut-title')&&!app.includes('labels.used')&&!app.includes('labels.remain'),'all detailed 12m cutting tables must be removed from column results');
 assert.ok(app.includes('printColumnResult')&&app.includes('window.print()'),'column result must offer a dedicated print report');
 assert.ok(app.includes("columnTable:record.tool==='column'")&&app.includes('data-print-column'),'column report must be persisted and printable from the saved project detail');
 assert.ok(app.includes("split('\\n')"),'column summary rows must split on real newline characters for table rendering');
