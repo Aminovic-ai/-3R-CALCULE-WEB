@@ -312,12 +312,12 @@ assert.ok(app.includes('القضبان الطولية للعمود:')&&app.inclu
 assert.ok(app.includes('قضبان العمود الطولية — Ø')&&app.includes('استُعمل ')&&app.includes('المتبقي '),'column report must show each 12m longitudinal-bar stock length used and its remaining offcut');
 assert.ok(app.includes('تقطيع الكادرات — Ø')&&app.includes('كشف حديد وخرسانة العمود'),'column report must separate longitudinal bars from cadre cutting and present sectioned tables');
 assert.ok(app.includes('قضبان 12م لقص الكادرات وحدها'),'column result must show the 12m bars needed for cadre cuts by diameter');
-assert.ok(app.includes('إجمالي قضبان 12م التي يجب قصها بعد تجميع كل القطع'),'column result must show the actual pooled 12m bar requirement by diameter');
-assert.ok(app.includes('Total des barres de 12m à couper après regroupement de toutes les pièces'),'French column result must include pooled 12m cutting totals');
+assert.ok(app.includes('إجمالي قضبان 12م بعد تجميع كل القطع'),'column result must show the actual pooled 12m bar requirement by diameter');
+assert.ok(app.includes('Total des barres de 12m après regroupement'),'French column result must include pooled 12m cutting totals');
 assert.ok(app.includes('تكلفة الخرسانة: ')&&app.includes('تكلفة الحديد: '),'column result must separate concrete and rebar costs');
 
 // Column report table is printable and remains attached to saved project calculations.
-assert.ok(app.includes('columnSummaryTableHtml')&&app.includes('column-result-table')&&app.includes('column-result-section')&&app.includes('column-result-cut'),'column calculation results must render as separate professional section tables');
+assert.ok(app.includes('columnSummaryTableHtml')&&app.includes('column-result-table')&&app.includes("key:'cut'")&&app.includes("key:'offcuts'"),'column calculation results must render as separate professional section tables');
 assert.ok(app.includes('printColumnResult')&&app.includes('window.print()'),'column result must offer a dedicated print report');
 assert.ok(app.includes("columnTable:record.tool==='column'")&&app.includes('data-print-column'),'column report must be persisted and printable from the saved project detail');
 assert.ok(app.includes("split('\\n')"),'column summary rows must split on real newline characters for table rendering');
