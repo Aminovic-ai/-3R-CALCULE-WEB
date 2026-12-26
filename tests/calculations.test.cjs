@@ -279,6 +279,8 @@ near(C.diamondTieSide(.25,.20),Math.hypot(.125,.10));
 assert.throws(()=>C.diamondTieSide(0,.25));
 assert.ok(app.includes('syncColumnSmallTieDimensions')&&app.includes('ضلع الكادر الصغير المحسوب'),'column small cadre dimensions must auto-follow the large cadre as a four-equal-side diamond');
 assert.ok(app.includes('syncColumnTieZones')&&app.includes('columnTieZones(height)'),'column cadres must be auto-distributed into bottom, middle and top zones');
+assert.ok(app.includes('syncBeamReinforcementDimensions')&&app.includes("addRebarRow('bottom');addRebarRow('top');addRebarRow('tie');addRebarRow('epingle')'),'beam calculator must show bottom/top bars, main cadres and linking epingles');
+assert.ok(app.includes('طول العارضة − 5 سم + 27 سم لكل جهة')&&app.includes("space.value='13'")&&app.includes("hooks.value='15'"),'beam bars, cadres and epingles must use the agreed automatic length and 13cm spacing with 15cm total hooks');
 assert.ok(app.includes("for(let i=0;i<3;i++)addRebarRow('tieLarge')")&&app.includes("for(let i=0;i<3;i++)addRebarRow('tieSmall')"),'column page must create three automatic zones for each cadre type');
 assert.ok(app.includes("label+' — العدد في العمود الواحد: '")&&app.includes("label+' — العدد في جميع الأعمدة: '")&&app.includes('خرسانة العمود الواحد')&&app.includes('خرسانة جميع الأعمدة'),'column result must separately show large and small cadre quantities and concrete per column and total');
 assert.ok(typeof CalcEngine.epingleCutLength==='function','epingle cut length helper must be exported');
