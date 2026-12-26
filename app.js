@@ -555,7 +555,9 @@ function projectGridLinkedShapes(p,items,colors){
 function projectModel3DHtml(p){
  const ar=lang==='ar',items=(p.items||[]),supported=new Set(['excavation','foundations','concrete','column','beam','slab','voile','wall','stair']);
  const colors={excavation:'#c49a55',foundations:'#8b9bb0',concrete:'#9aa8b8',column:'#2876b8',beam:'#3c91b8',slab:'#4c9a91',voile:'#6b85b8',wall:'#d5a46a',stair:'#8b78b8'};
- const gridLinks=projectGridLinkedShapes(p,items,colors);\n const shapes=items.map((item,index)=>{\n  if(gridLinks.linkedItems.has(item))return null;
+ const gridLinks=projectGridLinkedShapes(p,items,colors);
+ const shapes=items.map((item,index)=>{
+  if(gridLinks.linkedItems.has(item))return null;
   if(!supported.has(item.tool)||(p.grid&&item.tool==='column'))return null;
   const d=item.details||{},pos=item.position;if(!pos||!Number.isFinite(Number(pos.x))||!Number.isFinite(Number(pos.y))||!Number.isFinite(Number(pos.z)))return null;
   let L=Number(d.length||0),W=Number(d.width||0),H=Number(d.height||0);
