@@ -529,7 +529,7 @@ function projectOffcutSummary(p){
 }
 function columnSummaryTableHtml(summary){
  const ar=lang==='ar';
- const lines=String(summary||'').split('\\n').map(x=>x.trim()).filter(Boolean);
+ const lines=String(summary||'').split('\n').map(x=>x.trim()).filter(Boolean);
  const defs=[
   {key:'general',title:ar?'ملخص العمود':'Résumé du poteau',match:/عدد الأعمدة|Nombre de poteaux/i},
   {key:'main',title:ar?'الحديد الطولي':'Armatures longitudinales',match:/القضبان الطولية للعمود|قضبان العمود الطولية|Barres longitudinales/i},
