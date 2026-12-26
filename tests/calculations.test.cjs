@@ -176,7 +176,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v147'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v148'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
@@ -366,5 +366,7 @@ assert.ok(app.includes("beamCadreTableHtml(vals.reinforcementRows||[],Number(val
 assert.ok(app.includes('function projectModel3DHtml(p)')&&app.includes("projectModel3DHtml(p)"),'saved project detail must render the incremental geometric model');
 assert.ok(app.includes("position:{x:Number($('#modelX')?.value||0),y:Number($('#modelY')?.value||0),z:Number($('#modelZ')?.value||0)}"),'every saved calculation must retain its project X/Y/Z placement');
 assert.ok(app.includes("data-model-rotate")&&app.includes('projectModelAngle'),'project model must support changing its viewing angle');
+assert.ok(app.includes("z:Number(pos.z||0)-(item.tool==='excavation'?H:0)"),'excavation geometry must extend downward from the entered ground elevation');
+assert.ok(app.includes('const placementGroups=new Map()')&&app.includes('same point')===false&&app.includes('may overlap')===false,'model must detect elements sharing identical placement coordinates');
 assert.ok(indexHtml.includes('id="modelX"')&&indexHtml.includes('id="modelY"')&&indexHtml.includes('id="modelZ"'),'calculator must collect all three placement coordinates');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v147'),'service worker cache must refresh for the new model feature');
