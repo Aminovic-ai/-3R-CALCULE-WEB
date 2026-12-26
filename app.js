@@ -504,7 +504,7 @@ function showProjectDetail(index){
 
 function parseGridSpacing(value){
  const values=String(value||'').trim().split(/[;,،\s]+/).filter(Boolean).map(Number);
- return values.length&&values.every(n=>Number.isFinite(n)&&n>0&&n<=100)?values:null;
+ return values.length&&values.length<=20&&values.every(n=>Number.isFinite(n)&&n>0&&n<=100)?values:null;
 }
 function projectGridMarkup(p){
  const ar=lang==='ar',g=p.grid||{},x=g.x||[],y=g.y||[],has=!!(x.length&&y.length&&g.columnWidthM>0&&g.columnLengthM>0&&g.columnHeightM>0);
@@ -517,7 +517,7 @@ function projectModel3DHtml(p){
  const ar=lang==='ar',items=(p.items||[]),supported=new Set(['excavation','foundations','concrete','column','beam','slab','voile','wall','stair']);
  const colors={excavation:'#c49a55',foundations:'#8b9bb0',concrete:'#9aa8b8',column:'#2876b8',beam:'#3c91b8',slab:'#4c9a91',voile:'#6b85b8',wall:'#d5a46a',stair:'#8b78b8'};
  const shapes=items.map((item,index)=>{
-  if(!supported.has(item.tool))return null;
+  if(!supported.has(item.tool)||(p.grid&&item.tool==='column'))return null;
   const d=item.details||{},pos=item.position;if(!pos||!Number.isFinite(Number(pos.x))||!Number.isFinite(Number(pos.y))||!Number.isFinite(Number(pos.z)))return null;
   let L=Number(d.length||0),W=Number(d.width||0),H=Number(d.height||0);
   if(item.tool==='excavation')H=Number(d.depth||0);
