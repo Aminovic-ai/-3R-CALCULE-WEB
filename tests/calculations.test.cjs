@@ -322,3 +322,8 @@ assert.ok(app.includes('printColumnResult')&&app.includes('window.print()'),'col
 assert.ok(app.includes("columnTable:record.tool==='column'")&&app.includes('data-print-column'),'column report must be persisted and printable from the saved project detail');
 assert.ok(app.includes("split('\\n')"),'column summary rows must split on real newline characters for table rendering');
 assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('.save-calc,.primary{background:linear-gradient(135deg,#174f91,#236da7)'),'save calculation button must use the current professional blue style');
+
+assert.ok(app.includes("if(select&&(kind==='tieLarge'||kind==='tieSmall'))select.value='8'"),'column large and small cadres must always use Ø8mm independently of longitudinal bar diameter');
+assert.ok(app.includes("/^(?:القطر|قطر الحديد|diamètre)$/i"),'longitudinal diameter must be parsed into the takeoff table in Arabic and French');
+assert.ok(app.includes("[؛;]\\\\s*(?:المتبقي|reste)"),'Arabic and French 12m cutting details must parse semicolon separators');
+assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('.column-takeoff-grid,.column-cut-details{width:100%!important;min-width:0!important;table-layout:fixed!important'),'printed A4 column takeoff tables must fit the page width');
