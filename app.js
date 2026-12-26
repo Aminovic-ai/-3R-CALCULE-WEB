@@ -540,7 +540,7 @@ function columnSummaryTableHtml(summary){
   const key=/^(القضبان الطولية|Barres longitudinales)/i.test(category)?'main':/^(الكادرات الكبيرة|Grands cadres)/i.test(category)?'large':/^(الكادرات الصغيرة|Petits cadres)/i.test(category)?'small':null;
   if(!key){extras.push(line);continue}
   if(/^(القضيب 12م رقم|barre 12m n°)/i.test(field)){
-   const m=field.match(/(?:رقم|n°)\s*(\d+)/i),u=value.match(/(?:المستعمل|utilisé)\s*([\d.,]+)\s*م?\s*[؛;]\s*(?:المتبقي|reste)\s*([\d.,]+)/i);
+   const m=field.match(/(?:رقم|n°)\s*(\d+)/i),u=value.match(/(?:المستعمل|utilisé)\s*([\d.,]+)\s*(?:م|m)?\s*[؛;]\s*(?:المتبقي|reste)\s*([\d.,]+)/i);
    cuts[key].push({bar:m?m[1]:'—',used:u?u[1]+' m':'—',remain:u?u[2]+' m':'—'});continue;
   }
   const map=/المقاس|^dimensions$/i.test(field)?'size':/العدد في العمود الواحد|^par poteau$/i.test(field)?'per':/العدد في جميع الأعمدة|^total$/i.test(field)?'total':/^(?:القطر|قطر الحديد|diamètre)$/i.test(field)?'diameter':/طول القطعة الواحدة|^longueur unitaire$/i.test(field)?'length':/عدد قضبان 12م اللازمة للقص|^barres de 12m nécessaires$/i.test(field)?'bars':/البقايا بعد القص|^chutes après coupe$/i.test(field)?'offcuts':null;
