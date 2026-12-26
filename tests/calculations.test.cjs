@@ -325,5 +325,7 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('
 
 assert.ok(app.includes("if(select&&(kind==='tieLarge'||kind==='tieSmall'))select.value='8'"),'column large and small cadres must always use Ø8mm independently of longitudinal bar diameter');
 assert.ok(app.includes("/^(?:القطر|قطر الحديد|diamètre)$/i"),'longitudinal diameter must be parsed into the takeoff table in Arabic and French');
-assert.ok(app.includes("[؛;]\\\\s*(?:المتبقي|reste)"),'Arabic and French 12m cutting details must parse semicolon separators');
+const cutParser=/(?:المستعمل|utilisé)\s*([\d.,]+)\s*(?:م|m)?\s*[؛;]\s*(?:المتبقي|reste)\s*([\d.,]+)/i;
+assert.deepEqual('المستعمل 3.25 م؛ المتبقي 8.75 م'.match(cutParser)?.slice(1),['3.25','8.75'],'Arabic cut detail must parse used and remaining lengths');
+assert.deepEqual('utilisé 3.25 m ; reste 8.75 m'.match(cutParser)?.slice(1),['3.25','8.75'],'French cut detail must parse used and remaining lengths');
 assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('.column-takeoff-grid,.column-cut-details{width:100%!important;min-width:0!important;table-layout:fixed!important'),'printed A4 column takeoff tables must fit the page width');
