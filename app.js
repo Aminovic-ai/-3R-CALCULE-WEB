@@ -503,7 +503,7 @@ function showProjectDetail(index){
 }
 
 function parseGridSpacing(value){
- const values=String(value||'').trim().split(/[;,،\\s]+/).filter(Boolean).map(Number);
+ const values=String(value||'').trim().split(/[;,،\s]+/).filter(Boolean).map(Number);
  return values.length&&values.every(n=>Number.isFinite(n)&&n>0&&n<=100)?values:null;
 }
 function projectGridMarkup(p){
