@@ -527,6 +527,7 @@ function projectOffcutSummary(p){
  const stock=p.rebarOffcutsByDiameter||{};
  return Object.entries(stock).filter(([,pieces])=>Array.isArray(pieces)&&pieces.length).sort((a,b)=>Number(a[0])-Number(b[0])).map(([dia,pieces])=>'Ø'+dia+': '+offcutPiecesText(pieces)).join(' · ');
 }
+// 12m cutting-detail tables are intentionally excluded from all column result reports.
 function columnSummaryTableHtml(summary){
  const ar=lang==='ar';
  const labels=ar?{title:'كشف حديد وخرسانة العمود',main:'القضبان الطولية',large:'الكادرات الكبيرة',small:'الكادرات الصغيرة',size:'المقاس',per:'العدد في العمود',total:'العدد في جميع الأعمدة',diameter:'القطر',length:'طول القطعة',bars:'قضبان 12م للقص',offcuts:'البقايا بعد القص'}:{title:'Métré des armatures et du béton du poteau',main:'Barres longitudinales',large:'Grands cadres',small:'Petits cadres',size:'Dimensions',per:'Quantité par poteau',total:'Quantité totale',diameter:'Diamètre',length:'Longueur unitaire',bars:'Barres de 12m à couper',offcuts:'Chutes après coupe'};
