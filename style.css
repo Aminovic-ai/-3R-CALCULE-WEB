@@ -828,3 +828,9 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
  .column-result-section .column-takeoff-grid tr,.column-result-section .column-cut-details tr{display:table-row!important;break-inside:avoid}
  .column-result-section .column-takeoff-grid th,.column-result-section .column-takeoff-grid td,.column-result-section .column-cut-details th,.column-result-section .column-cut-details td{display:table-cell!important}
 }
+
+
+/* Gold save action shared by every calculator tool */
+.save-calc{background:linear-gradient(135deg,#f7d77b,#e8b84b 58%,#d9a536);border:1px solid #c9972e;color:#263b56;box-shadow:0 7px 18px rgba(190,143,39,.22);font-weight:900}
+.save-calc:hover{background:linear-gradient(135deg,#ffe39a,#edc45d 58%,#dfad3d);box-shadow:0 10px 22px rgba(190,143,39,.3);filter:none}
+.save-calc:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(190,143,39,.2)}
