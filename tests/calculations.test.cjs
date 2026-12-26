@@ -341,3 +341,6 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('
 
 assert.ok(app.includes("function beamCadreTableHtml(rows,multiplier)")&&app.includes("'في العارضة الواحدة'")&&app.includes("'عدد العوارض'")&&app.includes("'العدد الإجمالي'"),'beam cadre table must clearly show per-beam count, beam count and total count');
 assert.ok(app.includes("items.reduce((n,r)=>n+Number(r.qty||0),0)")&&app.includes("const total=perBeam*multiplier"),'beam cadre total must multiply the calculated cadre count by the entered beam count');
+
+assert.ok(app.includes("makeSection('bottom',labels.bottom)")&&app.includes("makeSection('top',labels.top)")&&app.includes("makeSection('tie',labels.tie)")&&app.includes("makeSection('epingle',labels.epingle)"),'beam result must provide separate professional tables for bottom/top bars, main cadres and linking epingles');
+assert.ok(app.includes("labels.stock:'Barres de 12m à couper'")&&app.includes("offcutPiecesText(record.plan.offcutsM)"),'each beam reinforcement table must show commercial 12m bars and remaining offcuts');
