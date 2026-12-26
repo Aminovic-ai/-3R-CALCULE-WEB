@@ -344,4 +344,4 @@ assert.ok(app.includes("const per=items.reduce((n,r)=>n+Number(r.qty||0),0)")&&a
 
 assert.ok(app.includes("tool==='beam'?Number(r.length).toFixed(2):fmt(r.length)"),'beam longitudinal bar lengths must display rounded to exactly two decimal places');
 assert.ok(app.includes("makeSection('bottom',labels.bottom)")&&app.includes("makeSection('top',labels.top)")&&app.includes("makeSection('tie',labels.tie)")&&app.includes("makeSection('epingle',labels.epingle)"),'beam result must provide separate professional tables for bottom/top bars, main cadres and linking epingles');
-assert.ok(app.includes("labels.stock:'Barres de 12m à couper'")&&app.includes("offcutPiecesText(record.plan.offcutsM)"),'each beam reinforcement table must show commercial 12m bars and remaining offcuts');
+assert.ok(app.includes("stock:'Barres de 12m à couper'")&&app.includes("offcutPiecesText(record.plan.offcutsM)"),'each beam reinforcement table must show commercial 12m bars and remaining offcuts');
