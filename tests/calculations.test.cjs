@@ -370,3 +370,10 @@ assert.ok(app.includes("z:Number(pos.z||0)-(item.tool==='excavation'?H:0)"),'exc
 assert.ok(app.includes('const placementGroups=new Map()')&&app.includes('const stacked='),'model must detect elements sharing identical placement coordinates');
 assert.ok(indexHtml.includes('id="modelX"')&&indexHtml.includes('id="modelY"')&&indexHtml.includes('id="modelZ"'),'calculator must collect all three placement coordinates');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v148'),'service worker cache must refresh for the new model feature');
+
+// Project axis grid: unequal spacings define column intersections and feed the 3D model.
+assert.ok(app.includes('function parseGridSpacing(value)')&&app.includes('function projectGridMarkup(p)'), 'project must provide a compact unequal-spacing axis-grid editor');
+assert.ok(app.includes('gridColumnWidthM')&&app.includes('gridColumnLengthM')&&app.includes('gridColumnHeightM'), 'grid must persist column section and height in project geometry');
+assert.ok(app.includes("gridGenerated:true,gridLabel:String.fromCharCode(65+i)"), 'grid intersections must generate columns in the 3D model');
+assert.ok(app.includes('data-grid-save')&&app.includes('data-grid-clear'), 'project grid editor must save and clear its layout');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v149'), 'service worker cache must advance for the axis grid feature');
