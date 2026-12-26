@@ -592,21 +592,28 @@ function beamCadreTableHtml(rows,multiplier){
  const ar=lang==='ar',cadres=rows.filter(r=>['tie','epingle'].includes(r.kind));
  if(!cadres.length)return '';
  const groups=[...new Set(cadres.map(r=>r.kind))].map(kind=>({kind,items:cadres.filter(r=>r.kind===kind)}));
- const headers=ar?['النوع','المقاس','طول الكادر الواحد','العدد الكلي','القطر','قضبان 12م اللازمة','البقايا']:['Type','Dimensions','Longueur unitaire','Quantité totale','Diamètre','Barres de 12m','Chutes'];
- const cell=v=>'<td>'+esc(v||'—')+'</td>';
+ const headers=ar?['النوع','المقاس الصافي','طول القطعة','في العارضة الواحدة','عدد العوارض','العدد الإجمالي','التباعد الفعلي','القطر','قضبان 12م اللازمة','البقايا']:['Type','Dimensions nettes','Longueur unitaire','Par poutre','Nombre de poutres','Total général','Espacement réel','Diamètre','Barres de 12m','Chutes'];
+ const cell=v=>'<td>'+esc(String(v??'—'))+'</td>';
  const body=groups.map(g=>{
-  const items=g.items,dimensions=[...new Set(items.map(r=>fmt(r.width*100,1)+' × '+fmt(r.height*100,1)+' سم'))].join('؛ ');
+  const items=g.items;
+  const dimensions=[...new Set(items.map(r=>fmt(r.width*100,1)+' × '+fmt(r.height*100,1)+' سم'))].join('؛ ');
   const lengths=[...new Set(items.map(r=>fmt(r.length*100,1)+' سم'))].join('؛ ');
-  const qty=items.reduce((n,r)=>n+Number(r.qty||0),0)*multiplier;
-  const byDia={};for(const r of items){const d=String(r.diameter);(byDia[d]||(byDia[d]=[])).push(...Array.from({length:Math.max(0,Math.round(Number(r.qty||0)*multiplier))},()=>Number(r.length||0)));}
+  const perBeam=items.reduce((n,r)=>n+Number(r.qty||0),0);
+  const total=perBeam*multiplier;
+  const spacings=[...new Set(items.map(r=>fmt(r.actualSpacing,2)+' سم'))].join('؛ ');
+  const byDia={};
+  for(const r of items){
+   const d=String(r.diameter);
+   (byDia[d]||(byDia[d]=[])).push(...Array.from({length:Math.max(0,Math.round(Number(r.qty||0)*multiplier))},()=>Number(r.length||0)));
+  }
   const plans=Object.entries(byDia).sort((x,y)=>Number(x[0])-Number(y[0])).map(([d,cuts])=>({d,plan:CalcEngine.cutPlan(cuts,12)}));
   const dia=plans.map(p=>'Ø'+p.d).join('، ');
   const bars=plans.map(p=>String(p.plan.bars)).join('، ');
   const leftovers=plans.map(p=>offcutPiecesText(p.plan.offcutsM)).join('؛ ');
-  const label=g.kind==='tie'?(ar?'الكادرات':'Cadres'):(ar?'الإيپينگل':'Épingles');
-  return '<tr>'+[label,dimensions,lengths,fmt(qty,0),dia,bars,leftovers].map(cell).join('')+'</tr>';
+  const label=g.kind==='tie'?(ar?'الكادرات الرئيسية':'Cadres principaux'):(ar?'البانغلات الرابطة':'Épingles de liaison');
+  return '<tr>'+[label,dimensions,lengths,fmt(perBeam,0),fmt(multiplier,0),fmt(total,0),spacings,dia,bars,leftovers].map(cell).join('')+'</tr>';
  }).join('');
- return '<section class="column-result-section"><h3>'+(ar?'كشف كادرات العوارض':'Métré des cadres des poutres')+'</h3><div class="column-result-scroll"><table class="column-result-table column-takeoff-grid"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div></section>';
+ return '<section class="column-result-section"><h3>'+(ar?'كشف كادرات العوارض لجميع العوارض':'Métré des cadres pour toutes les poutres')+'</h3><div class="column-result-scroll"><table class="column-result-table column-takeoff-grid"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div></section>';
 }
 function printColumnResult(record){
  const summary=record?.out?.columnTakeoffSummary||record?.columnTable;if(!summary)return;
