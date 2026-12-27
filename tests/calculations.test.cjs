@@ -579,7 +579,7 @@ assert.equal(centralShapes.length,8,'eight central footings must occupy the two 
 assert.ok(centralShapes.every(s=>Math.abs(s.x+s.L/2-(structuralGrid.originX+(s.centralIndex===1?3.23:3.23+3.24)))<1e-9),'central footings remain centered on inner columns');
 assert.equal(redressShapes.length,8,'eight one-to-one redressement beams connect side footings to adjacent central footings');
 assert.ok(redressShapes.every(s=>s.L>0&&Math.abs(s.W-0.3)<1e-9),'redressement beams span horizontally');
-assert.ok(redressShapes.every(s=>{const side=sideShapes.find(f=>f.item.gridLabel===s.item.gridLabel.split(' ↔ ')[0]),central=centralShapes.find(f=>f.item.gridLabel===s.item.gridLabel.split(' ↔ ')[1]);return !!side&&!!central&&Math.abs(s.x-side.columnX)<1e-9&&Math.abs(s.x+s.L-central.columnX)<1e-9&&Math.abs(s.y+s.W/2-side.columnY)<1e-9;}),'redressement beams must reach the side and inner column axes, not stop at footing edges');
+assert.ok(redressShapes.every(s=>{const side=sideShapes.find(f=>f.item.gridLabel===s.item.gridLabel.split(' ↔ ')[0]),central=centralShapes.find(f=>f.item.gridLabel===s.item.gridLabel.split(' ↔ ')[1]);return !!side&&!!central&&Math.abs(Math.min(s.x,s.x+s.L)-Math.min(side.columnX,central.columnX))<1e-9&&Math.abs(Math.max(s.x,s.x+s.L)-Math.max(side.columnX,central.columnX))<1e-9&&Math.abs(s.y+s.W/2-side.columnY)<1e-9&&Math.abs(side.columnY-central.columnY)<1e-9;}),'redressement beams must reach the side and inner column axes, not stop at footing edges');
 assert.ok(structuralItems.every(x=>linked.linkedItems.has(x)),'all explicitly positioned structural items must be marked as linked');
 
 assert.ok(app.includes("function createTest1014Project()"),'10 x 14 verification project creator must exist');
