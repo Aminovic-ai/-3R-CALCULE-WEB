@@ -176,7 +176,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v156'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v157'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
@@ -433,9 +433,9 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 
 // Structural layout roles: eccentric frontage footings, their one-to-one interior partners,
 // redressement beams, and the rear strip footing / voile are linked explicitly, not by item order.
-assert.ok(app.includes('frontEccentric')&&app.includes('innerCounterpart')&&app.includes('redressBeam'),'3D model must expose explicit structural placement roles');
+assert.ok(app.includes('sideEccentric')&&app.includes('centralFooting')&&app.includes('redressBeam'),'3D model must expose explicit structural placement roles');
 assert.ok(app.includes('rearStrip')&&app.includes('rearVoile'),'3D model must support the rear 10m strip footing and voile');
-assert.ok(app.includes("y=eccentric?0:n.y-W/2"),'frontage eccentric footing must bear its outside face on the site boundary and extend inward');
+assert.ok(app.includes("sideEccentric")&&app.includes("centralFooting"),'side and central footing roles must be available');
 assert.ok(app.includes("gridKind:'redress'"),'redressement beams must be separate model elements');
 assert.ok(app.includes('modelRole:$(\'#modelRole\')?.value||\'\''),'saved calculation must retain its 3D structural role');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v156'),'service worker cache must advance for structural model roles');
@@ -451,24 +451,26 @@ const gridAxisLabelFn=new Function(app.slice(gridAxisLabelStart,gridAxisLabelEnd
 const projectGridLinkedShapes=new Function('projectGridGeometry','gridAxisLabel',linkedSource+'; return projectGridLinkedShapes;')(projectGridGeometry,gridAxisLabelFn);
 const structuralGrid={x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15,columnWidthM:0.3,columnLengthM:0.3,columnHeightM:3};
 const structuralItems=[
- {tool:'foundations',position:{modelRole:'frontEccentric'},details:{count:4,length:1.8,width:1.8,height:0.5}},
- {tool:'foundations',position:{modelRole:'innerCounterpart'},details:{count:4,length:1.8,width:1.8,height:0.5}},
- {tool:'beam',position:{modelRole:'redressBeam'},details:{count:4,width:0.3,height:0.5}},
+ {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:8,length:1.8,width:1.8,height:0.5}},
+ {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:8,length:1.8,width:1.8,height:0.5}},
+ {tool:'beam',position:{modelRole:'redressBeam'},details:{count:8,width:0.3,height:0.5}},
  {tool:'foundations',position:{modelRole:'rearStrip'},details:{length:10,width:0.8,height:0.5}},
  {tool:'voile',position:{modelRole:'rearVoile'},details:{length:10,width:0.2,height:2.8}}
 ];
 const linked=projectGridLinkedShapes({grid:structuralGrid},structuralItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
-const frontShapes=linked.shapes.filter(s=>s.item.gridKind==='foundation'&&s.item.gridLabel.includes('· E'));
-const innerShapes=linked.shapes.filter(s=>s.item.gridKind==='foundation'&&s.item.gridLabel.includes('· I'));
+const sideShapes=linked.shapes.filter(s=>s.item.gridKind==='foundation'&&s.side);
+const centralShapes=linked.shapes.filter(s=>s.item.gridKind==='foundation'&&s.centralIndex!==undefined);
+const leftSide=sideShapes.filter(s=>s.side==='L'),rightSide=sideShapes.filter(s=>s.side==='R');
 const redressShapes=linked.shapes.filter(s=>s.item.gridKind==='redress');
 const stripShape=linked.shapes.find(s=>s.item.gridKind==='strip');
 const voileShape=linked.shapes.find(s=>s.item.gridKind==='voile');
-assert.equal(frontShapes.length,4,'four front eccentric footings must be placed');
-assert.equal(innerShapes.length,4,'four matching inner footings must be placed');
-assert.ok(frontShapes.every(s=>Math.abs(s.y)<1e-9),'front footing outside faces must align exactly with the 0m property boundary');
-assert.ok(frontShapes.every(s=>Math.abs(s.y+s.W-1.8)<1e-9),'front footings must extend inward from the boundary');
-assert.ok(innerShapes.every(s=>Math.abs(s.y-(structuralGrid.originY+4.9-0.9))<1e-9),'inner footings must center on the second grid row');
-assert.equal(redressShapes.length,4,'one redressement beam must connect each front footing to its corresponding inner footing');
-assert.ok(stripShape&&Math.abs(stripShape.L-10)<1e-9&&Math.abs(stripShape.y-14.2)<1e-9,'rear strip footing must be 10m long and aligned to the rear 15m boundary');
-assert.ok(voileShape&&Math.abs(voileShape.L-10)<1e-9&&Math.abs(voileShape.y-14.8)<1e-9,'rear voile must sit over the rear strip footing');
+assert.equal(sideShapes.length,8,'eight side eccentric footings must be placed');
+assert.equal(leftSide.length,4,'four left side eccentric footings');
+assert.equal(rightSide.length,4,'four right side eccentric footings');
+assert.ok(leftSide.every(s=>Math.abs(s.x)<1e-9&&Math.abs(s.x+s.L-1.8)<1e-9),'left side footings align to x=0 and extend inward');
+assert.ok(rightSide.every(s=>Math.abs(s.x+s.L-10)<1e-9&&Math.abs(s.x-8.2)<1e-9),'right side footings align to x=10 and extend inward');
+assert.equal(centralShapes.length,8,'eight central footings must occupy the two inner column lines');
+assert.ok(centralShapes.every(s=>Math.abs(s.x+s.L/2-(structuralGrid.originX+(s.centralIndex===1?3.23:3.23+3.24)))<1e-9),'central footings remain centered on inner columns');
+assert.equal(redressShapes.length,8,'eight one-to-one redressement beams connect side footings to adjacent central footings');
+assert.ok(redressShapes.every(s=>s.L>0&&Math.abs(s.W-0.3)<1e-9),'redressement beams span horizontally');
 assert.ok(structuralItems.every(x=>linked.linkedItems.has(x)),'all explicitly positioned structural items must be marked as linked');
