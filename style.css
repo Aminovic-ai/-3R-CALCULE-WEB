@@ -913,3 +913,11 @@ button.delete .ui-action-icon{color:currentColor}
 .stage-nav a .ui-action-icon{width:16px;height:16px;flex-basis:16px}
 .stage-nav a .ui-action-icon svg{width:15px;height:15px}
 @media(max-width:650px){.ui-action-icon{width:17px;height:17px;flex-basis:17px;margin-inline-end:5px}.ui-action-icon svg{width:16px;height:16px}}
+
+
+/* Column reinforcement: expose independent square inner-cadre sizing and zone notes */
+.column-rebar-note{display:block;grid-column:1/-1;width:100%;margin:3px 0 2px;color:#58708a;font-size:11px;font-weight:750;line-height:1.65}
+.column-simple-row:has(.bar-kind option[value="tieSmall"]:checked) .tie-dim-field{min-width:150px}
+.column-simple-row .tie-dim-field:not([hidden]){display:block}
+.column-simple-row .tie-dim-field input{direction:ltr;text-align:center;font-weight:800}
+@media(max-width:650px){.column-rebar-note{font-size:10px}.column-simple-row .tie-dim-field:not([hidden]){grid-column:1/-1}}
