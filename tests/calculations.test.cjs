@@ -297,7 +297,7 @@ assert.throws(()=>C.diamondTieSide(0,.25));
 assert.ok(app.includes('syncColumnSmallTieDimensions')&&app.includes('ضلع الكادر الصغير المربع — أدخل المقاس')&&!app.includes('diamondTieSide(width-deduction,height-deduction)'),'column small cadre must be a separately entered square with equal sides, not a derived diamond');
 assert.ok(app.includes('syncColumnTieZones')&&app.includes('columnTieZones(height)'),'column cadres must be auto-distributed into bottom, middle and top zones');
 assert.ok(app.includes('syncBeamReinforcementDimensions') && ['bottom','top','tie','epingle'].every(k => app.includes("addRebarRow('"+k+"')")), 'beam calculator must show bottom/top bars, main cadres and linking epingles');
-assert.ok(app.includes('طول العارضة − 5 سم + 27 سم لكل جهة')&&app.includes("space.value='13'")&&app.includes("hooks.value=hooks.value||'15'")&&app.includes("hookExtensionsCm=tool==='beam'&&kind==='epingle'?15:Number(row.querySelector('.bar-hook-ext')?.value||0)"),'beam bars, cadres and epingles must use the agreed automatic length and 13cm spacing with 15cm total hooks');
+assert.ok(app.includes('طول العارضة − 5 سم + 27 سم لكل جهة')&&app.includes("space.value='13'")&&app.includes("hookExtensionsCm=tool==='beam'&&kind==='epingle'?15:Number(row.querySelector('.bar-hook-ext')?.value||0)")&&app.includes("hookField.hidden=kind!=='tie'"),'beam bars, cadres and epingles must use the agreed automatic length and 13cm spacing with 15cm total hooks');
 assert.ok(app.includes("for(let i=0;i<3;i++)addRebarRow('tieLarge')")&&app.includes("for(let i=0;i<3;i++)addRebarRow('tieSmall')"),'column page must create three automatic zones for each cadre type');
 assert.ok(app.includes("label+' — العدد في العمود الواحد: '")&&app.includes("label+' — العدد في جميع الأعمدة: '")&&app.includes('خرسانة العمود الواحد')&&app.includes('خرسانة جميع الأعمدة'),'column result must separately show large and small cadre quantities and concrete per column and total');
 assert.ok(typeof CalcEngine.epingleCutLength==='function','epingle cut length helper must be exported');
@@ -323,7 +323,7 @@ near(longStripThreeMetre.bars[0].length-3,15.35);
 // Unspecified column and foundation tie hooks must be entered from the approved detail, never silently assumed.
 assert.ok(app.includes('function syncColumnTieHooks()')&&app.includes('syncColumnTieHooks();'),'column hook extensions must be synchronized by cadre type across the three zones');
 assert.ok(app.includes("hookExtensionsCm=tool==='beam'&&kind==='epingle'?15:Number(row.querySelector('.bar-hook-ext')?.value||0)")&&app.includes("hookField.hidden=kind!=='tie'")&&app.includes("hooks.readOnly=false"),'column and beam main-cadre hook extensions must be visible and editable; the confirmed 15cm total is reserved for beam epingles');
-assert.ok(app.includes("tool==='column'?'':'0'"),'column hook-extension input must start blank until taken from the reinforcement detail');
+assert.ok(app.includes("tool==='column'?'':'0'")&&!app.includes("if(!hook.value)hook.value='15'"),'column hook-extension input must start blank until taken from the reinforcement detail');
 assert.ok(app.includes("vals.foundationColumnEnabled=[vals.foundationColumnHeight,vals.foundationStarterLength,vals.foundationStarterBars,vals.foundationTieSpacing].some(x=>x>0)"),'default 30cm neck dimensions alone must not force an incomplete foundation-neck calculation');
 assert.ok(app.includes("['foundationTieHooks','number','']"),'foundation tie hook extensions must be blank until read from the approved detail');
 assert.ok(app.includes("['foundationTieCover','number','']"),'foundation tie cover must be blank until read from the approved detail');
@@ -392,7 +392,7 @@ assert.ok(app.includes("tool==='column'?8:2"),'column reinforcement must default
 assert.ok(app.includes('4 زوايا + 4 أواسط')&&app.includes('4 في الزوايا و4 في منتصف الأضلاع'),'eight-bar column layout must explain four corner bars and four side-middle bars');
 assert.ok(app.includes('الكادر الصغير المربع — أدخل المقاس')&&!app.includes('CalcEngine.diamondTieSide(width-deduction,height-deduction)'),'small column cadre must be a separately entered square, never an inferred diagonal/diamond');
 assert.ok(app.includes('ضلع الكادر الصغير المربع')&&app.includes('height.value=side>0?String(side):\'\''),'small square cadre side must be mirrored into equal width and height');
-assert.ok(app.includes('مجموع امتداد خطافي الكادر (سم) — قيمة أولية قابلة للتعديل'),'column cadre hook extension must be visible and editable instead of hidden');
+assert.ok(app.includes('مجموع امتداد خطافي الكادر من المخطط (سم) — أدخل القيمة'),'column cadre hook extension must be visible and editable instead of hidden');
 assert.ok(app.includes("/^(?:القطر|قطر الحديد|diamètre)$/i"),'longitudinal diameter must be parsed into the takeoff table in Arabic and French');
 const cutParser=/(?:المستعمل|utilisé)\s*([\d.,]+)\s*(?:م|m)?\s*[؛;]\s*(?:المتبقي|reste)\s*([\d.,]+)/i;
 assert.deepEqual('المستعمل 3.25 م؛ المتبقي 8.75 م'.match(cutParser)?.slice(1),['3.25','8.75'],'Arabic cut detail must parse used and remaining lengths');
