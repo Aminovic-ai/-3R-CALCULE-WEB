@@ -393,3 +393,7 @@ assert.ok(app.includes('id="project3DPage"')&&app.includes('data-project-3d-open
 assert.ok(app.includes('project3DTitle:"مشروع ثلاثي الأبعاد"')&&app.includes("project3DTitle:'Projet en 3D'"),'dedicated 3D project page must have Arabic and French labels');
 assert.ok(app.includes("fmt(concrete)+' m³</b>")&&app.includes("fmt(steel)+' kg</b>")&&app.includes('projectModel3DHtml(p)'),'3D page must read concrete and rebar totals from saved project calculations');
 assert.ok(app.includes("activeProjectView==='3d'")&&app.includes('projectGridMarkup(p)'),'3D page must retain the project axis setup and model after updates');
+assert.ok(app.includes("root.querySelector('[data-project-3d-open]')")&&app.includes("root.querySelector('[data-project-3d-back]')"), '3D page navigation buttons must be wired to switch views');
+assert.ok(app.includes("root.querySelector('[data-grid-save]')")&&app.includes("root.querySelectorAll('[data-model-rotate]')"), '3D page must retain grid editing and model rotation controls');
+assert.ok(app.includes("root.querySelectorAll('[data-del-item]')")&&app.includes("root.querySelectorAll('[data-edit-item]')"), 'project calculation editing and deletion must remain available');
+
