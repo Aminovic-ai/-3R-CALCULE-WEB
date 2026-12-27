@@ -584,7 +584,7 @@ function projectGridLinkedShapes(p,items,colors){
    return Number(x.details?.width)>0&&Number(x.details?.height)>0&&Number(x.details?.length)>0&&(Hc<=0||Number(x.details?.height)<=Hc)&&
     (['groundBeamStage','tieBeamStage'].includes(stage)||(Number.isFinite(z)&&z>0));
   });
-  if(!beamValid||beamCount>spans.length){beamStageLinks[groupName]=false;continue;}
+  if(!beamValid||beamCount!==spans.length){beamStageLinks[groupName]=false;continue;}
   const available=spans.slice(),assignments=[];
   let validBeams=true;
   for(const item of beams){
@@ -594,7 +594,7 @@ function projectGridLinkedShapes(p,items,colors){
     const span=matches[k];available.splice(available.indexOf(span),1);assignments.push({item,span});
    }
   }
-  if(!validBeams){beamStageLinks[groupName]=false;continue;}
+  if(!validBeams||available.length){beamStageLinks[groupName]=false;continue;}
   for(const {item,span} of assignments){
    const d=item.details||{},bw=Number(d.width),bh=Number(d.height),stage=d.elementStage||item.stage||'';
    const x=span.axis==='x'?span.x:span.x-bw/2,y=span.axis==='x'?span.y-bw/2:span.y;
