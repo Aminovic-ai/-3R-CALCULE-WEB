@@ -575,8 +575,8 @@ assert.ok(centralShapes.every(f=>{
  const col=columnShapes.find(c=>c.item.gridLabel===label);
  return !!col&&Math.abs(col.x+col.L/2-(f.x+f.L/2))<1e-9&&Math.abs(col.y+col.W/2-(f.y+f.W/2))<1e-9&&Math.abs(f.z+f.H-col.z)<1e-9;
 }),'each central column must be centered over its footing');
-assert.ok(app.includes('renderShapes=shapes.filter(visibleInMode).slice().sort')&&app.includes('return ay-by'),'3D rendering must depth-sort visible solids after applying the selected inspection view');
-assert.ok(app.includes('const shadeHex=(hex,delta)=>')&&app.includes('shadeHex(s.color,f.shade)')&&app.includes('const prismSideFaces=(v)=>{'),'3D concrete faces must use opaque angle-selected adjacent prism faces, never alpha transparency');
+assert.ok(app.includes('const renderShapes=shapes.filter(visibleInMode)')&&app.includes('faceRecords.sort((a,b)=>a.depth-b.depth||a.order-b.order)'),'3D rendering must depth-sort individual visible faces after applying the selected inspection view');
+assert.ok(app.includes('const shadeHex=(hex,delta)=>')&&app.includes('shadeHex(s.color,f.shade)')&&app.includes('sideDefs=[depthX>=0?{ids:[1,2,6,5],shade:-34}:{ids:[0,3,7,4],shade:-34},depthY>=0?{ids:[3,2,6,7],shade:-18}:{ids:[0,1,5,4],shade:-18}]'),'3D concrete faces must use opaque angle-selected adjacent prism faces, never alpha transparency');
 assert.ok(!app.includes("s.color+'cc'")&&!app.includes("s.color+'99'"),'3D structural faces must not use translucent hex-alpha fills');
 assert.equal(sideShapes.length,8,'eight side eccentric footings must be placed');
 assert.equal(leftSide.length,4,'four left side eccentric footings');
