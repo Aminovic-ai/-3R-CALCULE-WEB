@@ -387,4 +387,9 @@ assert.ok(app.includes("gridKind:'beam'")&&app.includes("gridKind:'foundation'")
 assert.ok(app.includes('gridLinkManual'), 'model must warn when foundation or beam quantities do not match the grid');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v150'), 'service worker cache must advance for structural linking');
 
-\n// Dedicated 3D project page consumes saved calculation dimensions and concrete/rebar totals.\nassert.ok(app.includes('id="project3DPage"')&&app.includes('data-project-3d-open')&&app.includes('data-project-3d-back'),'3D model must live on its own project page with navigation back to project details');\nassert.ok(app.includes('project3DTitle:"مشروع ثلاثي الأبعاد"')&&app.includes("project3DTitle:'Projet en 3D'"),'dedicated 3D project page must have Arabic and French labels');\nassert.ok(app.includes("fmt(concrete)+' m³'")&&app.includes("fmt(steel)+' kg'")&&app.includes('projectModel3DHtml(p)'),'3D page must read concrete and rebar totals from saved project calculations');\nassert.ok(app.includes("activeProjectView==='3d'")&&app.includes('projectGridMarkup(p)'),'3D page must retain the project axis setup and model after updates');\n
+
+// Dedicated 3D project page consumes saved calculation dimensions and concrete/rebar totals.
+assert.ok(app.includes('id="project3DPage"')&&app.includes('data-project-3d-open')&&app.includes('data-project-3d-back'),'3D model must live on its own project page with navigation back to project details');
+assert.ok(app.includes('project3DTitle:"مشروع ثلاثي الأبعاد"')&&app.includes("project3DTitle:'Projet en 3D'"),'dedicated 3D project page must have Arabic and French labels');
+assert.ok(app.includes("fmt(concrete)+' m³'")&&app.includes("fmt(steel)+' kg'")&&app.includes('projectModel3DHtml(p)'),'3D page must read concrete and rebar totals from saved project calculations');
+assert.ok(app.includes("activeProjectView==='3d'")&&app.includes('projectGridMarkup(p)'),'3D page must retain the project axis setup and model after updates');
