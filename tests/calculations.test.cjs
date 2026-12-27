@@ -243,7 +243,7 @@ assert.ok(app.includes('return ay-by'),'3D elements must be depth sorted to redu
 assert.ok(app.includes('data-model-svg')&&app.includes("addEventListener('pointermove'")&&app.includes('modelPanX'),'3D model must support touch/mouse drag panning at every zoom level');
 assert.ok(app.includes('depthX>=0?{pts:[v[1],v[2],v[6],v[5]]'),'3D renderer must select the visible X face from the camera angle');
 assert.ok(app.includes('depthY>=0?{pts:[v[3],v[2],v[6],v[7]]'),'3D renderer must select the adjacent visible Y face, not two opposite X faces');
-assert.ok(app.includes("return '<g>'+sides+top+'<text"),'3D concrete bodies must be filled with opaque adjacent side faces and a top face');
+assert.ok(app.includes("return '<g>'+sides+top+(modelShowLabels?'<text")&&app.includes("shadeHex(s.color,f.shade)"),'3D concrete bodies must be filled with opaque adjacent side faces and a top face, with labels optional');
 assert.ok(sw.includes('3r-calcule-pwa-v173'), 'offline cache version must match the current PWA release');
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
