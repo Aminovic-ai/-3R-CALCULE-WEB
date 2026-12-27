@@ -618,3 +618,5 @@ assert.ok(app.includes('function showCalculator(fromProject=false)')&&app.includ
 
 assert.ok(app.includes('data-project-calc="redressBeam"')&&app.includes("modelRole:'redressBeam'"), 'foundation workflow must include dedicated redressement beam calculations');
 assert.ok(app.includes('data-project-calc="stripFooting"')&&app.includes("foundationType:'strip'"), 'foundation workflow must include dedicated continuous footing calculations');
+
+assert.ok(app.includes("if($('#modelRole'))$('#modelRole').value=cfg.modelRole||''"), 'switching project calculation types must reset stale model-role selection');
