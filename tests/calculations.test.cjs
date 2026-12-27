@@ -506,6 +506,7 @@ const roofBeamModel=projectGridLinkedShapes({grid:structuralGrid},roofBeamItems,
 const roofBeams=roofBeamModel.shapes.filter(x=>x.item.gridKind==='beam');
 assert.equal(roofBeams.length,24,'roof beams must map to all spans of the 4 by 4 grid');
 assert.ok(roofBeams.every(x=>Math.abs(x.z-7.7)<1e-9),'roof beams must use their saved elevation, not a guessed ground-floor height');
+assert.ok(app.includes("s.item.gridKind==='slab'?1.5"),'slabs must be drawn before beams so the roof slab does not hide roof beams');
 const combinedStageItems=[...neckItems.slice(0,6),...roofBeamItems];
 const combinedStageModel=projectGridLinkedShapes({grid:structuralGrid},combinedStageItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4',slab:'#5'});
 const combinedGroundBeams=combinedStageModel.shapes.filter(x=>x.item.gridKind==='beam'&&x.item.details?.elementStage==='groundBeamStage');
@@ -572,6 +573,7 @@ assert.equal(centralShapes.length,8,'eight central footings must occupy the two 
 assert.ok(centralShapes.every(s=>Math.abs(s.x+s.L/2-(structuralGrid.originX+(s.centralIndex===1?3.23:3.23+3.24)))<1e-9),'central footings remain centered on inner columns');
 assert.equal(redressShapes.length,8,'eight one-to-one redressement beams connect side footings to adjacent central footings');
 assert.ok(redressShapes.every(s=>s.L>0&&Math.abs(s.W-0.3)<1e-9),'redressement beams span horizontally');
+assert.ok(redressShapes.every(s=>{const side=sideShapes.find(f=>f.item.gridLabel===s.item.gridLabel.split(' ↔ ')[0]),central=centralShapes.find(f=>f.item.gridLabel===s.item.gridLabel.split(' ↔ ')[1]);return !!side&&!!central&&Math.abs(s.x-side.columnX)<1e-9&&Math.abs(s.x+s.L-central.columnX)<1e-9&&Math.abs(s.y+s.W/2-side.columnY)<1e-9;}),'redressement beams must reach the side and inner column axes, not stop at footing edges');
 assert.ok(structuralItems.every(x=>linked.linkedItems.has(x)),'all explicitly positioned structural items must be marked as linked');
 
 assert.ok(app.includes("function createTest1014Project()"),'10 x 14 verification project creator must exist');
