@@ -544,6 +544,19 @@ assert.ok(sideShapes.every(f=>{
  const col=columnShapes.find(c=>c.item.gridLabel===label);
  return !!col&&col.x>=f.x-1e-9&&col.y>=f.y-1e-9&&col.x+col.L<=f.x+f.L+1e-9&&col.y+col.W<=f.y+f.W+1e-9&&Math.abs(f.z+f.H-col.z)<1e-9;
 }),'each eccentric side column must sit fully over its footing, with its base at the footing top');
+assert.ok(sideShapes.every(f=>{
+ const label=(f.side==='L'?'A-':'D-')+(f.axisIndex+1),col=columnShapes.find(c=>c.item.gridLabel===label);
+ if(!col)return false;
+ const footingCenter=f.x+f.L/2,columnCenter=col.x+col.L/2;
+ return Math.abs(columnCenter-footingCenter)>0.5&&
+  (f.side==='L'?columnCenter<footingCenter:columnCenter>footingCenter);
+}),'A and D columns must be visibly eccentric toward the outside edge of their side footings, not centered on the footing');
+assert.ok(withNecks.shapes.filter(s=>s.item.gridKind==='foundationNeck'&&s.item.gridLabel.includes('E')).every(n=>{
+ const f=sideShapes.find(x=>x.item.gridLabel===n.item.gridLabel);
+ return !!f&&Math.abs(n.x+n.L/2-(f.x+f.L/2))>0.5&&
+  (f.side==='L'?n.x+n.L/2<f.x+f.L/2:n.x+n.L/2>f.x+f.L/2);
+}),'A and D foundation necks must retain the same eccentric axis as their side columns');
+assert.ok(app.includes('const eccentricMarkers=shapes.filter')&&app.includes("stroke-dasharray=\"5 4\"")&&app.includes("faces+eccentricMarkers"),'3D view must visibly mark the eccentric offset between side footing centers and A/D column axes');
 assert.ok(centralShapes.every(f=>{
  const label=String.fromCharCode(65+f.centralIndex)+'-'+(f.axisIndex+1);
  const col=columnShapes.find(c=>c.item.gridLabel===label);
