@@ -868,7 +868,8 @@ function createTest1014Project(){
 function allocateSavedRebar(p,record){
  const rows=record.vals.reinforcementRows||[];
  if(!rows.length)return null;
- return CalcEngine.allocateProjectRebar(rows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{});
+ const stockRows=rows.flatMap(row=>(Array.isArray(row.stockCutLengths)&&row.stockCutLengths.length?row.stockCutLengths:[row.length]).map(length=>({...row,length})));
+ return CalcEngine.allocateProjectRebar(stockRows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{});
 }
 function offcutPiecesText(pieces){
  const groups=CalcEngine.summarizeOffcuts(pieces||[]);
