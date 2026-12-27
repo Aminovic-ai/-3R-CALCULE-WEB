@@ -46,12 +46,12 @@ assert.ok(!app.includes("L’cadre")&&!app.includes("d’cadres"),'French Cadre 
 assert.ok(app.includes('volume calculé est celui d’un prisme rectangulaire')||app.includes('الحجم المحسوب متوازي مستطيلات فقط'),'foundation takeoff must disclose its rectangular-prism limitation');
 assert.ok(app.includes('ما يتحققش من مقاومة القص أو التثبيت أو أطوال التراكب حسب الكود'),'beam and column takeoff must disclose missing structural checks');
 assert.ok(app.includes('يُخصم 5 سم إجمالاً مرة واحدة من كل بُعد')&&app.includes('30×30 سم يصبح 25×25 سم')&&app.includes('ضلع الكادر الصغير'),'column large-cadre deduction must be 5 cm total per dimension (30x30 -> 25x25), and small-cadre geometry must be explained');
-assert.ok(app.includes('deduction=Number(large.querySelector(\'.bar-cover\')?.value||5)/100')&&app.includes('diamondTieSide(width-deduction,height-deduction)'),'column dimensions must subtract the 5 cm total exactly once from width and length before deriving the small cadre');
+assert.ok(app.includes("cover.value='5'")&&app.includes("width-coverCm/100,height-coverCm/100"),'large column cadre must use the confirmed 5 cm total deduction on each concrete dimension');
 assert.ok(app.includes('لا تترك امتداد الخطافات صفراً')&&app.includes('ne laissez pas les crochets à zéro'),'automatic tie cut length must require user-entered hook extensions in both languages');
 assert.ok(app.includes("r.autoCutLength>0&&((tool==='column'&&r.kind==='tieSmall')||r.coverCm>0)&&r.hookExtensionsCm>0"),'automatic double-cadre small rows must not require a hidden cover field, while all tie rows still require hook extensions');
 assert.ok(app.includes('لتجنب احتساب الخرسانة مرتين')&&app.includes('éviter les doubles comptages'),'beam and column takeoff must warn about concrete overlap double-counting');
 assert.ok(app.includes('spacing.hidden=!tie'),'tie spacing input must be hidden for ordinary longitudinal bars');
-assert.ok(app.includes("let wasTie=isTieKind(kind.value)" )&&app.includes("qty.value=isTie?'':String(tool==='foundations'?5:tool==='column'?4:2)"),'switching between cadre and longitudinal bar must reset quantity instead of reusing the auto-count');
+assert.ok(app.includes("let wasTie=isTieKind(kind.value)" )&&app.includes("qty.value=isTie?'':String(tool==='foundations'?5:tool==='column'?8:2)"),'switching between cadre and longitudinal bar must reset quantity instead of reusing the auto-count');
 assert.ok(app.includes("const concreteBase=tool==='beam'?vals.length*vals.width*vals.height*multiplier:tool==='column'?vals.length*vals.width*vals.height*multiplier"),'beam and column concrete quantities must multiply length × width × height and count exactly once');
 assert.ok(app.includes("column:{unit:'kg',keys:['length','width','height','count']")&&app.includes("column:['elementStage','length','width','height','count']"),'column inputs must be ordered and labeled as length, width, then height');
 assert.ok(app.includes("if(tool==='column'&&(vals.length<=0||vals.width<=0||vals.height<=0"),'column validation must use length, width and height');
@@ -291,10 +291,10 @@ assert.ok(app.includes('بعض المشتريات بلا سعر')&&app.includes(
 assert.ok(typeof C.diamondTieSide==='function','double-cadre side helper must be exported');
 near(C.diamondTieSide(.25,.25),Math.SQRT2*.125);
 near(C.rectangularTieCutLength(.25,.25,20),1.20);
-near(C.rectangularTieCutLength(C.diamondTieSide(.25,.25),C.diamondTieSide(.25,.25),20),4*Math.SQRT2*.125+.20);
+near(C.rectangularTieCutLength(.10,.10,20),.60);
 near(C.diamondTieSide(.25,.20),Math.hypot(.125,.10));
 assert.throws(()=>C.diamondTieSide(0,.25));
-assert.ok(app.includes('syncColumnSmallTieDimensions')&&app.includes('ضلع الكادر الصغير المحسوب'),'column small cadre dimensions must auto-follow the large cadre as a four-equal-side diamond');
+assert.ok(app.includes('syncColumnSmallTieDimensions')&&app.includes('ضلع الكادر الصغير المربع — أدخل المقاس')&&!app.includes('diamondTieSide(width-deduction,height-deduction)'),'column small cadre must be a separately entered square with equal sides, not a derived diamond');
 assert.ok(app.includes('syncColumnTieZones')&&app.includes('columnTieZones(height)'),'column cadres must be auto-distributed into bottom, middle and top zones');
 assert.ok(app.includes('syncBeamReinforcementDimensions') && ['bottom','top','tie','epingle'].every(k => app.includes("addRebarRow('"+k+"')")), 'beam calculator must show bottom/top bars, main cadres and linking epingles');
 assert.ok(app.includes('طول العارضة − 5 سم + 27 سم لكل جهة')&&app.includes("space.value='13'")&&app.includes("hooks.value='15'"),'beam bars, cadres and epingles must use the agreed automatic length and 13cm spacing with 15cm total hooks');
