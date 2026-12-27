@@ -326,6 +326,8 @@ assert.ok(app.includes("hookExtensionsCm=tool==='beam'?15:Number(row.querySelect
 assert.ok(app.includes("tool==='column'?'':'0'"),'column hook-extension input must start blank until taken from the reinforcement detail');
 assert.ok(app.includes("vals.foundationColumnEnabled=[vals.foundationColumnHeight,vals.foundationStarterLength,vals.foundationStarterBars,vals.foundationTieSpacing].some(x=>x>0)"),'default 30cm neck dimensions alone must not force an incomplete foundation-neck calculation');
 assert.ok(app.includes("['foundationTieHooks','number','']"),'foundation tie hook extensions must be blank until read from the approved detail');
+assert.ok(app.includes("['foundationTieCover','number','']"),'foundation tie cover must be blank until read from the approved detail');
+assert.throws(()=>C.foundationColumnTakeoff({lengthM:.3,widthM:.3,concreteHeightM:1.2,verticalBarLengthM:1.4,verticalBarsPerColumn:4,foundationCount:1,barDiameterMm:12,starterBendCm:70,tieDiameterMm:8,tieSpacingCm:15,tieHookExtensionsCm:24}),'foundation tie cover must not receive an undocumented default');
 assert.throws(()=>C.foundationColumnTakeoff({lengthM:.3,widthM:.3,concreteHeightM:1.2,verticalBarLengthM:1.4,verticalBarsPerColumn:4,foundationCount:1,barDiameterMm:12,starterBendCm:70,tieDiameterMm:8,tieSpacingCm:15,tieCoverCm:3}),'foundation tie hooks must not receive an undocumented default');
 
 // Long beam bars are divided into 12m commercial pieces with a 3m lap centered on a column axis.
