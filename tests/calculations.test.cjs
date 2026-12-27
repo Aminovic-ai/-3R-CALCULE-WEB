@@ -571,7 +571,7 @@ assert.ok(withNecks.shapes.filter(s=>s.item.gridKind==='foundationNeck'&&s.item.
 assert.ok(app.includes("const eccentricMarkers=modelViewMode==='foundations'?shapes.filter")&&app.includes("stroke-dasharray=\"5 4\"")&&app.includes("faces+eccentricMarkers"),'foundation view must visibly mark the eccentric offset between side footing centers and A/D column axes');
 assert.ok(centralShapes.every(f=>{
  const label=String.fromCharCode(65+f.centralIndex)+'-'+(f.axisIndex+1);
- const neck=necks.find(c=>c.item.gridLabel===label);
+ const neck=necks.find(c=>String(c.item.gridLabel||'').startsWith(label+' ·'));
  return !!neck&&Math.abs(neck.x+neck.L/2-(f.x+f.L/2))<1e-9&&Math.abs(neck.y+neck.W/2-(f.y+f.W/2))<1e-9&&Math.abs(f.z+f.H-neck.z)<1e-9;
 }),'each central foundation neck must be centered over its footing');
 assert.ok(app.includes('const renderShapes=shapes.filter(visibleInMode)')&&app.includes('faceRecords.sort((a,b)=>a.depth-b.depth||a.order-b.order)'),'3D rendering must depth-sort individual visible faces after applying the selected inspection view');
