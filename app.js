@@ -895,8 +895,8 @@ function projectOffcutSummary(p){
 // Column report intentionally omits all individual 12m cutting detail rows.
 function columnSummaryTableHtml(summary){
  const ar=lang==='ar';
- const labels=ar?{title:'كشف حديد وخرسانة العمود',main:'القضبان الطولية',large:'الكادرات الكبيرة',small:'الكادرات الصغيرة',size:'المقاس',per:'العدد في العمود',total:'العدد في جميع الأعمدة',diameter:'القطر',length:'طول القطعة',bars:'قضبان 12م للقص',offcuts:'البقايا بعد القص'}:{title:'Métré des armatures et du béton du poteau',main:'Barres longitudinales',large:'Grands cadres',small:'Petits cadres',size:'Dimensions',per:'Quantité par poteau',total:'Quantité totale',diameter:'Diamètre',length:'Longueur unitaire',bars:'Barres de 12m à couper',offcuts:'Chutes après coupe'};
- const groups={main:{},large:{},small:{}},extras=[];
+ const labels=ar?{title:'كشف حديد وخرسانة العمود',main:'القضبان الطولية',large:'الكادرات الكبيرة',small:'الكادرات الصغيرة',size:'المقاس',per:'العدد في العمود',total:'العدد في جميع الأعمدة',diameter:'القطر',length:'طول القطعة',bars:'قضبان 12م للقص',offcuts:'البقايا بعد القص',zones:'تفصيل الكادرات حسب المنطقة',zone:'المنطقة',zoneDetails:'العدد وطول القص'}:{title:'Métré des armatures et du béton du poteau',main:'Barres longitudinales',large:'Grands cadres',small:'Petits cadres',size:'Dimensions',per:'Quantité par poteau',total:'Quantité totale',diameter:'Diamètre',length:'Longueur unitaire',bars:'Barres de 12m à couper',offcuts:'Chutes après coupe',zones:'Détail des cadres par zone',zone:'Zone',zoneDetails:'Quantité et longueur de coupe'};
+ const groups={main:{},large:{},small:{}},zoneRows={large:[],small:[]},extras=[];
  const lines=String(summary||'').split('\n').map(x=>x.trim()).filter(Boolean);
  for(const line of lines){
   const colon=line.indexOf(':');if(colon<0){extras.push(line);continue}
@@ -905,6 +905,7 @@ function columnSummaryTableHtml(summary){
   const category=left.slice(0,sep).trim(),field=left.slice(sep+3).trim();
   const key=/^(القضبان الطولية|Barres longitudinales)/i.test(category)?'main':/^(الكادرات الكبيرة|Grands cadres)/i.test(category)?'large':/^(الكادرات الصغيرة|Petits cadres)/i.test(category)?'small':null;
   if(!key){extras.push(line);continue}
+  if((key==='large'||key==='small')&&/أسفل العمود|وسط العمود|أعلى العمود|Bas du poteau|Milieu du poteau|Haut du poteau/.test(field)){zoneRows[key].push({zone:field,detail:value});continue}
   if(/^(القضيب 12م رقم|barre 12m n°)/i.test(field))continue;
   const map=/المقاس|^dimensions$/i.test(field)?'size':/العدد في العمود الواحد|^par poteau$/i.test(field)?'per':/العدد في جميع الأعمدة|^total$/i.test(field)?'total':/^(?:القطر|قطر الحديد|diamètre)$/i.test(field)?'diameter':/طول القطعة الواحدة|^longueur unitaire$/i.test(field)?'length':/طول الكادر الواحد|^longueur du cadre$/i.test(field)?'length':/عدد قضبان 12م اللازمة للقص|^barres de 12m nécessaires$/i.test(field)?'bars':/البقايا بعد القص|^chutes après coupe$/i.test(field)?'offcuts':null;
   if(map)groups[key][map]=value;
@@ -916,6 +917,7 @@ function columnSummaryTableHtml(summary){
   const headers=isMain?(ar?['القطر','طول القضيب','العدد في العمود','العدد الكلي','قضبان 12م','البقايا']:['Diamètre','Longueur','Par poteau','Total','Barres 12m','Chutes']):(ar?['المقاس','طول الكادر','العدد في العمود','العدد الكلي','القطر','قضبان 12م','البقايا']:['Dimensions','Longueur du cadre','Par poteau','Total','Diamètre','Barres 12m','Chutes']);
   const values=isMain?[g.diameter,g.length,g.per,g.total,g.bars,g.offcuts]:[g.size,g.length,g.per,g.total,g.diameter,g.bars,g.offcuts];
   let html='<section class="column-result-section column-result-'+key+'"><h3>'+esc(title)+'</h3><div class="column-result-scroll"><table class="column-result-table column-takeoff-grid"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody><tr>'+values.map(cell).join('')+'</tr></tbody></table></div>';
+  if(zoneRows[key]?.length){html+='<h4>'+esc(labels.zones)+'</h4><div class="column-result-scroll"><table class="column-result-table"><thead><tr><th>'+esc(labels.zone)+'</th><th>'+esc(labels.zoneDetails)+'</th></tr></thead><tbody>'+zoneRows[key].map(x=>'<tr>'+cell(x.zone)+cell(x.detail)+'</tr>').join('')+'</tbody></table></div>';}
   return html+'</section>';
  };
  const sections=section('main',labels.main)+section('large',labels.large)+section('small',labels.small);
