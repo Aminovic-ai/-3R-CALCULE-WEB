@@ -300,7 +300,7 @@ assert.ok(app.includes('syncBeamReinforcementDimensions') && ['bottom','top','ti
 assert.ok(app.includes('طول العارضة − 5 سم + 27 سم لكل جهة')&&app.includes("space.value='13'")&&app.includes("hookExtensionsCm=tool==='beam'&&kind==='epingle'?15:Number(row.querySelector('.bar-hook-ext')?.value||0)")&&app.includes("hookField.hidden=kind!=='tie'"),'beam longitudinal bars use the agreed 5cm deduction and 27cm bends; cadres use 13cm spacing with drawing-based hooks, while epingles use the confirmed 15cm formula');
 assert.ok(app.includes('كادر Ø8؛ أبعاد القفص الصافية = أبعاد الخرسانة ناقص 5 سم إجمالاً')&&app.includes('يربط القضيب الأوسط العلوي بالقضيب الأوسط السفلي'),'beam screen must explain the Ø8 cadre sizing and the epingle connection');
 assert.ok(app.includes("for(let i=0;i<3;i++)addRebarRow('tieLarge')")&&app.includes("for(let i=0;i<3;i++)addRebarRow('tieSmall')"),'column page must create three automatic zones for each cadre type');
-assert.ok(app.includes("label+' — العدد في العمود الواحد: '")&&app.includes("label+' — العدد في جميع الأعمدة: '")&&app.includes('خرسانة العمود الواحد')&&app.includes('خرسانة جميع الأعمدة'),'column result must separately show large and small cadre quantities and concrete per column and total');
+assert.ok(app.includes("label+' — العدد في العمود الواحد: '")&&app.includes("label+' — العدد في جميع الأعمدة: '")&&app.includes('خرسانة العمود الواحد')&&app.includes('خرسانة جميع الأعمدة'),'column result must separately show large and small cadre quantities and concrete per column and total');assert.ok(app.includes("r.zone||'منطقة غير محددة'")&&app.includes("r.zone||'Zone non précisée'"),'cadre report must show bottom, middle and top zones separately with quantity and cut length');
 assert.ok(typeof CalcEngine.epingleCutLength==='function','epingle cut length helper must be exported');
 assert.ok(Math.abs(CalcEngine.epingleCutLength(0.30)-0.65)<1e-9,'epingle length must use (concrete beam height − 5 cm) × 2 + 15 cm total hooks');
 assert.ok(Math.abs(CalcEngine.epingleCutLength(0.35)-0.75)<1e-9,'35 cm concrete beam height must produce a 75 cm epingle');
@@ -324,7 +324,7 @@ near(longStripThreeMetre.bars[0].length-3,15.35);
 // Unspecified column and foundation tie hooks must be entered from the approved detail, never silently assumed.
 assert.ok(app.includes('function syncColumnTieHooks()')&&app.includes('syncColumnTieHooks();'),'column hook extensions must be synchronized by cadre type across the three zones');
 assert.ok(app.includes("hookExtensionsCm=tool==='beam'&&kind==='epingle'?15:Number(row.querySelector('.bar-hook-ext')?.value||0)")&&app.includes("hookField.hidden=kind!=='tie'")&&app.includes("hooks.readOnly=false"),'column and beam main-cadre hook extensions must be visible and editable; the confirmed 15cm total is reserved for beam epingles');
-assert.ok(app.includes("tool==='column'?'':'0'")&&!app.includes("hooks.value=hooks.value||'15'")&&!app.includes("if(!hook.value)hook.value='15'"),'column hook-extension input must start blank until taken from the reinforcement detail');
+assert.ok(app.includes("tool==='column'&&['tieLarge','tieSmall'].includes(initialKind)?'15'")&&!app.includes("hooks.value=hooks.value||'15'"),'column large and small cadres must default to the agreed 15 cm total hook/bend allowance');
 assert.ok(app.includes("vals.foundationColumnEnabled=[vals.foundationColumnHeight,vals.foundationStarterLength,vals.foundationStarterBars,vals.foundationTieSpacing].some(x=>x>0)"),'default 30cm neck dimensions alone must not force an incomplete foundation-neck calculation');
 assert.ok(app.includes("['foundationTieHooks','number','']"),'foundation tie hook extensions must be blank until read from the approved detail');
 assert.ok(app.includes("['foundationTieCover','number','']"),'foundation tie cover must be blank until read from the approved detail');
@@ -358,7 +358,7 @@ assert.ok(Math.abs(C.epingleCutLength(.30)-0.65)<1e-9,'beam linking epingle must
 assert.equal(C.countTies(4,13).count,32,'beam cadres and linking epingles must be counted at maximum 13 cm spacing');
 assert.ok(Math.abs((4-0.05+0.27+0.27)-4.49)<1e-9,'beam longitudinal bar length must deduct 5 cm and add 27 cm at each end');
 
-const largeCadreLength=C.rectangularTieCutLength(.25,.25,20);
+const largeCadreLength=C.rectangularTieCutLength(.25,.25,15);assert.ok(Math.abs(largeCadreLength-1.15)<1e-9,'25x25 cm cadre plus 15 cm total hooks must produce a 115 cm cut length');
 const smallCadreSide=C.diamondTieSide(.25,.25);
 const smallCadreLength=C.rectangularTieCutLength(smallCadreSide,smallCadreSide,20);
 const doubleCadreRows=[{diameter:8,qty:27,length:largeCadreLength},{diameter:8,qty:27,length:smallCadreLength}];
