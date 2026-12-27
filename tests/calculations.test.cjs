@@ -518,7 +518,7 @@ const roofBeamModel=projectGridLinkedShapes({grid:structuralGrid},roofBeamItems,
 const roofBeams=roofBeamModel.shapes.filter(x=>x.item.gridKind==='beam');
 assert.equal(roofBeams.length,24,'roof beams must map to all spans of the 4 by 4 grid');
 assert.ok(roofBeams.every(x=>Math.abs(x.z-7.7)<1e-9),'roof beams must use their saved elevation, not a guessed ground-floor height');
-assert.ok(app.includes("modelViewMode==='roof'")&&app.includes("'roofSlabStage'")&&app.includes('return ay-by'),'roof inspection mode must expose roof beams separately from the slab while the full model is depth-sorted');
+assert.ok(app.includes("modelViewMode==='roof'")&&app.includes("'roofSlabStage'")&&app.includes('faceRecords.sort((a,b)=>a.depth-b.depth||a.order-b.order)'),'roof inspection mode must expose roof beams separately from the slab while visible faces are sorted by camera depth');
 const combinedStageItems=[...neckItems.slice(0,6),...roofBeamItems];
 const combinedStageModel=projectGridLinkedShapes({grid:structuralGrid},combinedStageItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4',slab:'#5'});
 const combinedGroundBeams=combinedStageModel.shapes.filter(x=>x.item.gridKind==='beam'&&x.item.details?.elementStage==='groundBeamStage');
