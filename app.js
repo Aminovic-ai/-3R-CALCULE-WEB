@@ -715,7 +715,7 @@ function openProjectCalculation(index,kind){
  const map={foundations:{tool:'foundations',view:'foundation',foundationType:'isolated'},redressBeam:{tool:'beam',view:'foundation',elementStage:'tieBeamStage',modelRole:'redressBeam'},stripFooting:{tool:'foundations',view:'foundation',foundationType:'strip',modelRole:'rearStrip'},groundBeam:{tool:'beam',view:'groundBeams',elementStage:'groundBeamStage'},column:{tool:'column',view:'columns',elementStage:'groundColumnStage'},roofBeam:{tool:'beam',view:'roof',elementStage:'roofBeamStage'},roofSlab:{tool:'slab',view:'roof',elementStage:'roofSlabStage'}};
  const cfg=map[kind];if(!cfg)return;activeProjectView=cfg.view;p.workflowStage=cfg.view;save();tool=cfg.tool;editingTarget=null;
  document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));drawTool();
- if(cfg.elementStage&&$('#f-elementStage'))$('#f-elementStage').value=cfg.elementStage;if(cfg.foundationType&&$('#f-foundationType'))$('#f-foundationType').value=cfg.foundationType;if(cfg.modelRole&&$('#modelRole'))$('#modelRole').value=cfg.modelRole;
+ if(cfg.elementStage&&$('#f-elementStage'))$('#f-elementStage').value=cfg.elementStage;if(cfg.foundationType&&$('#f-foundationType'))$('#f-foundationType').value=cfg.foundationType;if($('#modelRole'))$('#modelRole').value=cfg.modelRole||'';
  const nav=$('.workspace-nav');if(nav){let back=$('#backToProjectWorkflow');if(!back){back=document.createElement('button');back.type='button';back.id='backToProjectWorkflow';back.className='ghost';nav.appendChild(back);}back.textContent='← '+(lang==='ar'?'العودة إلى المشروع':'Retour au projet');back.onclick=()=>returnToProjectWorkflow(index);}
  showCalculator(true);
 }
