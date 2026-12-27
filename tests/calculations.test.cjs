@@ -415,6 +415,15 @@ assert.ok(spacingSource, 'grid spacing parser must be available');
 const parseGridSpacing=new Function(spacingSource+'; return parseGridSpacing;')();
 assert.deepEqual(parseGridSpacing('3.23, 3.24, 3.23'),[3.23,3.24,3.23],'grid spacing parser must accept comma-separated decimal-point values');
 assert.deepEqual(parseGridSpacing('3,23; 3,24; 3,23'),[3.23,3.24,3.23],'grid spacing parser must accept decimal-comma values separated by semicolons');
+const geometryStart=app.indexOf('function gridAxisLabel(index){');
+const geometryEnd=app.indexOf('\nfunction projectGridMarkup',geometryStart);
+const geometrySource=app.slice(geometryStart,geometryEnd);
+const projectGridGeometry=new Function(geometrySource+'; return projectGridGeometry;')();
+const amineGeometry=projectGridGeometry({x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3});
+assert.equal(amineGeometry.xPositions.length*amineGeometry.yPositions.length,16,'Amine grid must create exactly sixteen column positions');
+assert.ok(Math.abs(amineGeometry.xOuter-10)<1e-9&&Math.abs(amineGeometry.yOuter-15)<1e-9,'Amine column faces must fit exactly within the 10m by 15m footprint');
+assert.ok(Math.abs(amineGeometry.xPositions[0]-0.15)<1e-9&&Math.abs(amineGeometry.yPositions[0]-0.15)<1e-9,'outer column axes must be offset by half the column section');
+
 assert.ok(app.includes('columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3'), 'Amine demo must configure 16 columns of 30x30cm and 3m height');
 assert.ok(app.includes("$('#createAminDemo').onclick=createAminDemoProject"), 'the Amine demo button must create/open the saved example');
 assert.ok(page.includes('id="createAminDemo"'), 'the project list must expose the Amine demo button');
