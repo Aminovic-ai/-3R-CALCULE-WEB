@@ -898,3 +898,18 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 .project-roof-choice label{flex-basis:100%;font-weight:700;color:var(--text,#20354a)}
 .project-roof-choice button{min-height:42px}
 @media(max-width:650px){.project-roof-choice button{flex:1 1 100%;width:100%}}
+
+
+/* Consistent action icon system across static and dynamically rendered controls */
+.ui-action-icon{display:inline-grid;place-items:center;flex:0 0 19px;width:19px;height:19px;margin-inline-end:7px;vertical-align:middle;color:currentColor;opacity:.92}
+.ui-action-icon svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button,.stage-nav a{align-items:center}
+.bottom-nav-item .ui-action-icon{display:none}
+.tool-group-head .stage-icon svg,.tool-icon svg,.bottom-nav-icon svg{display:block}
+button:has(>.ui-action-icon){display:inline-flex;justify-content:center;gap:2px}
+button:has(>.ui-action-icon) .ui-action-icon{margin-inline-end:5px}
+button.primary .ui-action-icon,button.save-calc .ui-action-icon{color:inherit}
+button.delete .ui-action-icon{color:currentColor}
+.stage-nav a .ui-action-icon{width:16px;height:16px;flex-basis:16px}
+.stage-nav a .ui-action-icon svg{width:15px;height:15px}
+@media(max-width:650px){.ui-action-icon{width:17px;height:17px;flex-basis:17px;margin-inline-end:5px}.ui-action-icon svg{width:16px;height:16px}}
