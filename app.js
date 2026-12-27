@@ -747,10 +747,20 @@ function createProject(){const name=prompt(t('nameProject'));if(!name||!name.tri
 // Amine demo footprint is measured face-to-face; grid origin offsets column axes by half a section.
 function createAminDemoProject(){const existing=projects.findIndex(p=>p.demoKey==='amin-10x15-16');if(existing>=0){const saved=projects[existing];if(saved.grid?.originX===undefined||saved.grid?.originY===undefined){saved.grid={x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15,columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3};save();}activeProjectIndex=existing;activeProjectView='3d';renderProjectDetail(existing);return;}const p={name:'أمين',date:new Date().toLocaleDateString(),items:[],rebarOffcutsByDiameter:{},demoKey:'amin-10x15-16',grid:{x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15,columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3}};projects.unshift(p);activeProjectIndex=0;activeProjectView='3d';if(save())renderProjectDetail(0);}
 // Fresh 10 x 14 m verification project. Geometry only: no structural sizes or quantities are fabricated.
+function applyTest1014HorizontalAxes(p){
+ if(!p||p.demoKey!=='test-10x14-16')return;
+ p.grid={...(p.grid||{}),x:[3.70,3.70,2.30]};
+ for(const item of p.items||[]){
+  if(!['groundBeamStage','roofBeamStage'].includes(item.details?.elementStage))continue;
+  const length=Number(item.details?.length||0);
+  if(Math.abs(length-3.23)<0.011){item.details.length=3.70;item.result=String(item.details.count||0)+' عوارض بطول 3.70 م';}
+  else if(Math.abs(length-3.24)<0.011){item.details.length=2.30;item.result=String(item.details.count||0)+' عوارض بطول 2.30 م';}
+ }
+}
 function createTest1014Project(){
  const key='test-10x14-16';
  const existing=projects.findIndex(p=>p.demoKey===key);
- if(existing>=0){activeProjectIndex=existing;activeProjectView='3d';renderProjectDetail(existing);return;}
+ if(existing>=0){applyTest1014HorizontalAxes(projects[existing]);save();activeProjectIndex=existing;activeProjectView='3d';renderProjectDetail(existing);return;}
  const make=(tool,stage,position,details,result,concreteM3=0)=>({
   tool,stage,position:{x:0,y:0,z:0,...position},details:{...details},
   result,extras:'بيانات اختبار افتراضية — ليست مخططًا إنشائيًا للتنفيذ.',
@@ -766,13 +776,13 @@ function createTest1014Project(){
   make('foundations','stripStage',{modelRole:'rearStrip',z:-0.50},{length:10,width:0.50,height:0.50,count:1},'2.500 m³',2.5),
   make('voile','',{modelRole:'rearVoile',z:0},{length:10,width:0.20,height:2.80,count:1,voileOpenings:0,concreteWaste:0},'5.600 m³',5.6),
   ...[
-   [3.23,8],[3.24,4],[4.56,4],[4.57,8]
+   [3.70,8],[2.30,4],[4.56,4],[4.57,8]
   ].map(([length,count])=>make('beam','groundBeamStage',{z:0},{elementStage:'groundBeamStage',length,width:0.30,height:0.40,count},count+' عوارض أرضية بطول '+length+' م',length*0.30*0.40*count)),
   make('column','groundColumnStage',{z:0},{elementStage:'groundColumnStage',length:0.30,width:0.30,height:3.40,count:16},'16 عمودًا أرضيًا',4.896),
   make('column','upperColumnStage',{z:4.50},{elementStage:'upperColumnStage',length:0.30,width:0.30,height:3.00,count:16},'16 عمودًا علويًا',4.32),
   make('column','roofColumnStage',{z:7.50},{elementStage:'roofColumnStage',length:0.30,width:0.30,height:0.80,count:16},'16 عمودًا للسطح',1.152),
   ...[
-   [3.23,8],[3.24,4],[4.56,4],[4.57,8]
+   [3.70,8],[2.30,4],[4.56,4],[4.57,8]
   ].map(([length,count])=>make('beam','roofBeamStage',{z:8.30},{elementStage:'roofBeamStage',length,width:0.30,height:0.40,count},count+' عوارض سطح بطول '+length+' م',length*0.30*0.40*count)),
   make('slab','roofSlabStage',{z:8.70},{elementStage:'roofSlabStage',length:14,width:10,height:0.18,count:1},'25.200 m³',25.2)
  ];
@@ -783,7 +793,7 @@ function createTest1014Project(){
   rebarOffcutsByDiameter:{},
   demoKey:key,
   testOnly:true,
-  grid:{x:[3.23,3.24,3.23],y:[4.56,4.57,4.57],originX:0.15,originY:0.15,columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3}
+  grid:{x:[3.70,3.70,2.30],y:[4.56,4.57,4.57],originX:0.15,originY:0.15,columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3}
  };
  projects.unshift(p);
  activeProjectIndex=0;
