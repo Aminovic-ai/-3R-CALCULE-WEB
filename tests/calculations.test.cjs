@@ -233,7 +233,7 @@ assert.ok(app.includes("concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['
 assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements must be grouped by diameter and 12m commercial bars');
 assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
 assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
-assert.ok(app.includes('const prismSideFaces=(v)=>{'),'3D concrete elements must render two adjacent side faces as closed prisms');
+assert.ok(app.includes('const faceRecords=[]')&&app.includes('depthX>=0?{ids:[1,2,6,5]')&&app.includes('depthY>=0?{ids:[3,2,6,7]'),'3D concrete elements must render the two camera-facing adjacent sides as independently sortable prism faces');
 assert.ok(app.includes('data-model-zoom=')&&app.includes('data-model-reset'),'3D model must provide zoom in, zoom out, and fit-to-view controls');
 assert.ok(app.includes("modelViewMode='structure'")&&app.includes("data-model-view=\"structure\"")&&app.includes("k==='slab'&&!modelShowSlab")&&app.includes('data-model-slab'),'the default structural view must expose the frame without a roof slab and allow the slab to be toggled');
 assert.ok(app.includes('data-model-view="interior"')&&app.includes("modelViewMode==='interior'")&&app.includes("!['slab','voile','strip','foundation','foundationNeck'].includes(k)"),'interior mode must remove the roof slab and rear enclosure to expose the inside frame');
