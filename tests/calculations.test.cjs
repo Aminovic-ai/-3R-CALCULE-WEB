@@ -569,7 +569,7 @@ assert.ok(withNecks.shapes.filter(s=>s.item.gridKind==='foundationNeck'&&s.item.
  return !!f&&Math.abs(n.x+n.L/2-(f.x+f.L/2))>0.5&&
   (f.side==='L'?n.x+n.L/2<f.x+f.L/2:n.x+n.L/2>f.x+f.L/2);
 }),'A and D foundation necks must retain the same eccentric axis as their side columns');
-assert.ok(app.includes('const eccentricMarkers=shapes.filter')&&app.includes("stroke-dasharray=\"5 4\"")&&app.includes("faces+eccentricMarkers"),'3D view must visibly mark the eccentric offset between side footing centers and A/D column axes');
+assert.ok(app.includes("const eccentricMarkers=modelViewMode==='foundations'?shapes.filter")&&app.includes("stroke-dasharray=\"5 4\"")&&app.includes("faces+eccentricMarkers"),'foundation view must visibly mark the eccentric offset between side footing centers and A/D column axes');
 assert.ok(centralShapes.every(f=>{
  const label=String.fromCharCode(65+f.centralIndex)+'-'+(f.axisIndex+1);
  const col=columnShapes.find(c=>c.item.gridLabel===label);
