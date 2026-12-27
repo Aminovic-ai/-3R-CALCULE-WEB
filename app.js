@@ -568,6 +568,14 @@ function projectGridLinkedShapes(p,items,colors){
  const rearVoiles=roleItems('rearVoile');for(const item of rearVoiles){const d=item.details||{},L=Number(d.length)||geometry.xOuter,W=Number(d.width),H=Number(d.height);if(!(L>0&&W>0&&H>0))continue;result.push({item:{...item,gridGenerated:true,gridKind:'voile',gridLabel:'Voile arrière'},sourceItem:item,index:items.indexOf(item),x:0,y:geometry.yOuter-W,z:Number(item.position?.z||0),L,W,H,color:colors.voile});linkedItems.add(item);}
  const legacy=items.filter(x=>x.tool==='foundations'&&['isolated','isolatedGroup'].includes(x.details?.foundationType)&&!x.position?.modelRole),total=legacy.reduce((n,x)=>n+countOf(x),0),valid=legacy.length>0&&legacy.every(x=>Number(x.details?.length)>0&&Number(x.details?.width)>0&&Number(x.details?.height)>0);
  if(!sideLinked&&!centralLinked&&valid&&total===nodes.length){let k=0;for(const item of legacy){const d=item.details,L=Number(d.length),W=Number(d.width),H=Number(d.height);for(let q=0;q<countOf(item);q++){const n=nodes[k++];result.push({item:{...item,gridGenerated:true,gridKind:'foundation',gridLabel:n.label},sourceItem:item,index:items.indexOf(item),x:n.x-L/2,y:n.y-W/2,z:-H,L,W,H,color:colors.foundations});}linkedItems.add(item);}}
+ // Standard isolated footings also draw their saved foundation necks (Dé de fondation) when supplied.
+ const legacyFootings=result.filter(f=>f.item.gridKind==='foundation'&&legacy.includes(f.sourceItem));
+ for(const footing of legacyFootings){
+  const d=footing.sourceItem?.details||{},neckL=Number(d.foundationColumnLength),neckW=Number(d.foundationColumnWidth),neckH=Number(d.foundationColumnHeight);
+  if(d.foundationColumnEnabled!==true||!(neckL>0&&neckW>0&&neckH>0))continue;
+  const cx=footing.x+footing.L/2,cy=footing.y+footing.W/2;
+  result.push({item:{...footing.item,gridGenerated:true,gridKind:'foundationNeck',gridLabel:footing.item.gridLabel},sourceItem:footing.sourceItem,index:footing.index,x:cx-neckL/2,y:cy-neckW/2,z:footing.z+footing.H,L:neckL,W:neckW,H:neckH,color:colors.column,columnX:cx,columnY:cy});
+ }
  const spans=[];for(let i=0;i<xs.length-1;i++)for(let j=0;j<ys.length;j++)spans.push({axis:'x',x:xs[i],y:ys[j],length:xs[i+1]-xs[i],label:gridAxisLabel(i)+'-'+(j+1)+' → '+gridAxisLabel(i+1)+'-'+(j+1)});for(let i=0;i<xs.length;i++)for(let j=0;j<ys.length-1;j++)spans.push({axis:'y',x:xs[i],y:ys[j],length:ys[j+1]-ys[j],label:gridAxisLabel(i)+'-'+(j+1)+' → '+gridAxisLabel(i)+'-'+(j+2)});
  const beamStageGroups={
   ground:['groundBeamStage','tieBeamStage'],
@@ -632,11 +640,14 @@ function projectGridLinkedShapes(p,items,colors){
   const d=item.details||{},stage=d.elementStage||item.stage||'',count=countOf(item),z=Number(item.position?.z),thickness=Number(d.height),length=Number(d.length),width=Number(d.width);
   const direct=Math.abs(length-geometry.yOuter)<=0.02&&Math.abs(width-geometry.xOuter)<=0.02;
   const swapped=Math.abs(length-geometry.xOuter)<=0.02&&Math.abs(width-geometry.yOuter)<=0.02;
-  const valid=count===1&&Number.isFinite(z)&&z>0&&thickness>0&&(direct||swapped);
+  const roofBeamTops=result.filter(v=>v.item.gridKind==='beam'&&['mainBeamStage','secondaryBeamStage','roofBeamStage'].includes(v.item.details?.elementStage||v.item.stage||'')).map(v=>v.z+v.H);
+  const derivedRoofZ=roofBeamTops.length?Math.max(...roofBeamTops):null;
+  const slabZ=Number.isFinite(z)&&z>0?z:derivedRoofZ;
+  const valid=count===1&&Number.isFinite(slabZ)&&slabZ>0&&thickness>0&&(direct||swapped);
   slabLinks[stage]=(slabLinks[stage]||true)&&valid;
   if(!valid)continue;
-  const L=direct?geometry.xOuter:geometry.xOuter,W=geometry.yOuter;
-  result.push({item:{...item,gridGenerated:true,gridKind:'slab',gridLabel:stage},sourceItem:item,index:items.indexOf(item),x:0,y:0,z,L,W,H:thickness,color:colors.slab});
+  const L=geometry.xOuter,W=geometry.yOuter;
+  result.push({item:{...item,gridGenerated:true,gridKind:'slab',gridLabel:stage},sourceItem:item,index:items.indexOf(item),x:0,y:0,z:slabZ,L,W,H:thickness,color:colors.slab});
   linkedItems.add(item);
  }
  // Upper-floor and roof columns are placed on the same grid only when their saved level is explicit.
