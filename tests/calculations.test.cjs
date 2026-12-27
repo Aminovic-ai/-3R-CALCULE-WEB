@@ -244,7 +244,7 @@ assert.ok(app.includes('faceRecords.sort((a,b)=>a.depth-b.depth||a.order-b.order
 assert.ok(app.includes('data-model-svg')&&app.includes("addEventListener('pointermove'")&&app.includes('modelPanX'),'3D model must support touch/mouse drag panning at every zoom level');
 assert.ok(app.includes('depthX>=0?{ids:[1,2,6,5]'),'3D renderer must select the visible X face from the camera angle');
 assert.ok(app.includes('depthY>=0?{ids:[3,2,6,7]'),'3D renderer must select the adjacent visible Y face, not two opposite X faces');
-assert.ok(app.includes('faceRecords.push({depth:')&&app.includes('labelRecords.join(\'\')')&&app.includes("fill=\"'+s.color+'\"")===false&&app.includes('shadeHex(s.color,f.shade)'),'3D concrete bodies must render shaded opaque prism faces and optional labels above the model');
+assert.ok(app.includes('poly(pts,shadeHex(s.color,f.shade),stroke)')&&app.includes('poly(topPts,s.color,stroke)')&&app.includes('labelRecords.join(\'\')'),'3D concrete bodies must render shaded opaque prism faces and optional labels above the model');
 assert.ok(sw.includes('3r-calcule-pwa-v174'), 'offline cache version must match the current PWA release');
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
