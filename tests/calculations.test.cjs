@@ -58,12 +58,12 @@ assert.ok(app.includes("if(tool==='column'&&(vals.length<=0||vals.width<=0||vals
 assert.ok(app.includes('const physicalPerBar=stockCuts.reduce((sum,x)=>sum+x,0),len=r.qty*physicalPerBar*multiplier'),'reinforcement weight and length must include every commercial cut segment and lap exactly once');
 assert.ok(app.includes('allocateSavedRebar(p,record)')&&app.includes('rebarOffcutsByDiameter'),'saved project calculations must persist rebar remnants by diameter');
 assert.ok(app.includes('const stockRows=rows.flatMap(row=>(Array.isArray(row.stockCutLengths)&&row.stockCutLengths.length?row.stockCutLengths:[row.length]).map(length=>({...row,length})))'),'saved project offcut allocation must consume all 12m segments of long beam bars');
-assert.ok(app.includes('CalcEngine.allocateProjectRebar(rows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{})'),'saved reinforcement must use the validated atomic multi-diameter allocator');
+assert.ok(app.includes('CalcEngine.allocateProjectRebar(stockRows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{})'),'saved reinforcement must use the validated atomic multi-diameter allocator');
 assert.ok(app.includes('if(!save())')&&app.includes('p.items=previousItems'),'failed local storage writes must roll back saved project items and rebar stock');
 assert.ok(app.includes('projectAllocation:true')&&app.includes('!out.projectAllocation'),'project stock reuse must price only newly purchased commercial bars, including when no new bar is needed');
 assert.ok(app.includes('projectOffcutSummary(p)'),'saved projects must show remaining rebar stock');
 assert.ok(app.includes('reinforcementRowsSummary=tool===\'foundations\'?\'\':rows.map'),'columns and beams must show each reinforcement row count, diameter, and unit cut length');
-assert.ok(app.includes('CalcEngine.allocateProjectRebar(rows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{})'),'all reinforced elements must reuse and update project offcuts by diameter');
+assert.ok(app.includes('CalcEngine.allocateProjectRebar(stockRows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{})'),'all reinforced elements must reuse and update project offcuts by diameter');
 assert.ok(app.includes("' — عدد قضبان 12م التي يجب قصها: '")&&app.includes('offcutPiecesText(plan.offcutsM)'),'foundation result must show commercial 12m bar count and offcut piece counts with lengths');
 assert.ok(app.includes('g.count+\' قطعة × \'+fmt(g.lengthM)+\'م\''),'project rebar stock must group offcuts by diameter, piece count, and length');
 
