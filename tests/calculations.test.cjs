@@ -578,3 +578,8 @@ assert.ok(app.includes("function createTest1014Project()"),'10 x 14 verification
 assert.ok(app.includes("x:[3.23,3.24,3.23]")&&app.includes("y:[4.56,4.57,4.57]"),'10 x 14 project grid spacings must sum to 9.70 m by 13.70 m');
 assert.ok(app.includes("demoKey:key")&&app.includes("name:'اختبار شامل 10 × 14 م'"),'the verification project must be separately named and idempotent');
 assert.ok(page.includes('id="createTest1014"'),'projects page must expose the 10 x 14 verification project action');
+
+assert.ok(app.includes("testOnly:true")&&app.includes("name:'اختبار شامل 10 × 14 م — أبعاد افتراضية'"),'the sample project must be explicitly marked as a test-only project');
+assert.ok(app.includes("length:1.60,width:1.60,height:0.45,count:8")&&app.includes("length:1.50,width:1.50,count:8"),'sample side and central footing dimensions must be recorded separately');
+assert.ok(app.includes("foundationColumnHeight:0.70")&&app.includes("height:0.40,count:8"),'sample neck and redressement beam dimensions must be recorded');
+assert.ok(app.includes("length:14,width:10,height:0.18,count:1"),'sample 10 x 14 roof slab must be recorded');
