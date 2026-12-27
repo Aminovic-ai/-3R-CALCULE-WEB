@@ -486,6 +486,19 @@ const editedColumnItems=neckItems.map(x=>x.tool==='column'?{...x,details:{...x.d
 const editedModel=projectGridLinkedShapes({grid:structuralGrid},editedColumnItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
 const editedColumns=editedModel.shapes.filter(s=>s.item.gridKind==='column');
 assert.ok(editedColumns.every(c=>Math.abs(c.L-0.45)<1e-9&&Math.abs(c.H-3.4)<1e-9),'editing and resaving column dimensions must immediately update the generated 3D columns');
+const upperItems=[...neckItems,
+ {tool:'column',stage:'upperColumnStage',position:{z:4.8},details:{count:16,length:0.3,width:0.35,height:2.9,elementStage:'upperColumnStage'}},
+ {tool:'column',stage:'roofColumnStage',position:{z:7.7},details:{count:16,length:0.3,width:0.35,height:0.8,elementStage:'roofColumnStage'}}
+];
+const upperModel=projectGridLinkedShapes({grid:structuralGrid},upperItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
+const upperShapes=upperModel.shapes.filter(x=>x.item.gridKind==='column'&&x.item.details?.elementStage==='upperColumnStage');
+const roofShapes=upperModel.shapes.filter(x=>x.item.gridKind==='column'&&x.item.details?.elementStage==='roofColumnStage');
+assert.equal(upperShapes.length,16,'upper-floor columns must use saved dimensions and the explicit saved Z level');
+assert.equal(roofShapes.length,16,'roof columns must use saved dimensions and the explicit saved Z level');
+assert.ok(upperShapes.every(x=>Math.abs(x.z-4.8)<1e-9&&Math.abs(x.H-2.9)<1e-9),'upper columns must start at their saved level without guessed storey heights');
+assert.ok(roofShapes.every(x=>Math.abs(x.z-7.7)<1e-9&&Math.abs(x.H-0.8)<1e-9),'roof columns must start at their saved roof level');
+const upperWithoutLevel=projectGridLinkedShapes({grid:structuralGrid},[{tool:'column',stage:'upperColumnStage',position:{z:0},details:{count:16,length:0.3,width:0.35,height:2.9,elementStage:'upperColumnStage'}}],{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
+assert.equal(upperWithoutLevel.shapes.filter(x=>x.item.gridKind==='column'&&x.item.details?.elementStage==='upperColumnStage').length,0,'upper columns without an explicit saved level must not be placed at an assumed elevation');
 const noNeckData=projectGridLinkedShapes({grid:structuralGrid},[
  {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:8,length:1.8,width:1.8,height:0.5}}
 ],{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
