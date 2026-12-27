@@ -391,6 +391,7 @@ assert.ok(app.includes("if(select&&(kind==='tieLarge'||kind==='tieSmall'))select
 assert.ok(app.includes("tool==='column'?8:2"),'column reinforcement must default to eight longitudinal bars');
 assert.ok(app.includes('4 زوايا + 4 أواسط')&&app.includes('4 في الزوايا و4 في منتصف الأضلاع'),'eight-bar column layout must explain four corner bars and four side-middle bars');
 assert.ok(app.includes('ضلع الكادر الصغير المربع (م) — يطبق على المناطق الثلاث')&&!app.includes('CalcEngine.diamondTieSide(width-deduction,height-deduction)'),'small column cadre must be one separately entered square dimension shared across the three zones, never an inferred diamond');
+assert.ok(!app.includes('يُحسب ضلع الكادر الصغير آلياً')&&!app.includes('Le côté du petit cadre à quatre côtés égaux est calculé automatiquement')&&!app.includes('initialisés à 20 cm au total'),'reinforcement guidance must not claim an inferred diamond or undocumented default hook lengths');
 assert.ok(app.includes('ضلع الكادر الصغير المربع')&&app.includes('height.value=side>0?String(side):\'\''),'small square cadre side must be mirrored into equal width and height');
 assert.ok(app.includes('مجموع امتداد خطافي الكادر من المخطط (سم) — أدخل القيمة'),'column cadre hook extension must be visible and editable instead of hidden');
 assert.ok(app.includes("/^(?:القطر|قطر الحديد|diamètre)$/i"),'longitudinal diameter must be parsed into the takeoff table in Arabic and French');
