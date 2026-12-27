@@ -1097,6 +1097,64 @@ $('#backupFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)retu
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').hidden=false});
 $('#install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#install').hidden=true};
 if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+function decorateInterfaceIcons(){
+ const paths={
+  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>',
+  back:'<path d="m15 18-6-6 6-6M9 12h12"/>',
+  save:'<path d="M5 3h12l4 4v14H5z"/><path d="M8 3v6h9V3M8 21v-7h9v7"/>',
+  add:'<path d="M12 5v14M5 12h14"/>',
+  delete:'<path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',
+  edit:'<path d="m4 16-.8 4.8L8 20l11-11-4-4zM13.5 6.5l4 4"/>',
+  print:'<path d="M6 9V3h12v6M6 17H4V9h16v8h-2"/><path d="M6 14h12v7H6z"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>',
+  upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/>',
+  project:'<path d="M3 7h7l2 2h9v11H3zM3 7V5h7l2 2"/>',
+  price:'<path d="M3 7h18M5 7l2 14h10l2-14M9 7V4h6v3"/><path d="M12 10v8m3-6h-4a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3h-4"/>',
+  language:'<path d="M4 6h12M10 4v2m-3 0c0 5 3 8 7 10M15 6c-.5 4-3 7-7 9M14 20l3-7 3 7m-5-2h4"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 3-2-1-2 1v2h-4v-2l-2-1-2 1-2-3 2-1v-2l-2-1 2-3 2 1 2-1V5h4v2l2 1 2-1 2 3-2 1z"/>',
+  view:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  rotate:'<path d="M4 12a8 8 0 1 0 2.3-5.7L4 8"/><path d="M4 4v4h4"/>',
+  zoom:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.5 7v7m-3.5-3.5h7"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+  generic:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8m-4-4h8"/>'
+ };
+ const choose=b=>{
+  const key=[b.id,b.dataset.tool,b.dataset.projectCalc,b.dataset.projectStep,b.dataset.projectNext,b.dataset.projectOpen,b.dataset.modelView,b.dataset.modelRotate,b.dataset.modelZoom,b.dataset.modelReset,b.dataset.modelLabels,b.dataset.modelSlab,b.className,b.textContent].join(' ').toLowerCase();
+  if(/back|return|رجوع|عودة/.test(key))return 'back';
+  if(/delete|remove|del-|حذف|مسح/.test(key))return 'delete';
+  if(/save|حفظ|تحديث/.test(key))return 'save';
+  if(/print|طباعة|pdf/.test(key))return 'print';
+  if(/export|download|تصدير/.test(key))return 'download';
+  if(/import|upload|استيراد/.test(key))return 'upload';
+  if(/price|سعر|أسعار/.test(key))return 'price';
+  if(/project|مشروع/.test(key))return 'project';
+  if(/edit|rename|تعديل|تسمية/.test(key))return 'edit';
+  if(/lang|français|العربية/.test(key))return 'language';
+  if(/navhome|الرئيسية/.test(key))return 'home';
+  if(/navcalc|calculator|حساب|احسب/.test(key))return 'calc';
+  if(/view|open|عرض|فتح|3d|structure|roof|foundations/.test(key))return 'view';
+  if(/rotate|تدوير|reset/.test(key))return 'rotate';
+  if(/zoom|تكبير|تصغير/.test(key))return 'zoom';
+  if(/next|complete|step|التالي|تم/.test(key))return 'check';
+  if(/install|help|info|مساعدة|تثبيت/.test(key))return 'info';
+  if(/add|new|create|إضافة|جديد|إنشاء|\+/.test(key))return 'add';
+  return 'generic';
+ };
+ document.querySelectorAll('button,a.stage-nav a').forEach(b=>{
+  if(b.querySelector('.ui-action-icon')||b.querySelector('svg')||b.classList.contains('tool'))return;
+  const kind=choose(b),span=document.createElement('span');
+  span.className='ui-action-icon';span.setAttribute('aria-hidden','true');
+  span.innerHTML='<svg viewBox="0 0 24 24" focusable="false">'+paths[kind]+'</svg>';
+  b.prepend(span);
+ });
+}
+const iconObserver=new MutationObserver(()=>decorateInterfaceIcons());
+iconObserver.observe(document.body,{childList:true,subtree:true});
+
 renderText();drawTool();renderProjects();showProjectsPage();
+decorateInterfaceIcons();
 })();
 // v114: one shared column rebar diameter; all tie rows inherit it automatically.
