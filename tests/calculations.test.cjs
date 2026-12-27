@@ -551,19 +551,18 @@ const redressShapes=linked.shapes.filter(s=>s.item.gridKind==='redress');
 const stripShape=linked.shapes.find(s=>s.item.gridKind==='strip');
 const voileShape=linked.shapes.find(s=>s.item.gridKind==='voile');
 const columnShapes=linked.shapes.filter(s=>s.item.gridKind==='column');
-assert.equal(columnShapes.length,16,'all sixteen columns must be generated on their grid axes');
+assert.equal(columnShapes.length,0,'main columns must not be previewed before saved ground-column calculations');
 assert.ok(sideShapes.every(f=>{
- const label=f.side==='L'?'A-'+(f.axisIndex+1):'D-'+(f.axisIndex+1);
- const col=columnShapes.find(c=>c.item.gridLabel===label);
- return !!col&&col.x>=f.x-1e-9&&col.y>=f.y-1e-9&&col.x+col.L<=f.x+f.L+1e-9&&col.y+col.W<=f.y+f.W+1e-9&&Math.abs(f.z+f.H-col.z)<1e-9;
-}),'each eccentric side column must sit fully over its footing, with its base at the footing top');
+ const neck=necks.find(n=>n.item.gridLabel===f.item.gridLabel);
+ return !!neck&&neck.x>=f.x-1e-9&&neck.y>=f.y-1e-9&&neck.x+neck.L<=f.x+f.L+1e-9&&neck.y+neck.W<=f.y+f.W+1e-9&&Math.abs(f.z+f.H-neck.z)<1e-9;
+}),'each eccentric foundation neck must sit fully over its footing, with its base at the footing top');
 assert.ok(sideShapes.every(f=>{
- const label=(f.side==='L'?'A-':'D-')+(f.axisIndex+1),col=columnShapes.find(c=>c.item.gridLabel===label);
- if(!col)return false;
- const footingCenter=f.x+f.L/2,columnCenter=col.x+col.L/2;
- return Math.abs(columnCenter-footingCenter)>0.5&&
-  (f.side==='L'?columnCenter<footingCenter:columnCenter>footingCenter);
-}),'A and D columns must be visibly eccentric toward the outside edge of their side footings, not centered on the footing');
+ const neck=necks.find(n=>n.item.gridLabel===f.item.gridLabel);
+ if(!neck)return false;
+ const footingCenter=f.x+f.L/2,neckCenter=neck.x+neck.L/2;
+ return Math.abs(neckCenter-footingCenter)>0.5&&
+  (f.side==='L'?neckCenter<footingCenter:neckCenter>footingCenter);
+}),'eccentric foundation necks must retain the outward column offset on side footings');
 assert.ok(withNecks.shapes.filter(s=>s.item.gridKind==='foundationNeck'&&s.item.gridLabel.includes('E')).every(n=>{
  const f=sideShapes.find(x=>x.item.gridLabel===n.item.gridLabel);
  return !!f&&Math.abs(n.x+n.L/2-(f.x+f.L/2))>0.5&&
@@ -572,9 +571,9 @@ assert.ok(withNecks.shapes.filter(s=>s.item.gridKind==='foundationNeck'&&s.item.
 assert.ok(app.includes("const eccentricMarkers=modelViewMode==='foundations'?shapes.filter")&&app.includes("stroke-dasharray=\"5 4\"")&&app.includes("faces+eccentricMarkers"),'foundation view must visibly mark the eccentric offset between side footing centers and A/D column axes');
 assert.ok(centralShapes.every(f=>{
  const label=String.fromCharCode(65+f.centralIndex)+'-'+(f.axisIndex+1);
- const col=columnShapes.find(c=>c.item.gridLabel===label);
- return !!col&&Math.abs(col.x+col.L/2-(f.x+f.L/2))<1e-9&&Math.abs(col.y+col.W/2-(f.y+f.W/2))<1e-9&&Math.abs(f.z+f.H-col.z)<1e-9;
-}),'each central column must be centered over its footing');
+ const neck=necks.find(c=>c.item.gridLabel===label);
+ return !!neck&&Math.abs(neck.x+neck.L/2-(f.x+f.L/2))<1e-9&&Math.abs(neck.y+neck.W/2-(f.y+f.W/2))<1e-9&&Math.abs(f.z+f.H-neck.z)<1e-9;
+}),'each central foundation neck must be centered over its footing');
 assert.ok(app.includes('const renderShapes=shapes.filter(visibleInMode)')&&app.includes('faceRecords.sort((a,b)=>a.depth-b.depth||a.order-b.order)'),'3D rendering must depth-sort individual visible faces after applying the selected inspection view');
 assert.ok(app.includes('const shadeHex=(hex,delta)=>')&&app.includes('shadeHex(s.color,f.shade)')&&app.includes('sideDefs=[depthX>=0?{ids:[1,2,6,5],shade:-34}:{ids:[0,3,7,4],shade:-34},depthY>=0?{ids:[3,2,6,7],shade:-18}:{ids:[0,1,5,4],shade:-18}]'),'3D concrete faces must use opaque angle-selected adjacent prism faces, never alpha transparency');
 assert.ok(!app.includes("s.color+'cc'")&&!app.includes("s.color+'99'"),'3D structural faces must not use translucent hex-alpha fills');
