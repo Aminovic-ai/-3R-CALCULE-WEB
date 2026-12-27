@@ -443,9 +443,10 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 // Structural model geometry regression coverage
 
 const linkedStart=app.indexOf('function projectGridLinkedShapes(p,items,colors){');
-const linkedEnd=app.indexOf('\\nfunction projectModel3DHtml',linkedStart);
+const linkedEnd=app.indexOf('\nfunction projectModel3DHtml',linkedStart);
 const linkedSource=app.slice(linkedStart,linkedEnd);
-const projectGridLinkedShapes=new Function('projectGridGeometry','gridAxisLabel',linkedSource+'; return projectGridLinkedShapes;')(projectGridGeometry,gridAxisLabel);
+const gridAxisLabelFn=new Function(geometrySource+'; return gridAxisLabel;')();
+const projectGridLinkedShapes=new Function('projectGridGeometry','gridAxisLabel',linkedSource+'; return projectGridLinkedShapes;')(projectGridGeometry,gridAxisLabelFn);
 const structuralGrid={x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15,columnWidthM:0.3,columnLengthM:0.3,columnHeightM:3};
 const structuralItems=[
  {tool:'foundations',position:{modelRole:'frontEccentric'},details:{count:4,length:1.8,width:1.8,height:0.5}},
