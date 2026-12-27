@@ -176,7 +176,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v153'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v154'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
@@ -403,7 +403,11 @@ assert.ok(app.includes("root.querySelectorAll('[data-del-item]')")&&app.includes
 assert.ok(app.includes('function createAminDemoProject()'), 'the project list must offer the Amine demo project');
 assert.ok(app.includes("x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15"), 'Amine demo column axes must be inset by half a column so the outside footprint is exactly 10m by 15m');
 assert.ok(app.includes('xOuter=xTotal+Number(g.columnWidthM||0),yOuter=yTotal+Number(g.columnLengthM||0)')&&app.includes('fmt(xOuter)')&&app.includes('fmt(yOuter)'), 'grid plan must report outside face-to-face dimensions, not axis spacing');
-assert.ok(app.includes('const xs=[Number(g.originX||0)],ys=[Number(g.originY||0)]'), '3D columns must use the defined grid origin');
+assert.ok(app.includes('function projectGridGeometry(g)')&&app.includes('originX===undefined?columnWidthM/2'), 'all project grids must default their column axes to half-section offsets');
+assert.ok(app.includes('const geometry=projectGridGeometry(g),xs=geometry.xPositions,ys=geometry.yPositions'), '3D columns, footings and beams must share the same grid coordinates');
+assert.ok(app.includes('width="\'+(xOuter*scale)'), 'the top plan must draw the exact outside building boundary');
+assert.ok(app.includes('originX:widthCm/200,originY:lengthCm/200'), 'saving an edited grid must preserve face-to-face outer dimensions');
+assert.ok(app.includes('const decimalComma=raw.includes(\';\')'), 'grid spacing input must support decimal commas with semicolon separators');
 assert.ok(app.includes('columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3'), 'Amine demo must configure 16 columns of 30x30cm and 3m height');
 assert.ok(app.includes("$('#createAminDemo').onclick=createAminDemoProject"), 'the Amine demo button must create/open the saved example');
 assert.ok(page.includes('id="createAminDemo"'), 'the project list must expose the Amine demo button');
