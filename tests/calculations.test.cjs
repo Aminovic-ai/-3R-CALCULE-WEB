@@ -504,6 +504,15 @@ const roofBeamModel=projectGridLinkedShapes({grid:structuralGrid},roofBeamItems,
 const roofBeams=roofBeamModel.shapes.filter(x=>x.item.gridKind==='beam');
 assert.equal(roofBeams.length,24,'roof beams must map to all spans of the 4 by 4 grid');
 assert.ok(roofBeams.every(x=>Math.abs(x.z-7.7)<1e-9),'roof beams must use their saved elevation, not a guessed ground-floor height');
+const combinedStageItems=[...neckItems.slice(0,6),...roofBeamItems];
+const combinedStageModel=projectGridLinkedShapes({grid:structuralGrid},combinedStageItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4',slab:'#5'});
+const combinedGroundBeams=combinedStageModel.shapes.filter(x=>x.item.gridKind==='beam'&&x.item.details?.elementStage==='groundBeamStage');
+const combinedRoofBeams=combinedStageModel.shapes.filter(x=>x.item.gridKind==='beam'&&x.item.details?.elementStage==='roofBeamStage');
+assert.equal(combinedGroundBeams.length,24,'ground beams must remain linked when roof beams are also saved in the same project');
+assert.equal(combinedRoofBeams.length,24,'roof beams must link to a fresh copy of the grid spans, independent of ground beams');
+assert.ok(combinedGroundBeams.every(x=>Math.abs(x.z-0.75)<1e-9)&&combinedRoofBeams.every(x=>Math.abs(x.z-7.7)<1e-9),'each beam level must retain its own saved or neck-derived elevation');
+assert.ok(combinedStageModel.linkedItems.has(neckItems[2])&&combinedStageModel.linkedItems.has(roofBeamItems[0]),'both ground and roof beam calculation records must be marked linked');
+
 const slabItem={tool:'slab',stage:'roofSlabStage',position:{z:8.15},details:{count:1,length:15,width:10,height:0.18,elementStage:'roofSlabStage'}};
 const slabModel=projectGridLinkedShapes({grid:structuralGrid},[slabItem],{column:'#1',foundations:'#2',beam:'#3',voile:'#4',slab:'#5'});
 const slabShape=slabModel.shapes.find(x=>x.item.gridKind==='slab');
