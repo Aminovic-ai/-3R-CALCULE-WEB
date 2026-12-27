@@ -499,7 +499,7 @@ function showProjectList(){
 }
 function showProjectDetail(index){
  if(!projects[index])return;
- activeProjectIndex=index;activeProjectView='setup';renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});
+ activeProjectIndex=index;activeProjectView=projects[index].workflowStage||'setup';renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function parseGridSpacing(value){
@@ -708,7 +708,7 @@ function projectWorkflowMarkup(p,index){
 function openProjectCalculation(index,kind){
  const p=projects[index];if(!p)return;activeProjectIndex=index;
  const map={foundations:{tool:'foundations',view:'foundation'},groundBeam:{tool:'beam',view:'groundBeams',elementStage:'groundBeamStage'},column:{tool:'column',view:'columns',elementStage:'groundColumnStage'},roofBeam:{tool:'beam',view:'roof',elementStage:'roofBeamStage'},roofSlab:{tool:'slab',view:'roof',elementStage:'roofSlabStage'}};
- const cfg=map[kind];if(!cfg)return;activeProjectView=cfg.view;tool=cfg.tool;editingTarget=null;
+ const cfg=map[kind];if(!cfg)return;activeProjectView=cfg.view;p.workflowStage=cfg.view;save();tool=cfg.tool;editingTarget=null;
  document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));drawTool();
  if(cfg.elementStage&&$('#f-elementStage'))$('#f-elementStage').value=cfg.elementStage;
  const nav=$('.workspace-nav');if(nav){let back=$('#backToProjectWorkflow');if(!back){back=document.createElement('button');back.type='button';back.id='backToProjectWorkflow';back.className='ghost';nav.appendChild(back);}back.textContent='← '+(lang==='ar'?'العودة إلى المشروع':'Retour au projet');back.onclick=()=>renderProjectDetail(index);}
@@ -747,7 +747,7 @@ function renderProjectDetail(index){
   const siteLength=Number(root.querySelector('#siteLength')?.value),siteWidth=Number(root.querySelector('#siteWidth')?.value),facadeDirection=root.querySelector('#facadeDirection')?.value||'y-min',xs=parseGridSpacing(root.querySelector('#gridXSpacing')?.value),ys=parseGridSpacing(root.querySelector('#gridYSpacing')?.value),sectionRaw=String(root.querySelector('#gridColumnSection')?.value||''),section=sectionRaw.trim()?sectionRaw.match(/^\s*(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?:\s*سم)?\s*$/i):null,heightRaw=String(root.querySelector('#gridColumnHeight')?.value||''),height=heightRaw.trim()?Number(heightRaw):0;
   if(!xs||!ys||(sectionRaw.trim()&&!section)||!Number.isFinite(height)||height<0||height>20||!Number.isFinite(siteLength)||siteLength<=0||!Number.isFinite(siteWidth)||siteWidth<=0){alert(t('gridInvalid'));return}
   const widthCm=section?Number(section[1].replace(',','.')):0,lengthCm=section?Number(section[2].replace(',','.')):0;if(section&&(widthCm<=0||lengthCm<=0||widthCm>200||lengthCm>200)){alert(t('gridInvalid'));return}
-  const old=p.grid,oldSite=p.site,oldFacade=p.facadeDirection;p.site={length:siteLength,width:siteWidth};p.facadeDirection=facadeDirection;p.grid={x:xs,y:ys,columnWidthCm:widthCm,columnLengthCm:lengthCm,columnWidthM:widthCm/100,columnLengthM:lengthCm/100,originX:widthCm/200,originY:lengthCm/200,columnHeightM:height};if(!save()){if(old)p.grid=old;else delete p.grid;p.site=oldSite;p.facadeDirection=oldFacade;return}activeProjectView='foundation';renderProjectDetail(index);
+  const old=p.grid,oldSite=p.site,oldFacade=p.facadeDirection;p.site={length:siteLength,width:siteWidth};p.facadeDirection=facadeDirection;p.grid={x:xs,y:ys,columnWidthCm:widthCm,columnLengthCm:lengthCm,columnWidthM:widthCm/100,columnLengthM:lengthCm/100,originX:widthCm/200,originY:lengthCm/200,columnHeightM:height};if(!save()){if(old)p.grid=old;else delete p.grid;p.site=oldSite;p.facadeDirection=oldFacade;return}activeProjectView='foundation';p.workflowStage='foundation';renderProjectDetail(index);
  });
  root.querySelector('[data-grid-clear]')?.addEventListener('click',()=>{if(!confirm(lang==='ar'?'حذف مخطط المحاور وتوزيع الأعمدة؟':'Effacer le plan des axes et l’implantation des poteaux ?'))return;const old=p.grid;delete p.grid;if(!save()){p.grid=old;return}renderProjectDetail(index)});
  root.querySelectorAll('[data-print-column]').forEach(b=>b.onclick=()=>{const [pi,ii]=b.dataset.printColumn.split(':').map(Number);printColumnResult(projects[pi]?.items?.[ii]);});
@@ -759,9 +759,9 @@ function renderProjectDetail(index){
  root.querySelector('[data-model-slab]')?.addEventListener('click',()=>{modelShowSlab=!modelShowSlab;renderProjectDetail(index);});
  const modelSvg=root.querySelector('[data-model-svg]');if(modelSvg){let drag=null;const applyView=()=>{const w=Number(modelSvg.dataset.modelBaseWidth),h=Number(modelSvg.dataset.modelBaseHeight),vw=w/modelZoom,vh=h/modelZoom;modelSvg.setAttribute('viewBox',(((w-vw)/2)+modelPanX)+' '+(((h-vh)/2)+modelPanY)+' '+vw+' '+vh)};modelSvg.addEventListener('pointerdown',ev=>{if(ev.button!==undefined&&ev.button!==0)return;drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,panX:modelPanX,panY:modelPanY};modelSvg.setPointerCapture(ev.pointerId);});modelSvg.addEventListener('pointermove',ev=>{if(!drag||drag.id!==ev.pointerId)return;const r=modelSvg.getBoundingClientRect(),w=Number(modelSvg.dataset.modelBaseWidth),h=Number(modelSvg.dataset.modelBaseHeight);modelPanX=drag.panX-(ev.clientX-drag.x)*(w/modelZoom/Math.max(1,r.width));modelPanY=drag.panY-(ev.clientY-drag.y)*(h/modelZoom/Math.max(1,r.height));applyView();});const stopDrag=ev=>{if(drag&&drag.id===ev.pointerId)drag=null};modelSvg.addEventListener('pointerup',stopDrag);modelSvg.addEventListener('pointercancel',stopDrag);}
  root.querySelectorAll('[data-project-back]').forEach(b=>b.onclick=showProjectList);
- root.querySelectorAll('[data-project-step]').forEach(b=>b.onclick=()=>{activeProjectView=b.dataset.projectStep;renderProjectDetail(index);});
+ root.querySelectorAll('[data-project-step]').forEach(b=>b.onclick=()=>{activeProjectView=b.dataset.projectStep;p.workflowStage=activeProjectView;save();renderProjectDetail(index);});
  root.querySelectorAll('[data-project-calc]').forEach(b=>b.onclick=()=>openProjectCalculation(index,b.dataset.projectCalc));
- root.querySelectorAll('[data-project-next]').forEach(b=>b.onclick=()=>{activeProjectView=b.dataset.projectNext;renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});});
+ root.querySelectorAll('[data-project-next]').forEach(b=>b.onclick=()=>{activeProjectView=b.dataset.projectNext;p.workflowStage=activeProjectView;save();renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});});
  root.querySelector('[data-project-report]')?.addEventListener('click',()=>printProjectReport(projects[index]));
  root.querySelector('[data-project-purchase-list]')?.addEventListener('click',()=>printProjectPurchaseList(projects[index]));
  root.querySelectorAll('[data-budget]').forEach(b=>b.onclick=()=>setProjectBudget(Number(b.dataset.budget)));
