@@ -90,7 +90,7 @@
     return {count,baseCount,sharedBoundaryDeducted:sharedBoundaryAlreadyCounted,actualSpacingCm:baseCount>1?regionLengthM/(baseCount-1)*100:0};
   }
   function foundationColumnTakeoff(options={}) {
-    const {lengthM,widthM,concreteHeightM,verticalBarLengthM,verticalBarsPerColumn,foundationCount,barDiameterMm=12,starterBendCm=70,tieDiameterMm=8,tieSpacingCm,tieCoverCm=3,tieHookExtensionsCm=24}=options;
+    const {lengthM,widthM,concreteHeightM,verticalBarLengthM,verticalBarsPerColumn,foundationCount,barDiameterMm=12,starterBendCm=70,tieDiameterMm=8,tieSpacingCm,tieCoverCm=3,tieHookExtensionsCm}=options;
     const allowed=[6,8,10,12,14,16,18,20,22,25,28,32];
     if (![lengthM,widthM,concreteHeightM,verticalBarLengthM,verticalBarsPerColumn,foundationCount,barDiameterMm,starterBendCm,tieDiameterMm,tieSpacingCm,tieCoverCm,tieHookExtensionsCm].every(finite) || !positive(lengthM)||!positive(widthM)||!positive(concreteHeightM)||!positive(verticalBarLengthM)||!Number.isInteger(verticalBarsPerColumn)||verticalBarsPerColumn<1||verticalBarsPerColumn>50||!Number.isInteger(foundationCount)||foundationCount<1||foundationCount>10000||!allowed.includes(Number(barDiameterMm))||!allowed.includes(Number(tieDiameterMm))||starterBendCm<=0||starterBendCm>300||tieSpacingCm<=0||tieCoverCm<0||tieHookExtensionsCm<=0) throw new RangeError('Invalid foundation column inputs');
     const starterLengthM=verticalBarLengthM+starterBendCm/100;
