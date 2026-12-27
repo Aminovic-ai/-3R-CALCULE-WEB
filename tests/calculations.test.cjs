@@ -294,7 +294,7 @@ near(C.rectangularTieCutLength(.25,.25,20),1.20);
 near(C.rectangularTieCutLength(.10,.10,20),.60);
 near(C.diamondTieSide(.25,.20),Math.hypot(.125,.10));
 assert.throws(()=>C.diamondTieSide(0,.25));
-assert.ok(app.includes('syncColumnSmallTieDimensions')&&app.includes('ضلع الكادر الصغير المربع — أدخل المقاس')&&!app.includes('diamondTieSide(width-deduction,height-deduction)'),'column small cadre must be a separately entered square with equal sides, not a derived diamond');
+assert.ok(app.includes('syncColumnSmallTieDimensions')&&app.includes('ضلع الكادر الصغير المربع (م) — يطبق على المناطق الثلاث')&&!app.includes('diamondTieSide(width-deduction,height-deduction)'),'column small cadre must be a separately entered square with equal sides, not a derived diamond');
 assert.ok(app.includes('syncColumnTieZones')&&app.includes('columnTieZones(height)'),'column cadres must be auto-distributed into bottom, middle and top zones');
 assert.ok(app.includes('syncBeamReinforcementDimensions') && ['bottom','top','tie','epingle'].every(k => app.includes("addRebarRow('"+k+"')")), 'beam calculator must show bottom/top bars, main cadres and linking epingles');
 assert.ok(app.includes('طول العارضة − 5 سم + 27 سم لكل جهة')&&app.includes("space.value='13'")&&app.includes("hookExtensionsCm=tool==='beam'&&kind==='epingle'?15:Number(row.querySelector('.bar-hook-ext')?.value||0)")&&app.includes("hookField.hidden=kind!=='tie'"),'beam bars, cadres and epingles must use the agreed automatic length and 13cm spacing with 15cm total hooks');
