@@ -745,29 +745,46 @@ function createTest1014Project(){
  const key='test-10x14-16';
  const existing=projects.findIndex(p=>p.demoKey===key);
  if(existing>=0){activeProjectIndex=existing;activeProjectView='3d';renderProjectDetail(existing);return;}
+ const make=(tool,stage,position,details,result,concreteM3=0)=>({
+  tool,stage,position:{x:0,y:0,z:0,...position},details:{...details},
+  result,extras:'بيانات اختبار افتراضية — ليست مخططًا إنشائيًا للتنفيذ.',
+  date:new Date().toISOString(),
+  summary:{costDA:0,weightKg:0,concreteM3,steelLengthM:0}
+ });
+ const foundationDetails={foundationType:'isolatedGroup',length:1.60,width:1.60,height:0.45,count:8,concreteWaste:0,foundationColumnEnabled:true,foundationColumnLength:0.30,foundationColumnWidth:0.30,foundationColumnHeight:0.70,foundationStarterLength:1.20,foundationStarterBars:4,foundationStarterDiameter:12,foundationStarterBend:70,foundationTieDiameter:8,foundationTieSpacing:15,foundationTieCover:3,foundationTieHooks:24};
+ const centralDetails={...foundationDetails,length:1.50,width:1.50,count:8};
+ const items=[
+  make('foundations','footingStage',{modelRole:'sideEccentric'},foundationDetails,'9.216 m³',9.216),
+  make('foundations','footingStage',{modelRole:'centralFooting'},centralDetails,'8.100 m³',8.1),
+  make('beam','tieBeamStage',{modelRole:'redressBeam',z:0},{elementStage:'tieBeamStage',length:3.20,width:0.30,height:0.40,count:8},'8 عوارض ربط'),
+  make('foundations','stripStage',{modelRole:'rearStrip',z:-0.50},{length:10,width:0.50,height:0.50,count:1},'2.500 m³',2.5),
+  make('voile','',{modelRole:'rearVoile',z:0},{length:10,width:0.20,height:2.80,count:1,voileOpenings:0,concreteWaste:0},'5.600 m³',5.6),
+  ...[
+   [3.23,8],[3.24,4],[4.56,4],[4.57,8]
+  ].map(([length,count])=>make('beam','groundBeamStage',{z:0},{elementStage:'groundBeamStage',length,width:0.30,height:0.40,count},count+' عوارض أرضية بطول '+length+' م',length*0.30*0.40*count)),
+  make('column','groundColumnStage',{z:0},{elementStage:'groundColumnStage',length:0.30,width:0.30,height:3.00,count:16},'16 عمودًا أرضيًا',4.32),
+  make('column','upperColumnStage',{z:4.50},{elementStage:'upperColumnStage',length:0.30,width:0.30,height:3.00,count:16},'16 عمودًا علويًا',4.32),
+  make('column','roofColumnStage',{z:7.50},{elementStage:'roofColumnStage',length:0.30,width:0.30,height:0.80,count:16},'16 عمودًا للسطح',1.152),
+  ...[
+   [3.23,8],[3.24,4],[4.56,4],[4.57,8]
+  ].map(([length,count])=>make('beam','roofBeamStage',{z:7.50},{elementStage:'roofBeamStage',length,width:0.30,height:0.40,count},count+' عوارض سطح بطول '+length+' م',length*0.30*0.40*count)),
+  make('slab','roofSlabStage',{z:7.90},{elementStage:'roofSlabStage',length:14,width:10,height:0.18,count:1},'25.200 m³',25.2)
+ ];
  const p={
-  name:'اختبار شامل 10 × 14 م',
+  name:'اختبار شامل 10 × 14 م — أبعاد افتراضية',
   date:new Date().toLocaleDateString(),
-  items:[],
+  items,
   rebarOffcutsByDiameter:{},
   demoKey:key,
-  grid:{
-   x:[3.23,3.24,3.23],
-   y:[4.56,4.57,4.57],
-   originX:0.15,
-   originY:0.15,
-   columnWidthCm:30,
-   columnLengthCm:30,
-   columnWidthM:0.30,
-   columnLengthM:0.30,
-   columnHeightM:3
-  }
+  testOnly:true,
+  grid:{x:[3.23,3.24,3.23],y:[4.56,4.57,4.57],originX:0.15,originY:0.15,columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3}
  };
  projects.unshift(p);
  activeProjectIndex=0;
  activeProjectView='3d';
  if(save())renderProjectDetail(0);
 }
+
 function allocateSavedRebar(p,record){
  const rows=record.vals.reinforcementRows||[];
  if(!rows.length)return null;
