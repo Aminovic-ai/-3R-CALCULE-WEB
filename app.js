@@ -499,7 +499,7 @@ function showProjectList(){
 }
 function showProjectDetail(index){
  if(!projects[index])return;
- activeProjectIndex=index;activeProjectView='details';renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});
+ activeProjectIndex=index;activeProjectView='setup';renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function parseGridSpacing(value){
