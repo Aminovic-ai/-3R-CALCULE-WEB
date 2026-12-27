@@ -312,6 +312,14 @@ assert.ok(app.includes("renderProjects();renderPriceBook();const status=$('#pric
 assert.ok(app.includes('تفاصيل قص الحديد والكادرات')&&app.includes('خطة القضبان التجارية 12م والبقايا'),'project report must expose individual reinforcement cuts and 12m stock/offcut allocation');
 assert.ok(app.includes('reusedLengthM')&&app.includes('producedOffcutsM'),'project report must show reused steel length and new offcuts');
 
+// Long strip foundations use the agreed 3m lap default when a straight bar exceeds 12m.
+assert.ok(app.includes('function syncFoundationStripLapDefault()')&&app.includes("lap.value='300';lap.dataset.autoDefault='1'"),'long strip footing lap must default to 300cm and remain editable');
+assert.ok(app.includes("lapLengthCm:'طول التراكب (سم) — افتراضي 300 سم للأساس الشريطي الطويل'"),'foundation form must disclose the agreed 3m long-strip splice default');
+const longStripThreeMetre=C.foundationGridTakeoff(15,1.8,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,deductionCm:5,bendLengthCm:20,allowLap:true,lapLengthCm:300});
+assert.deepEqual(longStripThreeMetre.bars[0].cutLengths,[12,6.35]);
+near(longStripThreeMetre.bars[0].installedLength,15.35);
+near(longStripThreeMetre.bars[0].length-3,15.35);
+
 // Unspecified column and foundation tie hooks must be entered from the approved detail, never silently assumed.
 assert.ok(app.includes('function syncColumnTieHooks()')&&app.includes('syncColumnTieHooks();'),'column hook extensions must be synchronized by cadre type across the three zones');
 assert.ok(app.includes("hookExtensionsCm=tool==='beam'?15:Number(row.querySelector('.bar-hook-ext')?.value||0)"),'column cadre hook extensions must come from the user-entered drawing value; only beam hook extensions keep their agreed 15cm total');
