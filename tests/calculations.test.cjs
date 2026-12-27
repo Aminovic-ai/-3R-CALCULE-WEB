@@ -323,7 +323,7 @@ near(longStripThreeMetre.bars[0].length-3,15.35);
 // Unspecified column and foundation tie hooks must be entered from the approved detail, never silently assumed.
 assert.ok(app.includes('function syncColumnTieHooks()')&&app.includes('syncColumnTieHooks();'),'column hook extensions must be synchronized by cadre type across the three zones');
 assert.ok(app.includes("hookExtensionsCm=tool==='beam'&&kind==='epingle'?15:Number(row.querySelector('.bar-hook-ext')?.value||0)")&&app.includes("hookField.hidden=kind!=='tie'")&&app.includes("hooks.readOnly=false"),'column and beam main-cadre hook extensions must be visible and editable; the confirmed 15cm total is reserved for beam epingles');
-assert.ok(app.includes("tool==='column'?'':'0'")&&!app.includes("if(!hook.value)hook.value='15'"),'column hook-extension input must start blank until taken from the reinforcement detail');
+assert.ok(app.includes("tool==='column'?'':'0'")&&!app.includes("hooks.value=hooks.value||'15'")&&!app.includes("if(!hook.value)hook.value='15'"),'column hook-extension input must start blank until taken from the reinforcement detail');
 assert.ok(app.includes("vals.foundationColumnEnabled=[vals.foundationColumnHeight,vals.foundationStarterLength,vals.foundationStarterBars,vals.foundationTieSpacing].some(x=>x>0)"),'default 30cm neck dimensions alone must not force an incomplete foundation-neck calculation');
 assert.ok(app.includes("['foundationTieHooks','number','']"),'foundation tie hook extensions must be blank until read from the approved detail');
 assert.ok(app.includes("['foundationTieCover','number','']"),'foundation tie cover must be blank until read from the approved detail');
