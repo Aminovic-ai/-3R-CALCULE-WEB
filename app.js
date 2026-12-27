@@ -605,9 +605,10 @@ function projectGridLinkedShapes(p,items,colors){
   if(!validBeams||available.length){beamStageLinks[groupName]=false;continue;}
   for(const {item,span} of assignments){
    const d=item.details||{},bw=Number(d.width),bh=Number(d.height),stage=d.elementStage||item.stage||'';
-   const x=span.axis==='x'?span.x:span.x-bw/2,y=span.axis==='x'?span.y-bw/2:span.y;
-   const L=span.axis==='x'?span.length:bw,W=span.axis==='x'?bw:span.length;
-   const endpoints=span.axis==='x'?[{x:span.x,y:span.y},{x:span.x+span.length,y:span.y}]:[{x:span.x,y:span.y},{x:span.x,y:span.y+span.length}];
+   const rawEndpoints=span.axis==='x'?[{x:span.x,y:span.y},{x:span.x+span.length,y:span.y}]:[{x:span.x,y:span.y},{x:span.x,y:span.y+span.length}];
+   const endpoints=rawEndpoints.map(n=>{if(!['groundBeamStage','tieBeamStage'].includes(stage))return n;const neck=neckShapes.find(v=>v.item.gridLabel===n.label||String(v.item.gridLabel||'').startsWith(gridAxisLabel(xs.indexOf(n.x))+'-'+(ys.indexOf(n.y)+1)+' ·'));return neck?{x:neck.columnX,y:neck.columnY}:n;});
+   const x=span.axis==='x'?endpoints[0].x:endpoints[0].x-bw/2,y=span.axis==='x'?endpoints[0].y-bw/2:endpoints[0].y;
+   const L=span.axis==='x'?endpoints[1].x-endpoints[0].x:bw,W=span.axis==='x'?bw:endpoints[1].y-endpoints[0].y;
    const endpointNecks=endpoints.map(n=>neckShapes.find(v=>Math.abs(v.columnX-n.x)<1e-6&&Math.abs(v.columnY-n.y)<1e-6));
    const neckLevel=endpointNecks.every(Boolean)&&Math.abs(endpointNecks[0].z+endpointNecks[0].H-(endpointNecks[1].z+endpointNecks[1].H))<1e-6?endpointNecks[0].z+endpointNecks[0].H:null;
    const z=['groundBeamStage','tieBeamStage'].includes(stage)?(neckLevel??Number(item.position?.z||0)):Number(item.position.z);
