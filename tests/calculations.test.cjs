@@ -408,7 +408,9 @@ assert.ok(app.includes('const geometry=projectGridGeometry(g),xs=geometry.xPosit
 assert.ok(app.includes('width="\'+(xOuter*scale)'), 'the top plan must draw the exact outside building boundary');
 assert.ok(app.includes('originX:widthCm/200,originY:lengthCm/200'), 'saving an edited grid must preserve face-to-face outer dimensions');
 assert.ok(app.includes('const decimalComma=raw.includes(\';\')'), 'grid spacing input must support decimal commas with semicolon separators');
-const spacingSource=app.match(/function parseGridSpacing\\(value\\)\\{[\\s\\S]*?\\n\\}/)?.[0];
+const spacingStart=app.indexOf('function parseGridSpacing(value){');
+const spacingEnd=app.indexOf('\n}',spacingStart)+2;
+const spacingSource=app.slice(spacingStart,spacingEnd);
 assert.ok(spacingSource, 'grid spacing parser must be available');
 const parseGridSpacing=new Function(spacingSource+'; return parseGridSpacing;')();
 assert.deepEqual(parseGridSpacing('3.23, 3.24, 3.23'),[3.23,3.24,3.23],'grid spacing parser must accept comma-separated decimal-point values');
