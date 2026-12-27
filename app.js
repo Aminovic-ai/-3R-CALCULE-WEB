@@ -705,13 +705,14 @@ function projectWorkflowMarkup(p,index){
  const canNext=stage==='foundation'?complete.foundation:stage==='groundBeams'?complete.groundBeams:stage==='columns'?complete.columns:stage==='roof'?complete.roof:false;
  return '<section class="project-workflow"><div class="project-workflow-head"><div><span class="eyebrow">'+(ar?'مراحل إنشاء المشروع':'ÉTAPES DU PROJET')+'</span><h3>'+(ar?'مسار العمل':'Parcours du projet')+'</h3></div><small>'+(stageIndex+1)+' / 5</small></div><div class="project-steps">'+buttons+'</div><div class="project-workflow-current"><h4>'+(ar?steps[stageIndex].ar:steps[stageIndex].fr)+'</h4>'+actions+(next?'<button type="button" class="project-next" data-project-next="'+next.id+'" '+(canNext?'':'disabled')+'>'+(ar?'التالي: '+next.ar:'Suivant : '+next.fr)+' →</button>':'')+'</div></section>';
 }
+function returnToProjectWorkflow(index){document.body.classList.remove('calculator-mode','prices-mode','home-categories-mode','stage-detail-mode');document.body.classList.add('projects-mode');setPrimaryNav('navProjects');renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});}
 function openProjectCalculation(index,kind){
  const p=projects[index];if(!p)return;activeProjectIndex=index;
  const map={foundations:{tool:'foundations',view:'foundation'},groundBeam:{tool:'beam',view:'groundBeams',elementStage:'groundBeamStage'},column:{tool:'column',view:'columns',elementStage:'groundColumnStage'},roofBeam:{tool:'beam',view:'roof',elementStage:'roofBeamStage'},roofSlab:{tool:'slab',view:'roof',elementStage:'roofSlabStage'}};
  const cfg=map[kind];if(!cfg)return;activeProjectView=cfg.view;p.workflowStage=cfg.view;save();tool=cfg.tool;editingTarget=null;
  document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));drawTool();
  if(cfg.elementStage&&$('#f-elementStage'))$('#f-elementStage').value=cfg.elementStage;
- const nav=$('.workspace-nav');if(nav){let back=$('#backToProjectWorkflow');if(!back){back=document.createElement('button');back.type='button';back.id='backToProjectWorkflow';back.className='ghost';nav.appendChild(back);}back.textContent='← '+(lang==='ar'?'العودة إلى المشروع':'Retour au projet');back.onclick=()=>renderProjectDetail(index);}
+ const nav=$('.workspace-nav');if(nav){let back=$('#backToProjectWorkflow');if(!back){back=document.createElement('button');back.type='button';back.id='backToProjectWorkflow';back.className='ghost';nav.appendChild(back);}back.textContent='← '+(lang==='ar'?'العودة إلى المشروع':'Retour au projet');back.onclick=()=>returnToProjectWorkflow(index);}
  showCalculator();
 }
 function renderProjectDetail(index){
@@ -980,7 +981,7 @@ function saveCalc(){
  }
  editingTarget=null;
  alert(t('savedMsg'));
- if(activeProjectIndex!==null){const savedIndex=activeProjectIndex;const back=$('#backToProjectWorkflow');if(back)back.remove();renderProjectDetail(savedIndex);}
+ if(activeProjectIndex!==null){const savedIndex=activeProjectIndex;const back=$('#backToProjectWorkflow');if(back)back.remove();returnToProjectWorkflow(savedIndex);}
 }
 function setPrimaryNav(active){
  const ids=['navHome','navCalc','navProjects','navPrices'];
