@@ -623,4 +623,4 @@ assert.ok(app.includes("if($('#modelRole'))$('#modelRole').value=cfg.modelRole||
 
 assert.ok(app.includes('data-project-calc="sideFooting"')&&app.includes("modelRole:'sideEccentric'")&&app.includes('data-project-calc="centralFooting"')&&app.includes("modelRole:'centralFooting'"), 'foundation workflow must distinguish eccentric side footings from central footings');
 
-assert.ok(app.includes('data-project-open="'+i+'"')&&app.includes("showProjectDetail(Number(card.dataset.projectOpen))"), 'tapping a project card must open that project');
+assert.ok(app.includes(`data-project-open="'+i+'"`)&&app.includes("showProjectDetail(Number(card.dataset.projectOpen))"), 'tapping a project card must open that project');
