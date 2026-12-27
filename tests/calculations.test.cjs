@@ -574,7 +574,7 @@ assert.ok(centralShapes.every(f=>{
  const col=columnShapes.find(c=>c.item.gridLabel===label);
  return !!col&&Math.abs(col.x+col.L/2-(f.x+f.L/2))<1e-9&&Math.abs(col.y+col.W/2-(f.y+f.W/2))<1e-9&&Math.abs(f.z+f.H-col.z)<1e-9;
 }),'each central column must be centered over its footing');
-assert.ok(app.includes('renderShapes=shapes.slice().sort')&&app.includes("s.item.gridKind==='column'?3"),'3D rendering must draw footing bases before columns so columns remain visible above them');
+assert.ok(app.includes('renderShapes=shapes.filter(visibleInMode).slice().sort')&&app.includes('return ay-by'),'3D rendering must depth-sort visible solids after applying the selected inspection view');
 assert.ok(app.includes('const shadeHex=(hex,delta)=>')&&app.includes('shadeHex(s.color,f.shade)')&&app.includes('const prismSideFaces=(v)=>{'),'3D concrete faces must use opaque angle-selected adjacent prism faces, never alpha transparency');
 assert.ok(!app.includes("s.color+'cc'")&&!app.includes("s.color+'99'"),'3D structural faces must not use translucent hex-alpha fills');
 assert.equal(sideShapes.length,8,'eight side eccentric footings must be placed');
