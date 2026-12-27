@@ -893,3 +893,8 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 .project-workflow-actions button{flex:1 1 180px}
 
 .project[data-project-open]{cursor:pointer}
+
+.project-roof-choice{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;margin:12px 0;border:1px solid var(--line,#d7e0e9);border-radius:14px;background:var(--surface,#f8fafc)}
+.project-roof-choice label{flex-basis:100%;font-weight:700;color:var(--text,#20354a)}
+.project-roof-choice button{min-height:42px}
+@media(max-width:650px){.project-roof-choice button{flex:1 1 100%;width:100%}}
