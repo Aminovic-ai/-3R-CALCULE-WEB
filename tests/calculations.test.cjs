@@ -390,7 +390,7 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('
 assert.ok(app.includes("if(select&&(kind==='tieLarge'||kind==='tieSmall'))select.value='8'"),'column large and small cadres must always use Ø8mm independently of longitudinal bar diameter');
 assert.ok(app.includes("tool==='column'?8:2"),'column reinforcement must default to eight longitudinal bars');
 assert.ok(app.includes('4 زوايا + 4 أواسط')&&app.includes('4 في الزوايا و4 في منتصف الأضلاع'),'eight-bar column layout must explain four corner bars and four side-middle bars');
-assert.ok(app.includes('الكادر الصغير المربع — أدخل المقاس')&&!app.includes('CalcEngine.diamondTieSide(width-deduction,height-deduction)'),'small column cadre must be a separately entered square, never an inferred diagonal/diamond');
+assert.ok(app.includes('ضلع الكادر الصغير المربع (م) — يطبق على المناطق الثلاث')&&!app.includes('CalcEngine.diamondTieSide(width-deduction,height-deduction)'),'small column cadre must be one separately entered square dimension shared across the three zones, never an inferred diamond');
 assert.ok(app.includes('ضلع الكادر الصغير المربع')&&app.includes('height.value=side>0?String(side):\'\''),'small square cadre side must be mirrored into equal width and height');
 assert.ok(app.includes('مجموع امتداد خطافي الكادر من المخطط (سم) — أدخل القيمة'),'column cadre hook extension must be visible and editable instead of hidden');
 assert.ok(app.includes("/^(?:القطر|قطر الحديد|diamètre)$/i"),'longitudinal diameter must be parsed into the takeoff table in Arabic and French');
