@@ -620,3 +620,5 @@ assert.ok(app.includes('data-project-calc="redressBeam"')&&app.includes("modelRo
 assert.ok(app.includes('data-project-calc="stripFooting"')&&app.includes("foundationType:'strip'"), 'foundation workflow must include dedicated continuous footing calculations');
 
 assert.ok(app.includes("if($('#modelRole'))$('#modelRole').value=cfg.modelRole||''"), 'switching project calculation types must reset stale model-role selection');
+
+assert.ok(app.includes('data-project-calc="sideFooting"')&&app.includes("modelRole:'sideEccentric'")&&app.includes('data-project-calc="centralFooting"')&&app.includes("modelRole:'centralFooting'"), 'foundation workflow must distinguish eccentric side footings from central footings');
