@@ -445,7 +445,9 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 const linkedStart=app.indexOf('function projectGridLinkedShapes(p,items,colors){');
 const linkedEnd=app.indexOf('\nfunction projectModel3DHtml',linkedStart);
 const linkedSource=app.slice(linkedStart,linkedEnd);
-const gridAxisLabelFn=new Function(geometrySource+'; return gridAxisLabel;')();
+const gridAxisLabelStart=app.indexOf('function gridAxisLabel(index){');
+const gridAxisLabelEnd=app.indexOf('\\nfunction projectGridGeometry',gridAxisLabelStart);
+const gridAxisLabelFn=new Function(app.slice(gridAxisLabelStart,gridAxisLabelEnd)+'; return gridAxisLabel;')();
 const projectGridLinkedShapes=new Function('projectGridGeometry','gridAxisLabel',linkedSource+'; return projectGridLinkedShapes;')(projectGridGeometry,gridAxisLabelFn);
 const structuralGrid={x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15,columnWidthM:0.3,columnLengthM:0.3,columnHeightM:3};
 const structuralItems=[
