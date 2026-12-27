@@ -176,7 +176,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v173'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v174'),'offline cache must be bumped for the dedicated price book');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
@@ -235,14 +235,15 @@ assert.ok(app.includes("data-material-buy"), 'project material table must expose
 assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
 assert.ok(app.includes('const prismSideFaces=(v)=>{'),'3D concrete elements must render two adjacent side faces as closed prisms');
 assert.ok(app.includes('data-model-zoom=')&&app.includes('data-model-reset'),'3D model must provide zoom in, zoom out, and fit-to-view controls');
+assert.ok(app.includes("modelViewMode='structure'")&&app.includes("data-model-view=\"structure\"")&&app.includes("k==='slab'&&!modelShowSlab")&&app.includes('data-model-slab'),'the default structural view must expose the frame without a roof slab and allow the slab to be toggled');
 assert.ok(app.includes('data-model-view="interior"')&&app.includes("modelViewMode==='interior'")&&app.includes("!['slab','voile','strip','foundation','foundationNeck'].includes(k)"),'interior mode must remove the roof slab and rear enclosure to expose the inside frame');
 assert.ok(app.includes('data-model-view="foundations"')&&app.includes("['foundation','foundationNeck','redress','strip'].includes(k)"),'foundation view must isolate footing and redressement connections');
 assert.ok(app.includes('data-model-view="roof"')&&app.includes("['roofBeamStage','roofColumnStage','upperColumnStage'].includes(stage)"),'roof view must isolate the roof frame without the covering slab');
 assert.ok(app.includes('data-model-labels')&&app.includes('modelShowLabels=false'),'3D labels must be hidden by default to reduce visual clutter and can be toggled on');
-assert.ok(app.includes('return ay-by'),'3D elements must be depth sorted to reduce visual overlap');
+assert.ok(app.includes('faceRecords.sort((a,b)=>a.depth-b.depth||a.order-b.order)')&&app.includes('cameraDepth'),'3D visible faces must be painter-sorted by camera-space depth, not by whole-solid screen midpoint');
 assert.ok(app.includes('data-model-svg')&&app.includes("addEventListener('pointermove'")&&app.includes('modelPanX'),'3D model must support touch/mouse drag panning at every zoom level');
-assert.ok(app.includes('depthX>=0?{pts:[v[1],v[2],v[6],v[5]]'),'3D renderer must select the visible X face from the camera angle');
-assert.ok(app.includes('depthY>=0?{pts:[v[3],v[2],v[6],v[7]]'),'3D renderer must select the adjacent visible Y face, not two opposite X faces');
+assert.ok(app.includes('depthX>=0?{ids:[1,2,6,5]'),'3D renderer must select the visible X face from the camera angle');
+assert.ok(app.includes('depthY>=0?{ids:[3,2,6,7]'),'3D renderer must select the adjacent visible Y face, not two opposite X faces');
 assert.ok(app.includes("return '<g>'+sides+top+(modelShowLabels?'<text")&&app.includes("shadeHex(s.color,f.shade)"),'3D concrete bodies must be filled with opaque adjacent side faces and a top face, with labels optional');
 assert.ok(sw.includes('3r-calcule-pwa-v173'), 'offline cache version must match the current PWA release');
 
