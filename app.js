@@ -698,7 +698,7 @@ function projectWorkflowMarkup(p,index){
  const hasRoof=(p.items||[]).some(x=>(x.tool==='beam'&&['mainBeamStage','secondaryBeamStage','roofBeamStage'].includes(x.details?.elementStage))||(x.tool==='slab'&&x.details?.elementStage==='roofSlabStage'));
  const complete={setup:!!(p.grid?.x?.length&&p.grid?.y?.length&&p.site?.length>0&&p.site?.width>0),foundation:hasFoundation,groundBeams:hasGround,columns:hasColumns,roof:hasRoof};
  const stageIndex=Math.max(0,steps.findIndex(x=>x.id===stage));
- const buttons=steps.map((x,i)=>'<button type="button" class="project-step '+(x.id===stage?'is-current ':'')+(complete[x.id]?'is-complete':'')+'" data-project-step="'+x.id+'"><span>'+(complete[x.id]?'✓':String(i+1).padStart(2,'0'))+'</span><b>'+(ar?x.ar:x.fr)+'</b></button>').join('');
+ const buttons=steps.map((x,i)=>'<button type="button" class="project-step '+(x.id===stage?'is-current ':'')+(complete[x.id]?'is-complete':'')+'" data-project-step="'+x.id+'" '+(i>0&&!steps.slice(0,i).every(v=>complete[v.id])?'disabled':'')+'><span>'+(complete[x.id]?'✓':String(i+1).padStart(2,'0'))+'</span><b>'+(ar?x.ar:x.fr)+'</b></button>').join('');
  let actions='';
  if(stage==='setup')actions='<p>'+(ar?'أدخل أبعاد القطعة ومسافات المحاور وحدد اتجاه الواجهة، ثم احفظ للانتقال إلى الأساسات.':'Saisissez les dimensions du terrain, les entraxes et la façade, puis enregistrez.')+'</p>';
  else if(stage==='foundation')actions='<p>'+(ar?'احسب القواعد المنفردة أو المستمرة، عوارض الربط ورقاب الأساسات.':'Calculez les semelles, longrines de redressement et dés.')+'</p><button type="button" class="primary" data-project-calc="foundations">'+(ar?'＋ حساب الأساسات':'＋ Calculer les fondations')+'</button>';
