@@ -401,7 +401,9 @@ assert.ok(app.includes("root.querySelectorAll('[data-del-item]')")&&app.includes
 
 // One-tap sample project: 10m frontage x 15m depth, 4x4 column grid, 30x30cm columns, 3m height.
 assert.ok(app.includes('function createAminDemoProject()'), 'the project list must offer the Amine demo project');
-assert.ok(app.includes("x:[3.33,3.34,3.33],y:[5,5,5]"), 'Amine demo grid must total 10m by 15m');
+assert.ok(app.includes("x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15"), 'Amine demo column axes must be inset by half a column so the outside footprint is exactly 10m by 15m');
+assert.ok(app.includes('xOuter=xTotal+Number(g.columnWidthM||0),yOuter=yTotal+Number(g.columnLengthM||0)')&&app.includes('fmt(xOuter)')&&app.includes('fmt(yOuter)'), 'grid plan must report outside face-to-face dimensions, not axis spacing');
+assert.ok(app.includes('const xs=[Number(g.originX||0)],ys=[Number(g.originY||0)]'), '3D columns must use the defined grid origin');
 assert.ok(app.includes('columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3'), 'Amine demo must configure 16 columns of 30x30cm and 3m height');
 assert.ok(app.includes("$('#createAminDemo').onclick=createAminDemoProject"), 'the Amine demo button must create/open the saved example');
 assert.ok(page.includes('id="createAminDemo"'), 'the project list must expose the Amine demo button');
