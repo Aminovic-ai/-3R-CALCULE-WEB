@@ -762,13 +762,13 @@ function createTest1014Project(){
   ...[
    [3.23,8],[3.24,4],[4.56,4],[4.57,8]
   ].map(([length,count])=>make('beam','groundBeamStage',{z:0},{elementStage:'groundBeamStage',length,width:0.30,height:0.40,count},count+' عوارض أرضية بطول '+length+' م',length*0.30*0.40*count)),
-  make('column','groundColumnStage',{z:0},{elementStage:'groundColumnStage',length:0.30,width:0.30,height:3.00,count:16},'16 عمودًا أرضيًا',4.32),
+  make('column','groundColumnStage',{z:0},{elementStage:'groundColumnStage',length:0.30,width:0.30,height:3.40,count:16},'16 عمودًا أرضيًا',4.896),
   make('column','upperColumnStage',{z:4.50},{elementStage:'upperColumnStage',length:0.30,width:0.30,height:3.00,count:16},'16 عمودًا علويًا',4.32),
   make('column','roofColumnStage',{z:7.50},{elementStage:'roofColumnStage',length:0.30,width:0.30,height:0.80,count:16},'16 عمودًا للسطح',1.152),
   ...[
    [3.23,8],[3.24,4],[4.56,4],[4.57,8]
-  ].map(([length,count])=>make('beam','roofBeamStage',{z:7.50},{elementStage:'roofBeamStage',length,width:0.30,height:0.40,count},count+' عوارض سطح بطول '+length+' م',length*0.30*0.40*count)),
-  make('slab','roofSlabStage',{z:7.90},{elementStage:'roofSlabStage',length:14,width:10,height:0.18,count:1},'25.200 m³',25.2)
+  ].map(([length,count])=>make('beam','roofBeamStage',{z:8.30},{elementStage:'roofBeamStage',length,width:0.30,height:0.40,count},count+' عوارض سطح بطول '+length+' م',length*0.30*0.40*count)),
+  make('slab','roofSlabStage',{z:8.70},{elementStage:'roofSlabStage',length:14,width:10,height:0.18,count:1},'25.200 m³',25.2)
  ];
  const p={
   name:'اختبار شامل 10 × 14 م — أبعاد افتراضية',
