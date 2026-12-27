@@ -233,7 +233,7 @@ assert.ok(app.includes("concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['
 assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements must be grouped by diameter and 12m commercial bars');
 assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
 assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
-assert.ok(sw.includes('3r-calcule-pwa-v153'), 'offline cache version must match the current PWA release');
+assert.ok(sw.includes('3r-calcule-pwa-v154'), 'offline cache version must match the current PWA release');
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
 assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
@@ -402,12 +402,17 @@ assert.ok(app.includes("root.querySelectorAll('[data-del-item]')")&&app.includes
 // One-tap sample project: 10m frontage x 15m depth, 4x4 column grid, 30x30cm columns, 3m height.
 assert.ok(app.includes('function createAminDemoProject()'), 'the project list must offer the Amine demo project');
 assert.ok(app.includes("x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15"), 'Amine demo column axes must be inset by half a column so the outside footprint is exactly 10m by 15m');
-assert.ok(app.includes('xOuter=xTotal+Number(g.columnWidthM||0),yOuter=yTotal+Number(g.columnLengthM||0)')&&app.includes('fmt(xOuter)')&&app.includes('fmt(yOuter)'), 'grid plan must report outside face-to-face dimensions, not axis spacing');
+assert.ok(app.includes('xOuter:xTotal+columnWidthM,yOuter:yTotal+columnLengthM')&&app.includes('fmt(xOuter)')&&app.includes('fmt(yOuter)'), 'grid plan must report outside face-to-face dimensions, not axis spacing');
 assert.ok(app.includes('function projectGridGeometry(g)')&&app.includes('originX===undefined?columnWidthM/2'), 'all project grids must default their column axes to half-section offsets');
 assert.ok(app.includes('const geometry=projectGridGeometry(g),xs=geometry.xPositions,ys=geometry.yPositions'), '3D columns, footings and beams must share the same grid coordinates');
 assert.ok(app.includes('width="\'+(xOuter*scale)'), 'the top plan must draw the exact outside building boundary');
 assert.ok(app.includes('originX:widthCm/200,originY:lengthCm/200'), 'saving an edited grid must preserve face-to-face outer dimensions');
 assert.ok(app.includes('const decimalComma=raw.includes(\';\')'), 'grid spacing input must support decimal commas with semicolon separators');
+const spacingSource=app.match(/function parseGridSpacing\\(value\\)\\{[\\s\\S]*?\\n\\}/)?.[0];
+assert.ok(spacingSource, 'grid spacing parser must be available');
+const parseGridSpacing=new Function(spacingSource+'; return parseGridSpacing;')();
+assert.deepEqual(parseGridSpacing('3.23, 3.24, 3.23'),[3.23,3.24,3.23],'grid spacing parser must accept comma-separated decimal-point values');
+assert.deepEqual(parseGridSpacing('3,23; 3,24; 3,23'),[3.23,3.24,3.23],'grid spacing parser must accept decimal-comma values separated by semicolons');
 assert.ok(app.includes('columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3'), 'Amine demo must configure 16 columns of 30x30cm and 3m height');
 assert.ok(app.includes("$('#createAminDemo').onclick=createAminDemoProject"), 'the Amine demo button must create/open the saved example');
 assert.ok(page.includes('id="createAminDemo"'), 'the project list must expose the Amine demo button');
