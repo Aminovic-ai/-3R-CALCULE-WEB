@@ -464,6 +464,19 @@ const leftSide=sideShapes.filter(s=>s.side==='L'),rightSide=sideShapes.filter(s=
 const redressShapes=linked.shapes.filter(s=>s.item.gridKind==='redress');
 const stripShape=linked.shapes.find(s=>s.item.gridKind==='strip');
 const voileShape=linked.shapes.find(s=>s.item.gridKind==='voile');
+const columnShapes=linked.shapes.filter(s=>s.item.gridKind==='column');
+assert.equal(columnShapes.length,16,'all sixteen columns must be generated on their grid axes');
+assert.ok(sideShapes.every(f=>{
+ const label=f.side==='L'?'A-'+(f.axisIndex+1):'D-'+(f.axisIndex+1);
+ const col=columnShapes.find(c=>c.item.gridLabel===label);
+ return !!col&&col.x>=f.x-1e-9&&col.y>=f.y-1e-9&&col.x+col.L<=f.x+f.L+1e-9&&col.y+col.W<=f.y+f.W+1e-9&&Math.abs(f.z+f.H-col.z)<1e-9;
+}),'each eccentric side column must sit fully over its footing, with its base at the footing top');
+assert.ok(centralShapes.every(f=>{
+ const label=String.fromCharCode(65+f.centralIndex)+'-'+(f.axisIndex+1);
+ const col=columnShapes.find(c=>c.item.gridLabel===label);
+ return !!col&&Math.abs(col.x+col.L/2-(f.x+f.L/2))<1e-9&&Math.abs(col.y+col.W/2-(f.y+f.W/2))<1e-9&&Math.abs(f.z+f.H-col.z)<1e-9;
+}),'each central column must be centered over its footing');
+assert.ok(app.includes('renderShapes=shapes.slice().sort')&&app.includes("s.item.gridKind==='column'?3"),'3D rendering must draw footing bases before columns so columns remain visible above them');
 assert.equal(sideShapes.length,8,'eight side eccentric footings must be placed');
 assert.equal(leftSide.length,4,'four left side eccentric footings');
 assert.equal(rightSide.length,4,'four right side eccentric footings');
