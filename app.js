@@ -717,7 +717,7 @@ function openProjectCalculation(index,kind){
  document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));drawTool();
  if(cfg.elementStage&&$('#f-elementStage'))$('#f-elementStage').value=cfg.elementStage;
  const nav=$('.workspace-nav');if(nav){let back=$('#backToProjectWorkflow');if(!back){back=document.createElement('button');back.type='button';back.id='backToProjectWorkflow';back.className='ghost';nav.appendChild(back);}back.textContent='← '+(lang==='ar'?'العودة إلى المشروع':'Retour au projet');back.onclick=()=>returnToProjectWorkflow(index);}
- showCalculator();
+ showCalculator(true);
 }
 function renderProjectDetail(index){
  const p=projects[index],root=$('#projectDetailView'),list=$('#projectListView');
@@ -1014,13 +1014,14 @@ function showStage(stageId){
  const reset=$('#showAllStages');if(reset)reset.hidden=true;
  setPrimaryNav('navHome');$('#toolsSection')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
-function showTools(){document.body.classList.remove('calculator-mode','projects-mode','prices-mode');showAllStages();setPrimaryNav('navHome');window.scrollTo({top:0,behavior:'smooth'});}
-function showCalculator(){document.body.classList.remove('projects-mode','prices-mode','home-categories-mode','stage-detail-mode');document.body.classList.add('calculator-mode');setPrimaryNav('navCalc');window.scrollTo({top:0,behavior:'smooth'});}
+function showTools(){activeProjectIndex=null;document.body.classList.remove('calculator-mode','projects-mode','prices-mode');showAllStages();setPrimaryNav('navHome');window.scrollTo({top:0,behavior:'smooth'});}
+function showCalculator(fromProject=false){if(!fromProject)activeProjectIndex=null;document.body.classList.remove('projects-mode','prices-mode','home-categories-mode','stage-detail-mode');document.body.classList.add('calculator-mode');setPrimaryNav('navCalc');window.scrollTo({top:0,behavior:'smooth'});}
 function showProjectsPage(){document.body.classList.remove('calculator-mode','prices-mode','home-categories-mode','stage-detail-mode');document.body.classList.add('projects-mode');showProjectList();setPrimaryNav('navProjects');window.scrollTo({top:0,behavior:'smooth'});}
 $('#navHome')?.addEventListener('click',showTools);
 $('#navCalc')?.addEventListener('click',showCalculator);
 $('#navProjects')?.addEventListener('click',showProjectsPage);
 function showPricesPage(){
+ activeProjectIndex=null;
  const back=$('#pricesBackHome');
  if(back){
   back.textContent='← '+(lang==='ar'?'العودة إلى الرئيسية':'Retour à l’accueil');
