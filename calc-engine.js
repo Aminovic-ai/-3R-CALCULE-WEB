@@ -6,6 +6,12 @@
   'use strict';
   const finite=(x)=>Number.isFinite(Number(x));
   const positive=(x)=>finite(x)&&Number(x)>0;
+  function concreteVolumeTakeoff(grossM3,deductionM3=0,wastePercent=0){
+    if(![grossM3,deductionM3,wastePercent].every(finite)||grossM3<0||deductionM3<0||deductionM3>grossM3+1e-9||wastePercent<0||wastePercent>100) throw new RangeError('Invalid concrete volume adjustment');
+    const netM3=Math.max(0,Number(grossM3)-Number(deductionM3));
+    const wasteM3=netM3*Number(wastePercent)/100;
+    return {grossM3:Number(grossM3),deductionM3:Number(deductionM3),netM3,wasteM3,totalM3:netM3+wasteM3,wastePercent:Number(wastePercent)};
+  }
   function prismVolume(length,width,height,count=1){
     if(![length,width,height,count].every(finite)||[length,width,height].some(x=>x<0)||count<1||!Number.isInteger(count)) throw new RangeError('Invalid prism dimensions');
     return length*width*height*count;
@@ -227,5 +233,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,diamondTieSide,rectangularTieCutLength,columnTieZones,splitLongBarForStock,foundationGridTakeoff,foundationColumnTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,epingleCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {concreteVolumeTakeoff,prismVolume,diamondTieSide,rectangularTieCutLength,columnTieZones,splitLongBarForStock,foundationGridTakeoff,foundationColumnTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,epingleCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
