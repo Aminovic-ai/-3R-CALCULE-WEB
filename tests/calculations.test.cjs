@@ -496,13 +496,13 @@ const roofShapes=upperModel.shapes.filter(x=>x.item.gridKind==='column'&&x.item.
 assert.equal(upperShapes.length,16,'upper-floor columns must use saved dimensions and the explicit saved Z level');
 assert.equal(roofShapes.length,16,'roof columns must use saved dimensions and the explicit saved Z level');
 const roofBeamItems=[
- {tool:'beam',stage:'roofBeamStage',position:{z:7.7},details:{count:24,length:3.23,width:0.3,height:0.45,elementStage:'roofBeamStage'}},
- {tool:'beam',stage:'roofBeamStage',position:{z:7.7},details:{count:12,length:3.24,width:0.3,height:0.45,elementStage:'roofBeamStage'}},
- {tool:'beam',stage:'roofBeamStage',position:{z:7.7},details:{count:24,length:4.9,width:0.3,height:0.45,elementStage:'roofBeamStage'}}
+ {tool:'beam',stage:'roofBeamStage',position:{z:7.7},details:{count:8,length:3.23,width:0.3,height:0.45,elementStage:'roofBeamStage'}},
+ {tool:'beam',stage:'roofBeamStage',position:{z:7.7},details:{count:4,length:3.24,width:0.3,height:0.45,elementStage:'roofBeamStage'}},
+ {tool:'beam',stage:'roofBeamStage',position:{z:7.7},details:{count:12,length:4.9,width:0.3,height:0.45,elementStage:'roofBeamStage'}}
 ];
 const roofBeamModel=projectGridLinkedShapes({grid:structuralGrid},roofBeamItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4',slab:'#5'});
 const roofBeams=roofBeamModel.shapes.filter(x=>x.item.gridKind==='beam');
-assert.equal(roofBeams.length,60,'roof beams must map to all spans of the 4 by 4 grid');
+assert.equal(roofBeams.length,24,'roof beams must map to all spans of the 4 by 4 grid');
 assert.ok(roofBeams.every(x=>Math.abs(x.z-7.7)<1e-9),'roof beams must use their saved elevation, not a guessed ground-floor height');
 const slabItem={tool:'slab',stage:'roofSlabStage',position:{z:8.15},details:{count:1,length:15,width:10,height:0.18,elementStage:'roofSlabStage'}};
 const slabModel=projectGridLinkedShapes({grid:structuralGrid},[slabItem],{column:'#1',foundations:'#2',beam:'#3',voile:'#4',slab:'#5'});
