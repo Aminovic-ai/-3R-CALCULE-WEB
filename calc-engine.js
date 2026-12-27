@@ -90,28 +90,28 @@
     return {count,baseCount,sharedBoundaryDeducted:sharedBoundaryAlreadyCounted,actualSpacingCm:baseCount>1?regionLengthM/(baseCount-1)*100:0};
   }
   function foundationColumnTakeoff(options={}) {
-    const {lengthM,widthM,concreteHeightM,verticalBarLengthM,verticalBarsPerColumn,foundationCount,barDiameterMm=12,starterBendCm=70,tieDiameterMm=8,tieSpacingCm,tieCoverCm,tieHookExtensionsCm}=options;
+    const {lengthM,widthM,concreteHeightM,verticalBarLengthM,verticalBarsPerColumn,foundationCount,barDiameterMm=12,starterBendCm=70,tieDiameterMm=8,tieSpacingCm,tieCoverCm,tieHookExtensionsCm,tieBendCorrectionCm}=options;
     const allowed=[6,8,10,12,14,16,18,20,22,25,28,32];
-    if (![lengthM,widthM,concreteHeightM,verticalBarLengthM,verticalBarsPerColumn,foundationCount,barDiameterMm,starterBendCm,tieDiameterMm,tieSpacingCm,tieCoverCm,tieHookExtensionsCm].every(finite) || !positive(lengthM)||!positive(widthM)||!positive(concreteHeightM)||!positive(verticalBarLengthM)||!Number.isInteger(verticalBarsPerColumn)||verticalBarsPerColumn<1||verticalBarsPerColumn>50||!Number.isInteger(foundationCount)||foundationCount<1||foundationCount>10000||!allowed.includes(Number(barDiameterMm))||!allowed.includes(Number(tieDiameterMm))||starterBendCm<=0||starterBendCm>300||tieSpacingCm<=0||tieCoverCm<=0||tieHookExtensionsCm<=0) throw new RangeError('Invalid foundation column inputs');
+    if (![lengthM,widthM,concreteHeightM,verticalBarLengthM,verticalBarsPerColumn,foundationCount,barDiameterMm,starterBendCm,tieDiameterMm,tieSpacingCm,tieCoverCm,tieHookExtensionsCm,tieBendCorrectionCm].every(finite) || !positive(lengthM)||!positive(widthM)||!positive(concreteHeightM)||!positive(verticalBarLengthM)||!Number.isInteger(verticalBarsPerColumn)||verticalBarsPerColumn<1||verticalBarsPerColumn>50||!Number.isInteger(foundationCount)||foundationCount<1||foundationCount>10000||!allowed.includes(Number(barDiameterMm))||!allowed.includes(Number(tieDiameterMm))||starterBendCm<=0||starterBendCm>300||tieSpacingCm<=0||tieCoverCm<=0||tieHookExtensionsCm<=0||Math.abs(tieBendCorrectionCm)>300) throw new RangeError('Invalid foundation column inputs');
     const starterLengthM=verticalBarLengthM+starterBendCm/100;
     if(starterLengthM>12+1e-9) throw new RangeError('Foundation starter bar exceeds 12 m');
     const ties=countTies(concreteHeightM,tieSpacingCm);
-    const tieLengthM=tieCutLength(widthM,lengthM,tieCoverCm,tieDiameterMm,tieHookExtensionsCm);
+    const tieLengthM=tieCutLength(widthM,lengthM,tieCoverCm,tieDiameterMm,tieHookExtensionsCm)+tieBendCorrectionCm/100;
     if(tieLengthM>12+1e-9||ties.count*foundationCount>10000||verticalBarsPerColumn*foundationCount>10000) throw new RangeError('Foundation column reinforcement exceeds limits');
     const concretePerColumnM3=lengthM*widthM*concreteHeightM;
-    return {starterLengthM,starterBendCm,starterVerticalLengthM:verticalBarLengthM,starterBarsPerColumn:verticalBarsPerColumn,starterBarsTotal:verticalBarsPerColumn*foundationCount,starterDiameterMm:Number(barDiameterMm),tiesPerColumn:ties.count,tiesTotal:ties.count*foundationCount,tieActualSpacingCm:ties.actualSpacingCm,tieSpacingCm,tieLengthM,tieDiameterMm:Number(tieDiameterMm),tieCoverCm,tieHookExtensionsCm,concretePerColumnM3,concreteTotalM3:concretePerColumnM3*foundationCount,foundationCount};
+    return {starterLengthM,starterBendCm,starterVerticalLengthM:verticalBarLengthM,starterBarsPerColumn:verticalBarsPerColumn,starterBarsTotal:verticalBarsPerColumn*foundationCount,starterDiameterMm:Number(barDiameterMm),tiesPerColumn:ties.count,tiesTotal:ties.count*foundationCount,tieActualSpacingCm:ties.actualSpacingCm,tieSpacingCm,tieLengthM,tieDiameterMm:Number(tieDiameterMm),tieCoverCm,tieHookExtensionsCm,tieBendCorrectionCm,concretePerColumnM3,concreteTotalM3:concretePerColumnM3*foundationCount,foundationCount};
   }
   function foundationGridTakeoff(lengthM,widthM,count,options={}) {
-    const {diameterX=12,diameterY=12,spacingXcm,spacingYcm,deductionCm=5,bendLengthCm=20,stockLengthM=12,allowLap=false,lapLengthCm=0}=options;
+    const {diameterX=12,diameterY=12,spacingXcm,spacingYcm,deductionCm=5,bendLengthCm=20,bendCorrectionCm=0,stockLengthM=12,allowLap=false,lapLengthCm=0}=options;
     const allowed=[6,8,10,12,14,16,18,20,22,25,28,32];
-    if (![lengthM,widthM,count,diameterX,diameterY,spacingXcm,spacingYcm,deductionCm,bendLengthCm,stockLengthM,lapLengthCm].every(finite) || lengthM<=0 || widthM<=0 || !Number.isInteger(count) || count<1 || count>10000 || !allowed.includes(Number(diameterX)) || !allowed.includes(Number(diameterY)) || spacingXcm<=0 || spacingYcm<=0 || deductionCm<0 || deductionCm>=Math.min(lengthM,widthM)*100 || bendLengthCm<0 || stockLengthM!==12 || lapLengthCm<0 || lapLengthCm>=1200) throw new RangeError('Invalid foundation reinforcement inputs');
+    if (![lengthM,widthM,count,diameterX,diameterY,spacingXcm,spacingYcm,deductionCm,bendLengthCm,bendCorrectionCm,stockLengthM,lapLengthCm].every(finite) || lengthM<=0 || widthM<=0 || !Number.isInteger(count) || count<1 || count>10000 || !allowed.includes(Number(diameterX)) || !allowed.includes(Number(diameterY)) || spacingXcm<=0 || spacingYcm<=0 || deductionCm<0 || deductionCm>=Math.min(lengthM,widthM)*100 || bendLengthCm<0 || stockLengthM!==12 || lapLengthCm<0 || lapLengthCm>=1200) throw new RangeError('Invalid foundation reinforcement inputs');
     const deductionM=deductionCm/100, bendM=bendLengthCm/100, lapM=lapLengthCm/100;
     const make=(direction,runM,distributionM,diameter,spacingCm)=>{
       const clearRun=runM-deductionM, clearDistribution=distributionM;
       if(clearRun<=0 || clearDistribution<=0) throw new RangeError('Invalid foundation clear dimensions');
       const qty=Math.ceil(clearDistribution/(spacingCm/100)-1e-9)+1;
       if(!Number.isSafeInteger(qty) || qty<2 || qty>10000) throw new RangeError('Invalid foundation bar count');
-      const actualSpacingCm=clearDistribution/(qty-1)*100, baseLength=clearRun, installedLength=baseLength+2*bendM;
+      const actualSpacingCm=clearDistribution/(qty-1)*100, baseLength=clearRun, installedLength=baseLength+2*bendM+Number(bendCorrectionCm)/100;
       let cutLengths=[installedLength],lapCount=0;
       if(installedLength>stockLengthM+1e-9){
         if(!allowLap || direction!=='gridX' || lapM<=0) throw new RangeError('Only the longitudinal bars of a strip foundation may use a designed lap');
@@ -123,7 +123,7 @@
         lapCount=segmentCount-1;
       }
       const cutLength=cutLengths.reduce((sum,x)=>sum+x,0);
-      return {kind:direction,direction,diameter:Number(diameter),qty,length:cutLength,cutLengths,installedLength,lapLength:lapM,lapLengthCm,lapCount,baseLength,anchorageLength:0,hookLength:2*bendM,spacing:spacingCm,actualSpacing:actualSpacingCm,regionLength:clearDistribution,sharedBoundary:false,bendEachEndCm:bendLengthCm,deductionCm};
+      return {kind:direction,direction,diameter:Number(diameter),qty,length:cutLength,cutLengths,installedLength,lapLength:lapM,lapLengthCm,lapCount,baseLength,anchorageLength:0,hookLength:2*bendM,spacing:spacingCm,actualSpacing:actualSpacingCm,regionLength:clearDistribution,sharedBoundary:false,bendEachEndCm:bendLengthCm,bendCorrectionCm:Number(bendCorrectionCm),deductionCm};
     };
     const bars=[make('gridX',lengthM,widthM,diameterX,spacingXcm),make('gridY',widthM,lengthM,diameterY,spacingYcm)];
     return {bars,count,totalPieces:bars.reduce((sum,row)=>sum+row.qty*row.cutLengths.length*count,0),physicalBars:bars.reduce((sum,row)=>sum+row.qty*count,0),totalLengthM:bars.reduce((sum,row)=>sum+row.qty*row.length*count,0)};
