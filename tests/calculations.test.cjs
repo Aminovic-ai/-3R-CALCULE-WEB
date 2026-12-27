@@ -600,3 +600,16 @@ assert.ok(app.includes("testOnly:true")&&app.includes("name:'اختبار شام
 assert.ok(app.includes("length:1.60,width:1.60,height:0.45,count:8")&&app.includes("length:1.50,width:1.50,count:8"),'sample side and central footing dimensions must be recorded separately');
 assert.ok(app.includes("foundationColumnHeight:0.70")&&app.includes("height:0.40,count:8"),'sample neck and redressement beam dimensions must be recorded');
 assert.ok(app.includes("length:14,width:10,height:0.18,count:1"),'sample 10 x 14 roof slab must be recorded');
+
+
+// Guided project workflow regression checks.
+assert.ok(app.includes('function projectWorkflowMarkup(p,index)'), 'each project must expose the ordered setup/foundation/ground-beam/column/roof workflow');
+assert.ok(app.includes("activeProjectView=projects[index].workflowStage||'setup'"), 'opening a saved project must resume its saved workflow stage');
+assert.ok(app.includes("p.workflowStage='foundation'"), 'saving the plot and axes must advance the project to foundations');
+assert.ok(app.includes("data-project-calc=\"groundBeam\"")&&app.includes("elementStage:'groundBeamStage'"), 'ground beam workflow must open the beam calculator with the ground-beam stage selected');
+assert.ok(app.includes("data-project-calc=\"column\"")&&app.includes("elementStage:'groundColumnStage'"), 'column workflow must open the column calculator with ground-column stage selected');
+assert.ok(app.includes("data-project-calc=\"roofBeam\"")&&app.includes("data-project-calc=\"roofSlab\""), 'roof workflow must offer roof beams and roof slab calculations');
+assert.ok(app.includes("activeProjectIndex!==null?projects[activeProjectIndex]:projects[0]"), 'a calculation launched from a project must save into that exact project');
+assert.ok(app.includes("returnToProjectWorkflow(savedIndex)"), 'saving a calculation must return to the same project workflow');
+assert.ok(app.includes("projectGridLinkedShapes(p,p.items||[]"), 'the 2D plan must refresh from saved structural calculations');
+assert.ok(app.includes("activeProjectView==='3d'?'':' hidden'"), 'the 3D project view must stay hidden until explicitly opened');
