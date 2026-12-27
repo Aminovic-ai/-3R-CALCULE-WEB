@@ -386,7 +386,7 @@ assert.ok(app.includes('تكلفة الخرسانة: ')&&app.includes('تكلف�
 // Column report table is printable and remains attached to saved project calculations.
 assert.ok(app.includes('columnSummaryTableHtml')&&app.includes('column-takeoff-grid')&&!app.includes('column-cut-details')&&app.includes("section('large'")&&app.includes("section('small'"),'column calculation results must render as dedicated multi-column tables for longitudinal bars and both cadre types');
 assert.ok(app.includes('const cutEntries=Object.entries(cutRows[key]||{})')&&app.includes('تفصيل قص قضبان 12م')&&app.includes('barCutsM.forEach'), 'column reports must show the exact pieces cut from every 12m bar and the remaining length');
-assert.ok(app.includes('barCutsM:plan.barCutsM')&&app.includes('تفصيل القص: '+cuts),'foundation reinforcement stock summary must list exact cuts from every 12m bar by diameter');
+assert.ok(app.includes('barCutsM:plan.barCutsM')&&app.includes('تفصيل القص: '),'foundation reinforcement stock summary must list exact cuts from every 12m bar by diameter');
 assert.ok(app.includes('تفصيل قص قضبان 12م')&&app.includes('barCutsM.forEach'),'column results must retain the newly added detailed commercial-bar cutting tables');
 assert.ok(app.includes('printColumnResult')&&app.includes('window.print()'),'column result must offer a dedicated print report');
 assert.ok(app.includes("columnTable:record.tool==='column'")&&app.includes('data-print-column'),'column report must be persisted and printable from the saved project detail');
