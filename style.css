@@ -860,3 +860,5 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 @media(max-width:520px){.project-grid-setup .project-grid-fields{grid-template-columns:1fr}}
 
 /* Project setup workflow revision: site dimensions, facade direction, and axis inputs. */
+
+/* Initial project step: plot and axis geometry is independent from later column sizing. */
