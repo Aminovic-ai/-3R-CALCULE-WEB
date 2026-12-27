@@ -626,8 +626,9 @@ function projectGridLinkedShapes(p,items,colors){
    if(sourceRemaining<=0){sourceItem=groundColumnItems[sourceCursor++]||null;sourceRemaining=sourceItem?countOf(sourceItem):0;}
    if(!sourceItem)break;
    const d=sourceItem.details||{},colL=Number(d.length),colW=Number(d.width),colH=Number(d.height);
-   const connectedBeamTops=result.filter(v=>v.item.gridKind==='beam'&&['groundBeamStage','tieBeamStage'].includes(v.item.details?.elementStage||v.item.stage||'')&&v.gridStart&&v.gridEnd&&([v.gridStart,v.gridEnd].some(p=>Math.abs(p.x-n.x)<1e-6&&Math.abs(p.y-n.y)<1e-6))).map(v=>v.z+v.H);
-   const neck=neckShapes.find(v=>Math.abs(v.columnX-n.x)<1e-6&&Math.abs(v.columnY-n.y)<1e-6);
+   const neck=neckShapes.find(v=>Math.abs(v.columnX-(sideNodes.find(q=>Math.abs(q.x-n.x)<1e-6&&Math.abs(q.y-n.y)<1e-6)?.x??n.x))<1e-6&&Math.abs(v.columnY-n.y)<1e-6)||neckShapes.find(v=>String(v.item.gridLabel||'').startsWith(n.label+' ·'));
+   const nodeX=neck?.columnX??n.x,nodeY=neck?.columnY??n.y;
+   const connectedBeamTops=result.filter(v=>v.item.gridKind==='beam'&&['groundBeamStage','tieBeamStage'].includes(v.item.details?.elementStage||v.item.stage||'')&&v.gridStart&&v.gridEnd&&([v.gridStart,v.gridEnd].some(p=>Math.abs(p.x-nodeX)<1e-6&&Math.abs(p.y-nodeY)<1e-6))).map(v=>v.z+v.H);
    const baseZ=connectedBeamTops.length?Math.max(...connectedBeamTops):(neck?neck.z+neck.H:0);
    const columnItem={...sourceItem,gridGenerated:true,gridKind:'column',gridLabel:n.label};
    result.push({item:columnItem,sourceItem,index:items.indexOf(sourceItem),x:n.x-colL/2,y:n.y-colW/2,z:baseZ,L:colL,W:colW,H:colH,color:colors.column});
