@@ -462,7 +462,11 @@ const linked=projectGridLinkedShapes({grid:structuralGrid},structuralItems,{colu
 // Foundation-neck regression: dimensions are read from saved foundation calculation details, not defaults.
 const neckItems=[
  {tool:'foundations',stage:'footingStage',position:{modelRole:'sideEccentric'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.4,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
- {tool:'foundations',stage:'footingStage',position:{modelRole:'centralFooting'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.4,foundationColumnWidth:0.3,foundationColumnHeight:0.75}}
+ {tool:'foundations',stage:'footingStage',position:{modelRole:'centralFooting'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.4,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
+ {tool:'beam',stage:'groundBeamStage',details:{count:8,length:3.23,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
+ {tool:'beam',stage:'groundBeamStage',details:{count:4,length:3.24,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
+ {tool:'beam',stage:'groundBeamStage',details:{count:12,length:4.9,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
+ {tool:'column',stage:'groundColumnStage',details:{count:16,length:0.35,width:0.4,height:3.2,elementStage:'groundColumnStage'}}
 ];
 const withNecks=projectGridLinkedShapes({grid:structuralGrid},neckItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
 const necks=withNecks.shapes.filter(s=>s.item.gridKind==='foundationNeck');
@@ -470,6 +474,18 @@ assert.equal(necks.length,16,'each saved footing calculation must generate one f
 assert.ok(necks.every(n=>Math.abs(n.L-0.4)<1e-9&&Math.abs(n.W-0.3)<1e-9&&Math.abs(n.H-0.75)<1e-9),'foundation neck dimensions must come directly from saved foundationColumn fields');
 assert.ok(necks.every(n=>Math.abs(n.z)<1e-9),'foundation necks must start at the top face of their matching footing');
 assert.ok(necks.every(n=>Math.abs(n.x+n.L/2-n.columnX)<1e-9&&Math.abs(n.y+n.W/2-n.columnY)<1e-9),'foundation necks must be centered on their matching grid column axes');
+const groundBeams=withNecks.shapes.filter(s=>s.item.gridKind==='beam');
+assert.equal(groundBeams.length,24,'saved ground-beam calculations must map to every grid span');
+assert.ok(groundBeams.every(b=>Math.abs(b.z-0.75)<1e-9),'ground beams must sit at the top level of matching foundation necks');
+const mainColumns=withNecks.shapes.filter(s=>s.item.gridKind==='column');
+assert.equal(mainColumns.length,16,'saved ground-column calculations must map to all sixteen grid nodes');
+assert.ok(mainColumns.every(c=>Math.abs(c.L-0.35)<1e-9&&Math.abs(c.W-0.4)<1e-9&&Math.abs(c.H-3.2)<1e-9),'main-column dimensions and height must come from the saved ground-column calculation');
+assert.ok(mainColumns.every(c=>Math.abs(c.z-1.25)<1e-9),'main columns must start above the saved ground beams');
+assert.ok(withNecks.linkedItems.has(neckItems[6]),'saved ground-column calculation must be marked as linked to the 3D model');
+const editedColumnItems=neckItems.map(x=>x.tool==='column'?{...x,details:{...x.details,length:0.45,height:3.4}}:x);
+const editedModel=projectGridLinkedShapes({grid:structuralGrid},editedColumnItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
+const editedColumns=editedModel.shapes.filter(s=>s.item.gridKind==='column');
+assert.ok(editedColumns.every(c=>Math.abs(c.L-0.45)<1e-9&&Math.abs(c.H-3.4)<1e-9),'editing and resaving column dimensions must immediately update the generated 3D columns');
 const noNeckData=projectGridLinkedShapes({grid:structuralGrid},[
  {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:8,length:1.8,width:1.8,height:0.5}}
 ],{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
