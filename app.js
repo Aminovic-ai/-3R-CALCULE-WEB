@@ -653,7 +653,7 @@ function projectGridLinkedShapes(p,items,colors){
    linkedItems.add(item);remaining--;
   }
  }
- return{shapes:result,linkedItems,beamStageLinks,sideEccentricLinked:sideLinked,centralFootingsLinked:centralLinked,redressLinked:result.some(s=>s.item.gridKind==='redress'),rearStripLinked:rearStrip.length>0&&rearStrip.every(x=>linkedItems.has(x)),groundColumnsLinked:groundColumnsValid,upperColumnLinks,slabLinks,rearVoileLinked:rearVoiles.length>0&&rearVoiles.every(x=>linkedItems.has(x))};
+ return{shapes:result,linkedItems,beamStageLinks,beamsLinked:Object.values(beamStageLinks).some(Boolean),sideEccentricLinked:sideLinked,centralFootingsLinked:centralLinked,redressLinked:result.some(s=>s.item.gridKind==='redress'),rearStripLinked:rearStrip.length>0&&rearStrip.every(x=>linkedItems.has(x)),groundColumnsLinked:groundColumnsValid,upperColumnLinks,slabLinks,rearVoileLinked:rearVoiles.length>0&&rearVoiles.every(x=>linkedItems.has(x))};
 }
 function projectModel3DHtml(p){
  const ar=lang==='ar',items=(p.items||[]),supported=new Set(['excavation','foundations','concrete','column','beam','slab','voile','wall','stair']);
