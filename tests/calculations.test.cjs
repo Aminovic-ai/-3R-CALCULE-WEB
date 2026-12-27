@@ -615,3 +615,6 @@ assert.ok(app.includes("projectGridLinkedShapes(p,p.items||[]"), 'the 2D plan mu
 assert.ok(app.includes("activeProjectView==='3d'?'':' hidden'"), 'the 3D project view must stay hidden until explicitly opened');
 
 assert.ok(app.includes('function showCalculator(fromProject=false)')&&app.includes('showCalculator(true)'), 'leaving a project must clear its save target while project calculators preserve it');
+
+assert.ok(app.includes('data-project-calc="redressBeam"')&&app.includes("modelRole:'redressBeam'"), 'foundation workflow must include dedicated redressement beam calculations');
+assert.ok(app.includes('data-project-calc="stripFooting"')&&app.includes("foundationType:'strip'"), 'foundation workflow must include dedicated continuous footing calculations');
