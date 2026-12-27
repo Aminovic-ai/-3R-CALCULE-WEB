@@ -886,3 +886,6 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 .project-workflow-actions{display:flex;flex-wrap:wrap;gap:9px}
 #backToProjectWorkflow{margin-inline-start:auto}
 @media(max-width:520px){.project-workflow{padding:12px}.project-steps{gap:4px}.project-step{padding:8px 2px}.project-step b{font-size:10px}.project-step span{width:24px;height:24px}.project-workflow-current{padding:12px}}
+
+.project-step:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.55)}
+.project-step:disabled.is-current{opacity:1;cursor:default}
