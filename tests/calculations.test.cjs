@@ -311,6 +311,14 @@ assert.ok(app.includes("renderProjects();renderPriceBook();const status=$('#pric
 assert.ok(app.includes('تفاصيل قص الحديد والكادرات')&&app.includes('خطة القضبان التجارية 12م والبقايا'),'project report must expose individual reinforcement cuts and 12m stock/offcut allocation');
 assert.ok(app.includes('reusedLengthM')&&app.includes('producedOffcutsM'),'project report must show reused steel length and new offcuts');
 
+// Unspecified column and foundation tie hooks must be entered from the approved detail, never silently assumed.
+assert.ok(app.includes('function syncColumnTieHooks()')&&app.includes('syncColumnTieHooks();'),'column hook extensions must be synchronized by cadre type across the three zones');
+assert.ok(app.includes("hookExtensionsCm=tool==='beam'?15:Number(row.querySelector('.bar-hook-ext')?.value||0)"),'column cadre hook extensions must come from the user-entered drawing value; only beam hook extensions keep their agreed 15cm total');
+assert.ok(app.includes("tool==='column'?'':'0'"),'column hook-extension input must start blank until taken from the reinforcement detail');
+assert.ok(app.includes("vals.foundationColumnEnabled=[vals.foundationColumnHeight,vals.foundationStarterLength,vals.foundationStarterBars,vals.foundationTieSpacing].some(x=>x>0)"),'default 30cm neck dimensions alone must not force an incomplete foundation-neck calculation');
+assert.ok(app.includes("['foundationTieHooks','number','']"),'foundation tie hook extensions must be blank until read from the approved detail');
+assert.throws(()=>C.foundationColumnTakeoff({lengthM:.3,widthM:.3,concreteHeightM:1.2,verticalBarLengthM:1.4,verticalBarsPerColumn:4,foundationCount:1,barDiameterMm:12,starterBendCm:70,tieDiameterMm:8,tieSpacingCm:15,tieCoverCm:3}),'foundation tie hooks must not receive an undocumented default');
+
 // Long beam bars are divided into 12m commercial pieces with a 3m lap centered on a column axis.
 const beamBar15=C.splitLongBarForStock(15,12,300);
 assert.deepEqual(beamBar15.cutLengthsM,[12,6]);
