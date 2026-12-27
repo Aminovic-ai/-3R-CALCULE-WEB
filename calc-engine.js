@@ -150,10 +150,10 @@
         const rem=stock-bins[i].used;
         if(rem>=cut-1e-9&&rem-cut<bestRemainder){best=i;bestRemainder=rem-cut;}
       }
-      if(best<0) bins.push({used:cut}); else bins[best].used+=cut;
+      if(best<0) bins.push({used:cut,cuts:[cut]}); else {bins[best].used+=cut;bins[best].cuts.push(cut);}
     }
     const offcuts=bins.map(x=>Math.max(0,stock-x.used)).filter(x=>x>1e-6);
-    return {bars:bins.length,requiredM:sorted.reduce((a,b)=>a+b,0),offcutsM:offcuts,offcutTotalM:offcuts.reduce((a,b)=>a+b,0),barLoadsM:bins.map(x=>x.used),utilization:bins.length?sorted.reduce((a,b)=>a+b,0)/(bins.length*stock):0};
+    return {bars:bins.length,requiredM:sorted.reduce((a,b)=>a+b,0),offcutsM:offcuts,offcutTotalM:offcuts.reduce((a,b)=>a+b,0),barLoadsM:bins.map(x=>x.used),barCutsM:bins.map(x=>x.cuts.slice()),utilization:bins.length?sorted.reduce((a,b)=>a+b,0)/(bins.length*stock):0};
   }
   function allocateProjectCuts(cutLengthsM,stockLengthM=12,availableOffcutsM=[]){
     const stock=Number(stockLengthM);
