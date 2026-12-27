@@ -128,6 +128,18 @@
     const bars=[make('gridX',lengthM,widthM,diameterX,spacingXcm),make('gridY',widthM,lengthM,diameterY,spacingYcm)];
     return {bars,count,totalPieces:bars.reduce((sum,row)=>sum+row.qty*row.cutLengths.length*count,0),physicalBars:bars.reduce((sum,row)=>sum+row.qty*count,0),totalLengthM:bars.reduce((sum,row)=>sum+row.qty*row.length*count,0)};
   }
+  function splitLongBarForStock(installedLengthM,stockLengthM=12,lapLengthCm=300){
+    if(![installedLengthM,stockLengthM,lapLengthCm].every(finite)||!positive(installedLengthM)||!positive(stockLengthM)||!Number.isFinite(lapLengthCm)||lapLengthCm<0) throw new RangeError('Invalid long-bar splice inputs');
+    const lapM=Number(lapLengthCm)/100;
+    if(installedLengthM<=stockLengthM+1e-9) return {installedLengthM:Number(installedLengthM),lapLengthM:0,lapLengthCm:0,lapCount:0,cutLengthsM:[Number(installedLengthM)],physicalLengthM:Number(installedLengthM)};
+    if(lapM<=0||lapM>=stockLengthM) throw new RangeError('A designed lap is required for bars longer than stock length');
+    const segmentCount=Math.ceil((Number(installedLengthM)-lapM)/(stockLengthM-lapM)-1e-12);
+    if(!Number.isSafeInteger(segmentCount)||segmentCount<2||segmentCount>100) throw new RangeError('Invalid long-bar splice segmentation');
+    const finalLength=Number(installedLengthM)-(segmentCount-1)*(stockLengthM-lapM);
+    const cutLengthsM=Array(segmentCount-1).fill(stockLengthM).concat(finalLength);
+    if(cutLengthsM.some(x=>!positive(x)||x>stockLengthM+1e-9)) throw new RangeError('Invalid commercial-bar segment length');
+    return {installedLengthM:Number(installedLengthM),lapLengthM:lapM,lapLengthCm:Number(lapLengthCm),lapCount:segmentCount-1,cutLengthsM,physicalLengthM:cutLengthsM.reduce((sum,x)=>sum+x,0)};
+  }
   function cutPlan(cutLengthsM,stockLengthM=12){
     const stock=Number(stockLengthM);
     if(!Array.isArray(cutLengthsM)||cutLengthsM.length>10000||!positive(stock)||cutLengthsM.some(x=>!positive(x)||Number(x)>stock+1e-9)) throw new RangeError('Invalid cutting list');
@@ -215,5 +227,5 @@
     if(![workers,wage,days].every(finite)||workers<0||wage<0||days<0||!Number.isInteger(workers)) throw new RangeError('Invalid labor inputs');
     return workers*wage*days;
   }
-  return {prismVolume,diamondTieSide,rectangularTieCutLength,columnTieZones,foundationGridTakeoff,foundationColumnTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,epingleCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
+  return {prismVolume,diamondTieSide,rectangularTieCutLength,columnTieZones,splitLongBarForStock,foundationGridTakeoff,foundationColumnTakeoff,excavationTakeoff,ribbedSlabTakeoff,voileTakeoff,tieCutLength,epingleCutLength,stairTakeoff,wallTakeoff,barMassKg,countTies,cutPlan,allocateProjectCuts,allocateProjectRebar,summarizeOffcuts,finishTakeoff,drainageTakeoff,networkTakeoff,laborCost};
 });
