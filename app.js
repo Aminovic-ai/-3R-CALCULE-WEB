@@ -374,7 +374,7 @@ function savedConcreteComponents(item){
   if(tool==='foundations'){
    const factor=1+Number(v.concreteWaste||0)/100,footing=CalcEngine.prismVolume(v.length,v.width,v.height,count);
    const neck=Number(v.foundationColumnTakeoff?.concreteTotalM3||0)>0?Number(v.foundationColumnTakeoff.concreteTotalM3):(v.foundationColumnEnabled===true?CalcEngine.prismVolume(v.foundationColumnLength,v.foundationColumnWidth,v.foundationColumnHeight,count):0);
-   add('footing',footing*factor);add('neck',neck*factor);
+   add('footing',footing);add('neck',neck);
    const waste=(footing+neck)*(factor-1);add('waste',waste);
   }else if(tool==='slab'){
    if(v.elementStage==='ribbedSlabStage'){const x=CalcEngine.ribbedSlabTakeoff(v.length,v.width,v.height,v.toppingThickness,v.ribWidth,v.ribCount,count);add('topping',x.toppingVolume);add('ribs',x.ribsVolume);}
