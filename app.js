@@ -947,8 +947,8 @@ function printColumnResult(record){
 function saveCalc(){
  if(!last){alert(t('saveFirst'));return}
  if(!projects.length){createProject();if(!projects.length)return}
- let p=editingTarget?projects[editingTarget.projectIndex]:projects[0];
- if(!editingTarget&&projects.length>1){
+ let p=editingTarget?projects[editingTarget.projectIndex]:(activeProjectIndex!==null?projects[activeProjectIndex]:projects[0]);
+ if(!editingTarget&&activeProjectIndex===null&&projects.length>1){
   const choice=prompt(t('chooseProject')+'\n'+projects.map((x,i)=>(i+1)+'. '+x.name).join('\n'),'1');
   if(choice===null)return;
   const index=Number(choice)-1;
@@ -980,6 +980,7 @@ function saveCalc(){
  }
  editingTarget=null;
  alert(t('savedMsg'));
+ if(activeProjectIndex!==null){const savedIndex=activeProjectIndex;const back=$('#backToProjectWorkflow');if(back)back.remove();renderProjectDetail(savedIndex);}
 }
 function setPrimaryNav(active){
  const ids=['navHome','navCalc','navProjects','navPrices'];
