@@ -374,14 +374,14 @@ function deriveMaterialNeeds(item){
  if(Array.isArray(item.materialNeeds))return item.materialNeeds;
  const v=item.details||{},tool=item.tool;let out={main:0};
  try{
-  if(tool==='foundations')out={main:CalcEngine.prismVolume(v.length,v.width,v.height,v.count)*(1+Number(v.concreteWaste||0)/100),label:'volume'};
+  if(tool==='foundations'){const footing=CalcEngine.prismVolume(v.length,v.width,v.height,v.count),necks=v.foundationColumnEnabled===true?CalcEngine.prismVolume(v.foundationColumnLength,v.foundationColumnWidth,v.foundationColumnHeight,v.count):0;out={main:(footing+necks)*(1+Number(v.concreteWaste||0)/100),label:'volume'};}
   else if(tool==='concrete')out={main:CalcEngine.prismVolume(v.length,v.width,v.height,v.count)*(1+Number(v.concreteWaste||0)/100),label:'volume'};
   else if(tool==='slab'){
    const x=v.elementStage==='ribbedSlabStage'?CalcEngine.ribbedSlabTakeoff(v.length,v.width,v.height,v.toppingThickness,v.ribWidth,v.ribCount,v.count):null;
    out={main:x?x.volume:CalcEngine.prismVolume(v.length,v.width,v.height,v.count),label:'volume'};
   }else if(tool==='stair')out={main:CalcEngine.stairTakeoff(v).volume,label:'volume'};
   else if(tool==='beam')out={main:0,label:'rebarWeight',extra2:CalcEngine.prismVolume(v.length,v.width,v.height,v.count),extra2Label:'concreteVolume'};
-  else if(tool==='column')out={main:0,label:'rebarWeight',extra2:CalcEngine.prismVolume(v.height,v.width,v.depth,v.count),extra2Label:'concreteVolume'};
+  else if(tool==='column')out={main:0,label:'rebarWeight',extra2:CalcEngine.prismVolume(v.length,v.width,v.height,v.count),extra2Label:'concreteVolume'};
   else if(tool==='voile'){const x=CalcEngine.voileTakeoff(v.length,v.height,v.width,v.count,v.voileOpenings,v.concreteWaste);out={main:0,label:'rebarWeight',extra2:x.concreteVolume,extra2Label:'concreteVolume'};}
   else if(tool==='wall'){const x=CalcEngine.wallTakeoff(v);out={main:x.netArea,label:'netArea',extra:x.bricks,extra2:x.mortarVolume,extra2Label:x.mortarVolume===null?'':'mortar'};}
   else if(tool==='drainage'){const x=CalcEngine.drainageTakeoff(v.pipe,v.slope,v.reserve);out={main:x.totalLength,label:'totalPipe'};}
