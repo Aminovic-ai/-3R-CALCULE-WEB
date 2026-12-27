@@ -174,7 +174,7 @@ function syncBeamReinforcementDimensions(){
    if(w){w.value=width>0?String(width):'';w.readOnly=true;}
    if(h){h.value=height>0?String(height):'';h.readOnly=true;}
    if(cover){cover.value='2.1';cover.readOnly=true;}
-   if(hooks){hooks.value=hooks.value||'15';hooks.readOnly=false;const hookField=hooks.closest('.field');hookField.hidden=kind!=='tie';hookField.querySelector('label').textContent=lang==='ar'?'مجموع امتداد خطافي الكادر حسب المخطط (سم)':'Longueur totale des crochets du cadre selon le plan (cm)';}
+   if(hooks){hooks.readOnly=false;const hookField=hooks.closest('.field');hookField.hidden=kind!=='tie';hookField.querySelector('label').textContent=lang==='ar'?'مجموع امتداد خطافي الكادر حسب المخطط (سم)':'Longueur totale des crochets du cadre selon le plan (cm)';}
    if(space){space.value='13';space.readOnly=true;}
    if(region){region.value=length>0?String(length):'';region.readOnly=true;}
    if(qty){qty.readOnly=true;qty.value='';}
