@@ -55,8 +55,9 @@ assert.ok(app.includes("let wasTie=isTieKind(kind.value)" )&&app.includes("qty.v
 assert.ok(app.includes("const concreteBase=tool==='beam'?vals.length*vals.width*vals.height*multiplier:tool==='column'?vals.length*vals.width*vals.height*multiplier"),'beam and column concrete quantities must multiply length × width × height and count exactly once');
 assert.ok(app.includes("column:{unit:'kg',keys:['length','width','height','count']")&&app.includes("column:['elementStage','length','width','height','count']"),'column inputs must be ordered and labeled as length, width, then height');
 assert.ok(app.includes("if(tool==='column'&&(vals.length<=0||vals.width<=0||vals.height<=0"),'column validation must use length, width and height');
-assert.ok(app.includes('const len=r.qty*r.length*multiplier'),'reinforcement pieces must multiply per-element quantity by element count exactly once');
+assert.ok(app.includes('const physicalPerBar=stockCuts.reduce((sum,x)=>sum+x,0),len=r.qty*physicalPerBar*multiplier'),'reinforcement weight and length must include every commercial cut segment and lap exactly once');
 assert.ok(app.includes('allocateSavedRebar(p,record)')&&app.includes('rebarOffcutsByDiameter'),'saved project calculations must persist rebar remnants by diameter');
+assert.ok(app.includes('const stockRows=rows.flatMap(row=>(Array.isArray(row.stockCutLengths)&&row.stockCutLengths.length?row.stockCutLengths:[row.length]).map(length=>({...row,length})))'),'saved project offcut allocation must consume all 12m segments of long beam bars');
 assert.ok(app.includes('CalcEngine.allocateProjectRebar(rows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{})'),'saved reinforcement must use the validated atomic multi-diameter allocator');
 assert.ok(app.includes('if(!save())')&&app.includes('p.items=previousItems'),'failed local storage writes must roll back saved project items and rebar stock');
 assert.ok(app.includes('projectAllocation:true')&&app.includes('!out.projectAllocation'),'project stock reuse must price only newly purchased commercial bars, including when no new bar is needed');
