@@ -481,7 +481,7 @@ const mainColumns=withNecks.shapes.filter(s=>s.item.gridKind==='column');
 assert.equal(mainColumns.length,16,'saved ground-column calculations must map to all sixteen grid nodes');
 assert.ok(mainColumns.every(c=>Math.abs(c.L-0.35)<1e-9&&Math.abs(c.W-0.4)<1e-9&&Math.abs(c.H-3.2)<1e-9),'main-column dimensions and height must come from the saved ground-column calculation');
 assert.ok(mainColumns.every(c=>Math.abs(c.z-1.25)<1e-9),'main columns must start above the saved ground beams');
-assert.ok(withNecks.linkedItems.has(neckItems[6]),'saved ground-column calculation must be marked as linked to the 3D model');
+assert.ok(withNecks.linkedItems.has(neckItems[5]),'saved ground-column calculation must be marked as linked to the 3D model');
 const editedColumnItems=neckItems.map(x=>x.tool==='column'?{...x,details:{...x.details,length:0.45,height:3.4}}:x);
 const editedModel=projectGridLinkedShapes({grid:structuralGrid},editedColumnItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
 const editedColumns=editedModel.shapes.filter(s=>s.item.gridKind==='column');
