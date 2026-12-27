@@ -1143,7 +1143,7 @@ function decorateInterfaceIcons(){
   if(/add|new|create|إضافة|جديد|إنشاء|\+/.test(key))return 'add';
   return 'generic';
  };
- document.querySelectorAll('button,a.stage-nav a').forEach(b=>{
+ document.querySelectorAll('button,.stage-nav a').forEach(b=>{
   if(b.querySelector('.ui-action-icon')||b.querySelector('svg')||b.classList.contains('tool'))return;
   const kind=choose(b),span=document.createElement('span');
   span.className='ui-action-icon';span.setAttribute('aria-hidden','true');
