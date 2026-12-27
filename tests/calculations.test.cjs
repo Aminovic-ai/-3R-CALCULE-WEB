@@ -573,3 +573,8 @@ assert.ok(centralShapes.every(s=>Math.abs(s.x+s.L/2-(structuralGrid.originX+(s.c
 assert.equal(redressShapes.length,8,'eight one-to-one redressement beams connect side footings to adjacent central footings');
 assert.ok(redressShapes.every(s=>s.L>0&&Math.abs(s.W-0.3)<1e-9),'redressement beams span horizontally');
 assert.ok(structuralItems.every(x=>linked.linkedItems.has(x)),'all explicitly positioned structural items must be marked as linked');
+
+assert.ok(app.includes("function createTest1014Project()"),'10 x 14 verification project creator must exist');
+assert.ok(app.includes("x:[3.23,3.24,3.23]")&&app.includes("y:[4.56,4.57,4.57]"),'10 x 14 project grid spacings must sum to 9.70 m by 13.70 m');
+assert.ok(app.includes("demoKey:key")&&app.includes("name:'اختبار شامل 10 × 14 م'"),'the verification project must be separately named and idempotent');
+assert.ok(page.includes('id="createTest1014"'),'projects page must expose the 10 x 14 verification project action');
