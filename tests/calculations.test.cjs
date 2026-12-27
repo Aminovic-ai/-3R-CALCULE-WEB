@@ -177,7 +177,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v176'),'offline cache must be bumped for the dedicated price book');
+assert.ok(sw.includes('3r-calcule-pwa-v177'),'offline cache must be bumped for the latest installed-app report and concrete updates');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=Number(s.concreteM3||0)'),'foundation summary must sum concrete volume');
@@ -227,6 +227,7 @@ assert.ok(app.includes('remainingBudget')&&app.includes('budgetUsed'),'budget me
 assert.ok(css.includes('.budget-metrics{')&&css.includes('.budget-track{'),'budget panel must be responsive and styled');
 
 assert.ok(app.includes('function buildMaterialNeeds(record,allocations)'), 'saved calculations must produce structured material requirements');
+assert.ok(app.includes("const footing=CalcEngine.prismVolume(v.length,v.width,v.height,v.count),necks=v.foundationColumnEnabled===true?CalcEngine.prismVolume(v.foundationColumnLength,v.foundationColumnWidth,v.foundationColumnHeight,v.count):0"),'legacy foundation concrete requirements must include footing bases and optional foundation necks before waste');assert.ok(app.includes("else if(tool==='column')out={main:0,label:'rebarWeight',extra2:CalcEngine.prismVolume(v.length,v.width,v.height,v.count),extra2Label:'concreteVolume'}"),'legacy column concrete must use its saved length, width and height dimensions');assert.ok(app.includes("else if(tool==='beam')out={main:0,label:'rebarWeight',extra2:CalcEngine.prismVolume(v.length,v.width,v.height,v.count),extra2Label:'concreteVolume'}"),'legacy beam concrete must be restored from its saved dimensions');
 assert.ok(app.includes('function projectMaterialTotals(p)'), 'project material requirements must aggregate saved calculations');
 assert.ok(app.includes('function setMaterialPurchased(index,key)'), 'project material purchases must be editable');
 assert.ok(app.includes('materialNeeds:buildMaterialNeeds(record,allocations)'), 'saved records must persist material requirements');
