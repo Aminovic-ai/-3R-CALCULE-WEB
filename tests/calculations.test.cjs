@@ -404,5 +404,5 @@ assert.ok(app.includes('function createAminDemoProject()'), 'the project list mu
 assert.ok(app.includes("x:[3.33,3.34,3.33],y:[5,5,5]"), 'Amine demo grid must total 10m by 15m');
 assert.ok(app.includes('columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3'), 'Amine demo must configure 16 columns of 30x30cm and 3m height');
 assert.ok(app.includes("$('#createAminDemo').onclick=createAminDemoProject"), 'the Amine demo button must create/open the saved example');
-assert.ok(html.includes('id="createAminDemo"'), 'the project list must expose the Amine demo button');
+assert.ok(page.includes('id="createAminDemo"'), 'the project list must expose the Amine demo button');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v152'), 'service worker cache must advance for the Amine demo project');
