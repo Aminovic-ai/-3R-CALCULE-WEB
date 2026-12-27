@@ -388,6 +388,11 @@ assert.ok(app.includes("split('\\n')"),'column summary rows must split on real n
 assert.ok(fs.readFileSync(path.join(__dirname,'../style.css'),'utf8').includes('.save-calc{background:linear-gradient(135deg,#f7d77b,#e8b84b 58%,#d9a536)'),'save calculation button must use the shared gold style across every calculator');
 
 assert.ok(app.includes("if(select&&(kind==='tieLarge'||kind==='tieSmall'))select.value='8'"),'column large and small cadres must always use Ø8mm independently of longitudinal bar diameter');
+assert.ok(app.includes("tool==='column'?8:2"),'column reinforcement must default to eight longitudinal bars');
+assert.ok(app.includes('4 زوايا + 4 أواسط')&&app.includes('4 في الزوايا و4 في منتصف الأضلاع'),'eight-bar column layout must explain four corner bars and four side-middle bars');
+assert.ok(app.includes('الكادر الصغير المربع — أدخل المقاس')&&!app.includes('CalcEngine.diamondTieSide(width-deduction,height-deduction)'),'small column cadre must be a separately entered square, never an inferred diagonal/diamond');
+assert.ok(app.includes('ضلع الكادر الصغير المربع')&&app.includes('height.value=side>0?String(side):\'\''),'small square cadre side must be mirrored into equal width and height');
+assert.ok(app.includes('مجموع امتداد خطافي الكادر (سم) — قيمة أولية قابلة للتعديل'),'column cadre hook extension must be visible and editable instead of hidden');
 assert.ok(app.includes("/^(?:القطر|قطر الحديد|diamètre)$/i"),'longitudinal diameter must be parsed into the takeoff table in Arabic and French');
 const cutParser=/(?:المستعمل|utilisé)\s*([\d.,]+)\s*(?:م|m)?\s*[؛;]\s*(?:المتبقي|reste)\s*([\d.,]+)/i;
 assert.deepEqual('المستعمل 3.25 م؛ المتبقي 8.75 م'.match(cutParser)?.slice(1),['3.25','8.75'],'Arabic cut detail must parse used and remaining lengths');
