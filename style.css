@@ -858,3 +858,5 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 .project-grid-setup select{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1px solid #dce6f0;background:#fff;border-radius:9px;padding:10px;font:inherit;font-size:14px;min-height:42px}
 .project-grid-setup .project-grid-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:520px){.project-grid-setup .project-grid-fields{grid-template-columns:1fr}}
+
+/* Project setup workflow revision: site dimensions, facade direction, and axis inputs. */
