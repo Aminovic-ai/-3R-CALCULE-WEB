@@ -238,7 +238,7 @@ assert.ok(app.includes('data-model-zoom=')&&app.includes('data-model-reset'),'3D
 assert.ok(app.includes("modelViewMode='structure'")&&app.includes("data-model-view=\"structure\"")&&app.includes("k==='slab'&&!modelShowSlab")&&app.includes('data-model-slab'),'the default structural view must expose the frame without a roof slab and allow the slab to be toggled');
 assert.ok(app.includes('data-model-view="interior"')&&app.includes("modelViewMode==='interior'")&&app.includes("!['slab','voile','strip','foundation','foundationNeck'].includes(k)"),'interior mode must remove the roof slab and rear enclosure to expose the inside frame');
 assert.ok(app.includes('data-model-view="foundations"')&&app.includes("['foundation','foundationNeck','redress','strip'].includes(k)"),'foundation view must isolate footing and redressement connections');
-assert.ok(app.includes('data-model-view="roof"')&&app.includes("['roofBeamStage','roofColumnStage','upperColumnStage'].includes(stage)"),'roof view must isolate the roof frame without the covering slab');
+assert.ok(app.includes('data-model-view="roof"')&&app.includes("['roofBeamStage','roofColumnStage','upperColumnStage','roofSlabStage','solidSlabStage','ribbedSlabStage'].includes(stage)"),'roof view must show the selected roof frame and its solid or ribbed covering slab');
 assert.ok(app.includes('data-model-labels')&&app.includes('modelShowLabels=false'),'3D labels must be hidden by default to reduce visual clutter and can be toggled on');
 assert.ok(app.includes('faceRecords.sort((a,b)=>a.depth-b.depth||a.order-b.order)')&&app.includes('cameraDepth'),'3D visible faces must be painter-sorted by camera-space depth, not by whole-solid screen midpoint');
 assert.ok(app.includes('data-model-svg')&&app.includes("addEventListener('pointermove'")&&app.includes('modelPanX'),'3D model must support touch/mouse drag panning at every zoom level');
@@ -609,6 +609,11 @@ assert.ok(app.includes("p.workflowStage='foundation'"), 'saving the plot and axe
 assert.ok(app.includes("data-project-calc=\"groundBeam\"")&&app.includes("elementStage:'groundBeamStage'"), 'ground beam workflow must open the beam calculator with the ground-beam stage selected');
 assert.ok(app.includes("data-project-calc=\"column\"")&&app.includes("elementStage:'groundColumnStage'"), 'column workflow must open the column calculator with ground-column stage selected');
 assert.ok(app.includes("data-project-calc=\"roofBeam\"")&&app.includes("data-project-calc=\"roofSlab\""), 'roof workflow must offer roof beams and roof slab calculations');
+assert.ok(app.includes("data-project-calc=\"stair\"")&&app.includes("stair:{tool:'stair',view:'stair'"),'guided project workflow must place stair calculation after columns and before the roof');
+assert.ok(app.includes("data-roof-type=\"solid\"")&&app.includes("data-roof-type=\"hourdis\"")&&app.includes("p.roofType==='hourdis'?'ribbedSlabStage':'solidSlabStage'"),'roof workflow must let the user choose solid reinforced concrete or hourdis with compression slab');
+assert.ok(app.includes("hasRoofBeams&&hasRoofSlab"),'roof stage is complete only after both roof beams and the selected slab are saved');
+assert.ok(app.includes("if(groundColumnsValid){")&&app.includes("never preview columns from grid defaults"),'main columns must not be drawn from grid defaults before their calculation is saved');
+
 assert.ok(app.includes("activeProjectIndex!==null?projects[activeProjectIndex]:projects[0]"), 'a calculation launched from a project must save into that exact project');
 assert.ok(app.includes("returnToProjectWorkflow(savedIndex)"), 'saving a calculation must return to the same project workflow');
 assert.ok(app.includes("projectGridLinkedShapes(p,p.items||[]"), 'the 2D plan must refresh from saved structural calculations');
