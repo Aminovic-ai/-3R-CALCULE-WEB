@@ -695,8 +695,9 @@ function projectWorkflowMarkup(p,index){
  const hasGround=(p.items||[]).some(x=>x.tool==='beam'&&['groundBeamStage','tieBeamStage'].includes(x.details?.elementStage));
  const hasColumns=(p.items||[]).some(x=>x.tool==='column'&&(x.details?.elementStage||x.stage)==='groundColumnStage');
  const hasStair=(p.items||[]).some(x=>x.tool==='stair');
- const hasRoof=(p.items||[]).some(x=>(x.tool==='beam'&&['mainBeamStage','secondaryBeamStage','roofBeamStage'].includes(x.details?.elementStage))||(x.tool==='slab'&&['roofSlabStage','solidSlabStage','ribbedSlabStage'].includes(x.details?.elementStage)));
- const complete={setup:!!(p.grid?.x?.length&&p.grid?.y?.length&&p.site?.length>0&&p.site?.width>0),foundation:hasFoundation,groundBeams:hasGround,columns:hasColumns,stair:hasStair,roof:hasRoof};
+ const hasRoofBeams=(p.items||[]).some(x=>x.tool==='beam'&&['mainBeamStage','secondaryBeamStage','roofBeamStage'].includes(x.details?.elementStage));
+ const hasRoofSlab=(p.items||[]).some(x=>x.tool==='slab'&&['roofSlabStage','solidSlabStage','ribbedSlabStage'].includes(x.details?.elementStage));
+ const complete={setup:!!(p.grid?.x?.length&&p.grid?.y?.length&&p.site?.length>0&&p.site?.width>0),foundation:hasFoundation,groundBeams:hasGround,columns:hasColumns,stair:hasStair,roof:hasRoofBeams&&hasRoofSlab};
  const stageIndex=Math.max(0,steps.findIndex(x=>x.id===stage));
  const buttons=steps.map((x,i)=>'<button type="button" class="project-step '+(x.id===stage?'is-current ':'')+(complete[x.id]?'is-complete':'')+'" data-project-step="'+x.id+'" '+(i>0&&!steps.slice(0,i).every(v=>complete[v.id])?'disabled':'')+'><span>'+(complete[x.id]?'✓':String(i+1).padStart(2,'0'))+'</span><b>'+(ar?x.ar:x.fr)+'</b></button>').join('');
  let actions='';
