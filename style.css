@@ -889,3 +889,5 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 
 .project-step:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.55)}
 .project-step:disabled.is-current{opacity:1;cursor:default}
+
+.project-workflow-actions button{flex:1 1 180px}
