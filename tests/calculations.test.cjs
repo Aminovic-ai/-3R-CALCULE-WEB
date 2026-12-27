@@ -236,7 +236,7 @@ assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wr
 assert.ok(app.includes('const prismSideFaces=(v)=>{'),'3D concrete elements must render two adjacent side faces as closed prisms');
 assert.ok(app.includes('data-model-zoom=')&&app.includes('data-model-reset'),'3D model must provide zoom in, zoom out, and fit-to-view controls');
 assert.ok(app.includes('data-model-view="interior"')&&app.includes("modelViewMode==='interior'")&&app.includes("!['slab','voile','strip','foundation','foundationNeck'].includes(k)"),'interior mode must remove the roof slab and rear enclosure to expose the inside frame');
-assert.ok(app.includes('data-model-view="foundations"')&&app.includes("k==='redress'"),'foundation view must isolate footing and redressement connections');
+assert.ok(app.includes('data-model-view="foundations"')&&app.includes("['foundation','foundationNeck','redress','strip'].includes(k)"),'foundation view must isolate footing and redressement connections');
 assert.ok(app.includes('data-model-view="roof"')&&app.includes("'roofBeamStage'")&&app.includes("'roofSlabStage'"),'roof view must isolate roof beams, roof columns, and slab');
 assert.ok(app.includes('return ay-by'),'3D elements must be depth sorted to reduce visual overlap');
 assert.ok(app.includes('data-model-svg')&&app.includes("addEventListener('pointermove'")&&app.includes('modelPanX'),'3D model must support touch/mouse drag panning at every zoom level');
