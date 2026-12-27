@@ -613,3 +613,5 @@ assert.ok(app.includes("activeProjectIndex!==null?projects[activeProjectIndex]:p
 assert.ok(app.includes("returnToProjectWorkflow(savedIndex)"), 'saving a calculation must return to the same project workflow');
 assert.ok(app.includes("projectGridLinkedShapes(p,p.items||[]"), 'the 2D plan must refresh from saved structural calculations');
 assert.ok(app.includes("activeProjectView==='3d'?'':' hidden'"), 'the 3D project view must stay hidden until explicitly opened');
+
+assert.ok(app.includes('function showCalculator(fromProject=false)')&&app.includes('showCalculator(true)'), 'leaving a project must clear its save target while project calculators preserve it');
