@@ -533,7 +533,7 @@ function projectGridMarkup(p){
 }
 function projectGridLinkedShapes(p,items,colors){
  const result=[],linkedItems=new Set(),g=p.grid;
- if(!g||!Array.isArray(g.x)||!Array.isArray(g.y)||!(g.columnWidthM>0&&g.columnLengthM>0&&g.columnHeightM>0))return{shapes:result,linkedItems};
+ if(!g||!Array.isArray(g.x)||!Array.isArray(g.y)||!g.x.length||!g.y.length)return{shapes:result,linkedItems};
  const geometry=projectGridGeometry(g),xs=geometry.xPositions,ys=geometry.yPositions;
  const nodes=xs.flatMap((x,i)=>ys.map((y,j)=>({x,y,label:gridAxisLabel(i)+'-'+(j+1),i,j})));
  const Lc=Number(g.columnWidthM),Wc=Number(g.columnLengthM),Hc=Number(g.columnHeightM);
@@ -560,7 +560,7 @@ function projectGridLinkedShapes(p,items,colors){
  if(sideLinked&&centralLinked&&redress.length&&redressCount===2*ys.length){
   const sides=result.filter(s=>s.item.gridKind==='foundation'&&s.side),centrals=result.filter(s=>s.item.gridKind==='foundation'&&s.centralIndex!==undefined),pairs=[];
   for(const side of sides){const target=side.side==='L'?1:xs.length-2,central=centrals.find(s=>s.centralIndex===target&&s.axisIndex===side.axisIndex);if(central)pairs.push({side,central});}
-  if(pairs.length===2*ys.length){let cursor=0;for(const item of redress){const d=item.details||{},bw=Number(d.width),bh=Number(d.height);if(!(bw>0&&bh>0&&bh<=Hc))continue;for(let q=0;q<countOf(item);q++){const pair=pairs[cursor++];if(!pair)break;const {side,central}=pair,x0=Math.min(side.columnX,central.columnX)-Lc/2,x1=Math.max(side.columnX,central.columnX)+Lc/2;if(x1<=x0)continue;const y=side.columnY-bw/2,sideNeck=neckShapes.find(n=>Math.abs(n.columnX-side.columnX)<1e-6&&Math.abs(n.columnY-side.columnY)<1e-6),centralNeck=neckShapes.find(n=>Math.abs(n.columnX-central.columnX)<1e-6&&Math.abs(n.columnY-central.columnY)<1e-6),z=sideNeck&&centralNeck?Math.max(sideNeck.z+sideNeck.H,centralNeck.z+centralNeck.H):side.z+side.H;result.push({item:{...item,gridGenerated:true,gridKind:'redress',gridLabel:side.item.gridLabel+' ↔ '+central.item.gridLabel},sourceItem:item,index:items.indexOf(item),x:x0,y,z,L:x1-x0,W:bw,H:bh,color:colors.beam});}linkedItems.add(item);}}
+  if(pairs.length===2*ys.length){let cursor=0;for(const item of redress){const d=item.details||{},bw=Number(d.width),bh=Number(d.height);if(!(bw>0&&bh>0&&(Hc<=0||bh<=Hc)))continue;for(let q=0;q<countOf(item);q++){const pair=pairs[cursor++];if(!pair)break;const {side,central}=pair,x0=Math.min(side.columnX,central.columnX)-Lc/2,x1=Math.max(side.columnX,central.columnX)+Lc/2;if(x1<=x0)continue;const y=side.columnY-bw/2,sideNeck=neckShapes.find(n=>Math.abs(n.columnX-side.columnX)<1e-6&&Math.abs(n.columnY-side.columnY)<1e-6),centralNeck=neckShapes.find(n=>Math.abs(n.columnX-central.columnX)<1e-6&&Math.abs(n.columnY-central.columnY)<1e-6),z=sideNeck&&centralNeck?Math.max(sideNeck.z+sideNeck.H,centralNeck.z+centralNeck.H):side.z+side.H;result.push({item:{...item,gridGenerated:true,gridKind:'redress',gridLabel:side.item.gridLabel+' ↔ '+central.item.gridLabel},sourceItem:item,index:items.indexOf(item),x:x0,y,z,L:x1-x0,W:bw,H:bh,color:colors.beam});}linkedItems.add(item);}}
  }
  const rearStrip=roleItems('rearStrip');for(const item of rearStrip){const d=item.details||{},L=Number(d.length)||geometry.xOuter,W=Number(d.width),H=Number(d.height);if(!(L>0&&W>0&&H>0))continue;result.push({item:{...item,gridGenerated:true,gridKind:'strip',gridLabel:'Voile arrière · semelle filante'},sourceItem:item,index:items.indexOf(item),x:0,y:geometry.yOuter-W,z:Number(item.position?.z||-H),L,W,H,color:colors.foundations});linkedItems.add(item);}
  const rearVoiles=roleItems('rearVoile');for(const item of rearVoiles){const d=item.details||{},L=Number(d.length)||geometry.xOuter,W=Number(d.width),H=Number(d.height);if(!(L>0&&W>0&&H>0))continue;result.push({item:{...item,gridGenerated:true,gridKind:'voile',gridLabel:'Voile arrière'},sourceItem:item,index:items.indexOf(item),x:0,y:geometry.yOuter-W,z:Number(item.position?.z||0),L,W,H,color:colors.voile});linkedItems.add(item);}
@@ -579,10 +579,10 @@ function projectGridLinkedShapes(p,items,colors){
   const beamCount=beams.reduce((n,x)=>n+countOf(x),0);
   const beamValid=beams.every(x=>{
    const stage=x.details?.elementStage||x.stage||'',z=Number(x.position?.z);
-   return Number(x.details?.width)>0&&Number(x.details?.height)>0&&Number(x.details?.length)>0&&Number(x.details?.height)<=Hc&&
+   return Number(x.details?.width)>0&&Number(x.details?.height)>0&&Number(x.details?.length)>0&&(Hc<=0||Number(x.details?.height)<=Hc)&&
     (['groundBeamStage','tieBeamStage'].includes(stage)||(Number.isFinite(z)&&z>0));
   });
-  if(!beamValid||beamCount!==spans.length){beamStageLinks[groupName]=false;continue;}
+  if(!beamValid||beamCount>spans.length){beamStageLinks[groupName]=false;continue;}
   const available=spans.slice(),assignments=[];
   let validBeams=true;
   for(const item of beams){
@@ -592,7 +592,7 @@ function projectGridLinkedShapes(p,items,colors){
     const span=matches[k];available.splice(available.indexOf(span),1);assignments.push({item,span});
    }
   }
-  if(!validBeams||available.length){beamStageLinks[groupName]=false;continue;}
+  if(!validBeams){beamStageLinks[groupName]=false;continue;}
   for(const {item,span} of assignments){
    const d=item.details||{},bw=Number(d.width),bh=Number(d.height),stage=d.elementStage||item.stage||'';
    const x=span.axis==='x'?span.x:span.x-bw/2,y=span.axis==='x'?span.y-bw/2:span.y;
@@ -618,9 +618,11 @@ function projectGridLinkedShapes(p,items,colors){
   const neck=neckShapes.find(v=>Math.abs(v.columnX-n.x)<1e-6&&Math.abs(v.columnY-n.y)<1e-6);
   const baseZ=connectedBeamTops.length?Math.max(...connectedBeamTops):(neck?neck.z+neck.H:0);
   const columnItem=groundColumnsValid?{...sourceItem,gridGenerated:true,gridKind:'column',gridLabel:n.label}:{tool:'column',details:{length:colL,width:colW,height:colH},gridGenerated:true,gridKind:'column',gridLabel:n.label,gridPreview:true};
-  result.push({item:columnItem,sourceItem:groundColumnsValid?sourceItem:null,index:groundColumnsValid?items.indexOf(sourceItem):-1,x:n.x-colL/2,y:n.y-colW/2,z:baseZ,L:colL,W:colW,H:colH,color:colors.column});
-  if(groundColumnsValid)linkedItems.add(sourceItem);
-  sourceRemaining--;
+  if(groundColumnsValid||(colL>0&&colW>0&&colH>0)){
+   result.push({item:columnItem,sourceItem:groundColumnsValid?sourceItem:null,index:groundColumnsValid?items.indexOf(sourceItem):-1,x:n.x-colL/2,y:n.y-colW/2,z:baseZ,L:colL,W:colW,H:colH,color:colors.column});
+   if(groundColumnsValid)linkedItems.add(sourceItem);
+  }
+  if(groundColumnsValid)sourceRemaining--;
  }
  // Full-floor slabs are linked only when their saved footprint matches the project outline and their elevation is explicit.
  const slabItems=items.filter(x=>x.tool==='slab'&&['floorSlabStage','roofSlabStage'].includes(x.details?.elementStage||x.stage));
