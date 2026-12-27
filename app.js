@@ -505,7 +505,7 @@ function showProjectDetail(index){
 function parseGridSpacing(value){
  const raw=String(value||'').trim();
  const decimalComma=raw.includes(';');
- const parts=decimalComma?raw.split(';'):raw.split(/[;,،\\s]+/);
+ const parts=decimalComma?raw.split(';'):raw.split(/[;,،\s]+/);
  const values=parts.map(part=>Number(decimalComma?part.trim().replace(',','.'):part.trim())).filter((n,i)=>parts[i].trim()!=='');
  return values.length&&values.length<=20&&values.every(n=>Number.isFinite(n)&&n>0&&n<=100)?values:null;
 }
