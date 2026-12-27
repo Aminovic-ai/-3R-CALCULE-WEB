@@ -862,3 +862,27 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 /* Project setup workflow revision: site dimensions, facade direction, and axis inputs. */
 
 /* Initial project step: plot and axis geometry is independent from later column sizing. */
+
+
+/* Guided project workflow */
+.project-setup-mode>.project-workflow{display:none!important}
+.project-workflow{margin:18px 0;padding:18px;border:1px solid #dce6f0;border-radius:16px;background:#fff;box-shadow:0 6px 22px rgba(24,54,88,.045)}
+.project-workflow-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.project-workflow-head h3{margin:4px 0 0;font-size:19px}
+.project-workflow-head>small{color:#64748b;font-weight:700}
+.project-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.project-step{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 5px;border:1px solid #dce6f0;border-radius:12px;background:#f8fafc;color:#334155;font:inherit;cursor:pointer}
+.project-step span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e5edf5;font-size:12px;font-weight:800}
+.project-step b{font-size:11px;text-align:center;line-height:1.35}
+.project-step.is-current{border-color:#3b82c4;background:#eff7ff;color:#174c78}
+.project-step.is-current span{background:#2876b8;color:white}
+.project-step.is-complete span{background:#e0f2e8;color:#17663a}
+.project-workflow-current{margin-top:15px;padding:15px;border-radius:12px;background:#f7f9fc}
+.project-workflow-current h4{margin:0 0 7px;font-size:17px}
+.project-workflow-current p{margin:0 0 12px;color:#526174;line-height:1.7;font-size:13px}
+.project-workflow-current>button,.project-workflow-actions button{min-height:42px}
+.project-next{display:block;width:100%;margin-top:14px;border:1px solid #cbd9e8;border-radius:10px;background:#fff;color:#234b70;font:inherit;font-weight:700;padding:11px}
+.project-next:disabled{opacity:.45;cursor:not-allowed}
+.project-workflow-actions{display:flex;flex-wrap:wrap;gap:9px}
+#backToProjectWorkflow{margin-inline-start:auto}
+@media(max-width:520px){.project-workflow{padding:12px}.project-steps{gap:4px}.project-step{padding:8px 2px}.project-step b{font-size:10px}.project-step span{width:24px;height:24px}.project-workflow-current{padding:12px}}
