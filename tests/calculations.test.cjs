@@ -382,7 +382,7 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 assert.ok(app.includes('function projectGridLinkedShapes(p,items,colors)'), 'project grid must generate connected structural geometry');
 assert.ok(app.includes("x.tool==='foundations'&&['isolated','isolatedGroup'].includes(x.details?.foundationType)"), 'only isolated foundations may be distributed across grid intersections');
 assert.ok(app.includes('total===nodes.length')&&app.includes('z:-H'), 'isolated foundations must be placed below matching grid columns when counts match');
-assert.ok(app.includes('const spans=[]')&&app.includes('beamCount===spans.length'), 'beam layout must require a complete one-to-one match with grid spans');
+assert.ok(app.includes('const spans=[]')&&app.includes('beamStageGroups')&&app.includes('beamCount!==spans.length'), 'each saved beam level must require a complete one-to-one match with its own grid spans');
 assert.ok(app.includes("gridKind:'beam'")&&app.includes("gridKind:'foundation'"), 'automatically linked beams and foundations must be identifiable in the 3D model');
 assert.ok(app.includes('gridLinkManual'), 'model must warn when foundation or beam quantities do not match the grid');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v161'), 'service worker cache must advance for structural linking');
