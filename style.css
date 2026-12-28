@@ -1391,3 +1391,12 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .foundation-column-editor .field,.fields>.field{position:relative;z-index:0}
 .price-book-group .price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:520px){.price-book-group .price-grid{grid-template-columns:1fr}}
+
+.project-drawing-open{width:100%;min-height:48px;margin:12px 0 4px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800}
+.project-drawing-2d{margin:14px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.project-drawing-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.project-drawing-heading h3{margin:0;color:var(--navy);font-size:17px}
+.project-drawing-heading small{color:var(--muted);font-size:11px}
+.project-drawing-canvas{overflow:auto;max-width:100%;border:1px solid #e4ebf3;border-radius:12px;background:#fbfdff}
+.project-drawing-canvas svg{display:block;width:100%;height:auto;min-width:280px;max-height:620px}
+@media(max-width:520px){.project-drawing-2d{padding:10px}.project-drawing-heading{align-items:flex-start;flex-direction:column}.project-drawing-canvas svg{min-width:320px}}
