@@ -472,6 +472,9 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 assert.ok(app.includes('function projectGridLinkedShapes(p,items,colors)'), 'project grid must generate connected structural geometry');
 assert.ok(app.includes('const siteX=Number(p.site?.width)||geometry.xOuter,siteY=Number(p.site?.length)||geometry.yOuter'), 'footing placement must use the actual plot width and length');
 assert.ok(app.includes('const footingAt=(cx,cy,L,W)=>')&&app.includes('if(x<0)x=0;else if(x+L>siteX)x=siteX-L;')&&app.includes('if(y<0)y=0;else if(y+W>siteY)y=siteY-W;'), 'footings must shift inward independently on all four property edges and at corners');
+assert.ok(app.includes("axis==='y'?Number(d.width):Number(d.length)")&&app.includes("axis==='y'?Number(d.length):Number(d.width)"), 'continuous footing geometry must respect the selected X or Y direction');
+assert.ok(app.includes("x:0,y:0,z:Number(item.position?.z||-H)")&&app.includes("gridLabel:'Voile arrière · côté −Y'"), 'rear continuous footing and rear wall must be placed at the negative Y boundary');
+assert.ok(app.includes('الواجهة الأمامية ثابتة جهة +Y')&&app.includes("facadeDirection:'y-max'"), 'the project setup must display a fixed positive Y frontage');
 assert.ok(app.includes('columnX:n.x,columnY:n.y'), 'eccentric footing movement must never move its column away from its saved grid axis');
 assert.ok(app.includes("p.facadeDirection='y-max'")&&app.includes("facadeDirection:'y-max'"), 'front facade must always be the positive Y boundary');
 
