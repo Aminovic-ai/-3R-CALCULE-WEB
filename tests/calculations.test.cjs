@@ -453,7 +453,7 @@ assert.ok(app.includes("beamCadreTableHtml(vals.reinforcementRows||[],Number(val
 
 // Incremental project model: saved calculation geometry and placement must persist and render.
 assert.ok(app.includes('function projectModel3DHtml(p)')&&app.includes("projectModel3DHtml(p)"),'saved project detail must render the incremental geometric model');
-assert.ok(app.includes("position:{x:Number($('#modelX')?.value||0),y:Number($('#modelY')?.value||0),z:Number($('#modelZ')?.value||0),modelRole:$('#modelRole')?.value||''}"),'every saved calculation must retain its project X/Y/Z placement and explicit structural role');
+assert.ok(app.includes("position:{x:Number($('#modelX')?.value||0),y:Number($('#modelY')?.value||0),z:Number($('#modelZ')?.value||0),modelRole:$('#modelRole')?.value||'',allowOutsideXMin:!!$('#allowOutsideXMin')?.checked,allowOutsideXMax:!!$('#allowOutsideXMax')?.checked,allowOutsideYMin:!!$('#allowOutsideYMin')?.checked,allowOutsideYMax:!!$('#allowOutsideYMax')?.checked}"),'every saved calculation must retain placement, structural role, and independent footing overhang choices');
 assert.ok(app.includes("data-model-rotate")&&app.includes('projectModelAngle'),'project model must support changing its viewing angle');
 assert.ok(app.includes("z:Number(pos.z||0)-(item.tool==='excavation'?H:0)"),'excavation geometry must extend downward from the entered ground elevation');
 assert.ok(app.includes('const placementGroups=new Map()')&&app.includes('const stacked='),'model must detect elements sharing identical placement coordinates');
