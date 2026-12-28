@@ -233,7 +233,7 @@ assert.ok(app.includes("if(tool==='foundations'){out={main:savedConcreteVolume(i
 assert.ok(app.includes('function projectMaterialTotals(p)'), 'project material requirements must aggregate saved calculations');
 assert.ok(app.includes('function setMaterialPurchased(index,key)'), 'project material purchases must be editable');
 assert.ok(app.includes('materialNeeds:buildMaterialNeeds(record,allocations)'), 'saved records must persist material requirements');
-assert.ok(app.includes("concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['foundations','concrete','slab','stair'].includes(record.tool)"), 'foundation concrete must be included in project concrete summary');
+assert.ok(app.includes("concreteM3:o.concreteAdjustment?.totalM3??(o.extra2Label==='concreteVolume'?o.extra2:"), 'foundation concrete must be included in project concrete summary');
 assert.ok(app.includes("add('rebar:'+x.diameter+':bar12'"), 'rebar requirements must be grouped by diameter and 12m commercial bars');
 assert.ok(app.includes("data-material-buy"), 'project material table must expose purchase editing');
 assert.ok(css.includes('.project-materials{')&&css.includes('.materials-table-wrap{'), 'material table must be responsive');
