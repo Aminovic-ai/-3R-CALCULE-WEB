@@ -682,6 +682,9 @@ function projectGridLinkedShapes(p,items,colors){
     const nextIndex=corner.axisIndex===0?1:ys.length-2;
     const adjacent=sides.find(s=>s.side===corner.side&&s.axisIndex===nextIndex);
     if(adjacent)pairs.push({side:corner,central:adjacent,axis:'y'});
+    const nextX=corner.i===0?1:xs.length-2;
+    const adjacentX=sides.find(s=>s.i===nextX&&s.j===corner.axisIndex&&(s.side==='B'||s.side==='F'));
+    if(adjacentX)pairs.push({side:corner,central:adjacentX,axis:'x'});
    }
   }
   const expected=fullPerimeter?2*ys.length+2*xs.length:2*ys.length;
