@@ -1371,6 +1371,10 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 @media(max-width:520px){.workspace-nav>*{flex:1;justify-content:center}}
 
 /* Plot setup is a dedicated first page: no calculation-stage icons until the plot is saved. */
+#projectDetailOverview.project-setup-mode>.project-detail-toolbar,#projectDetailOverview.project-setup-mode>.project-detail-metrics,#projectDetailOverview.project-setup-mode>.project-detail-section,#projectDetailOverview.project-setup-mode>.project-detail-bottom,#projectDetailOverview.project-setup-mode>.project-3d-open{display:none!important}
+#projectDetailOverview.project-setup-mode>.project-detail-title{display:block!important}
+.project-workflow-mode>.project-grid-setup{display:none!important}
+
 .project-setup-mode>.project-workflow{display:none!important}
 .project-setup-mode>.project-grid-setup{display:block!important}
 .project-workflow-mode>.project-workflow{display:block!important}
