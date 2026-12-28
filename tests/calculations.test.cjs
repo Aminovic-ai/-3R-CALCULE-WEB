@@ -194,12 +194,12 @@ assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must ag
 assert.ok(app.includes('total.concreteM3+=savedConcreteVolume(item)'),'foundation summary must sum concrete volume');
 assert.ok(app.includes('total.weightKg+=Number(s.weightKg||0)'),'foundation summary must sum reinforcement mass');
 assert.ok(app.includes('total.costDA+=Number(s.costDA??item.cost?.total??0)'),'foundation summary must sum saved costs');
-assert.ok(app.includes('foundationProjectSummaryText(p)'),'foundation summary must be displayed in project card');
+assert.ok(app.includes('foundationProjectSummaryText(p)'),'foundation summary must remain available inside the opened project dossier');
 assert.ok(css.includes('.foundation-summary{'),'foundation summary must have a distinct compact panel');
 
 assert.ok(app.includes("localStorage.getItem('3r-prices')")&&app.includes("localStorage.setItem('3r-prices'"),'unit prices must persist locally between tools and sessions');
 assert.ok(app.includes("prices:priceBook")&&app.includes("version:2"),'version 2 backups must include the saved unit price book');
-assert.ok(app.includes("function printProjectReport(p)")&&app.includes("data-report="),'each project must offer a printable structured report');
+assert.ok(app.includes("function printProjectReport(p)")&&app.includes("data-project-report")&&app.includes("data-project-report]"),'each opened project must offer a printable structured report');
 assert.ok(app.includes('const concreteByTool=Object.values(items.reduce(')&&app.includes("Détail du béton par étape et élément")&&app.includes("تفصيل الخرسانة حسب المرحلة والعنصر")&&app.includes("x.stage||x.details?.elementStage||x.details?.foundationType||x.tool")&&app.includes("fmt(x.volume)+' m³</td>"),'printable project report must break concrete quantities down by structural element in Arabic and French');
 assert.ok(app.includes("result:tool==='foundations'?fmt(o.extra2)+' m³'"),'saved foundation result must use concrete volume as its primary result');
 assert.ok(app.includes("const installedX=vals.length-vals.coverDeductionCm/100")&&app.includes("installedY>12+1e-9"),'foundation inputs must validate long-axis lap rules before calculating');
@@ -212,7 +212,7 @@ assert.ok(app.includes("if(confirm(t('deleteConfirm')))"),'deleting a project mu
 assert.ok(app.includes('function projectLedgerMarkup(p,projectIndex)')&&app.includes("data-del-item=\"'+projectIndex+':'+i+'\""),'projects must expose an individual saved-calculation ledger');
 assert.ok(app.includes('function deleteSavedItem(projectIndex,itemIndex)')&&app.includes('stockBefore:allocations?stockBefore:null'),'individual rebar calculation deletion must restore its recorded pre-allocation stock snapshot');
 assert.ok(app.includes('laterRebarExists')&&app.includes('stockHistoryRequired'),'deleting a rebar calculation must be blocked when later allocations or missing stock history make rollback unsafe');
-assert.ok(app.includes("data-rename=\"'+i+'\"")&&app.includes("const name=prompt(t('nameProject'),p.name)"),'project names must be editable');
+assert.ok(app.includes("data-project-rename")&&app.includes("const name=prompt(t('nameProject'),project.name)"),'project names must remain editable inside the project dossier');
 assert.ok(app.includes('const grouped=Object.values(items.reduce(')&&app.includes('groupedRows'),'project report must group costs and incomplete pricing by work item');
 assert.ok(app.includes("function syncColumnMainBarLength()")&&app.includes("height+1.2"),'column main vertical bar length must automatically equal concrete height plus 1.20m');
 assert.ok(app.includes("طول القضيب الطولي المحسوب (ارتفاع الخرسانة + 120 سم)")&&app.includes("ارتفاع العمود الخرساني (م)")&&app.includes("عرض العمود الخرساني (م)")&&app.includes("طول العمود الخرساني (م)"),'column form must clearly label concrete dimensions and the derived vertical bar length');
@@ -264,7 +264,7 @@ assert.ok(sw.includes('3r-calcule-pwa-v200'), 'offline cache version must match 
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
 assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
-assert.ok(app.includes("data-purchase-list=")&&app.includes("root.querySelectorAll('[data-purchase-list]')"), 'each project must expose a wired printable purchase-list action');
+assert.ok(app.includes("data-project-purchase-list")&&app.includes("root.querySelector('[data-project-purchase-list]')"), 'each opened project must expose a wired printable purchase-list action');
 assert.ok(app.includes('function printProjectPurchaseList(p)')&&app.includes('window.print()'), 'purchase list must support printing and PDF export');
 assert.ok(app.includes("isBeam?beamCadreTableHtml(rows,Number(vals.count||1),out):columnSummaryTableHtml(summary)"), 'beam print report must use the same print flow and include the four beam takeoff tables');
 assert.ok(app.includes("tool==='beam'?beamCadreTableHtml(vals.reinforcementRows||[],Number(vals.count||1),out):'';"), 'beam result table must use the beam count directly and include the material summary');
