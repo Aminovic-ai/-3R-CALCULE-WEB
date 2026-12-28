@@ -208,7 +208,7 @@ assert.throws(()=>C.foundationGridTakeoff(13,1,1,{diameterX:12,diameterY:10,spac
 assert.throws(()=>C.foundationGridTakeoff(2,13,1,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20,allowLap:true,lapLengthCm:60}), 'transverse bars cannot silently use the longitudinal strip lap');
 assert.throws(()=>C.foundationGridTakeoff(2,1.8,10001,{diameterX:12,diameterY:10,spacingXcm:15,spacingYcm:20}), 'foundation quantity must remain bounded');
 assert.ok(app.includes("['foundations','concrete','slab','stair'].includes(record.tool)&&o.label==='volume'"),'foundation, concrete, slab and stair volumes must be included while excavation is excluded from project concrete totals');
-assert.ok(app.includes("if(confirm(t('deleteConfirm')))"),'deleting a project must require explicit confirmation in the UI');
+assert.ok(app.includes("if(!confirm(message))return;")&&app.includes("data-project-delete"),'deleting a project from its dossier must require explicit confirmation in the UI');
 assert.ok(app.includes('function projectLedgerMarkup(p,projectIndex)')&&app.includes("data-del-item=\"'+projectIndex+':'+i+'\""),'projects must expose an individual saved-calculation ledger');
 assert.ok(app.includes('function deleteSavedItem(projectIndex,itemIndex)')&&app.includes('stockBefore:allocations?stockBefore:null'),'individual rebar calculation deletion must restore its recorded pre-allocation stock snapshot');
 assert.ok(app.includes('laterRebarExists')&&app.includes('stockHistoryRequired'),'deleting a rebar calculation must be blocked when later allocations or missing stock history make rollback unsafe');
