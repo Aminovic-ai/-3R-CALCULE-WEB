@@ -634,8 +634,11 @@ function projectGridLinkedShapes(p,items,colors){
   if(cx<x-e||cx>x+L+e||cy<y-e||cy>y+W+e)return null;
   return{x,y};
  };
- const sideNodes=[...ys.map((y,j)=>({x:xs[0],y,j,side:'L'})),...ys.map((y,j)=>({x:xs[xs.length-1],y,j,side:'R'}))];
- const centralNodes=xs.slice(1,-1).flatMap((x,k)=>ys.map((y,j)=>({x,y,i:k+1,j})));
+ const legacySideNodes=[...ys.map((y,j)=>({x:xs[0],y,j,i:0,side:'L'})),...ys.map((y,j)=>({x:xs[xs.length-1],y,j,i:xs.length-1,side:'R'}))];
+ const perimeterNodes=nodes.filter(n=>n.i===0||n.i===xs.length-1||n.j===0||n.j===ys.length-1).map(n=>({...n,side:n.i===0?'L':n.i===xs.length-1?'R':n.j===0?'B':'F'}));
+ const fullPerimeter=sideGroup.reduce((n,x)=>n+countOf(x),0)===perimeterNodes.length;
+ const sideNodes=fullPerimeter?perimeterNodes:legacySideNodes;
+ const centralNodes=fullPerimeter?xs.slice(1,-1).flatMap((x,k)=>ys.slice(1,-1).map((y,j)=>({x,y,i:k+1,j:j+1}))):xs.slice(1,-1).flatMap((x,k)=>ys.map((y,j)=>({x,y,i:k+1,j})));
  let sideLinked=sideGroup.length>0&&sideGroup.reduce((n,x)=>n+countOf(x),0)===sideNodes.length;
  let centralLinked=centralGroup.length>0&&centralGroup.reduce((n,x)=>n+countOf(x),0)===centralNodes.length;
  if(sideLinked){
@@ -667,10 +670,14 @@ function projectGridLinkedShapes(p,items,colors){
   result.push(neck);neckShapes.push(neck);
  }
  const redress=roleItems('redressBeam'),redressCount=redress.reduce((n,x)=>n+countOf(x),0);
- if(sideLinked&&centralLinked&&redress.length&&redressCount===2*ys.length){
+ if(sideLinked&&centralLinked&&redress.length){
   const sides=result.filter(s=>s.item.gridKind==='foundation'&&s.side),centrals=result.filter(s=>s.item.gridKind==='foundation'&&s.centralIndex!==undefined),pairs=[];
-  for(const side of sides){const target=side.side==='L'?1:xs.length-2,central=centrals.find(s=>s.centralIndex===target&&s.axisIndex===side.axisIndex);if(central)pairs.push({side,central});}
-  if(pairs.length===2*ys.length){let cursor=0;for(const item of redress){const d=item.details||{},bw=Number(d.width),bh=Number(d.height);if(!(bw>0&&bh>0&&(Hc<=0||bh<=Hc)))continue;for(let q=0;q<countOf(item);q++){const pair=pairs[cursor++];if(!pair)break;const {side,central}=pair,x0=Math.min(side.columnX,central.columnX)-Lc/2,x1=Math.max(side.columnX,central.columnX)+Lc/2;if(x1<=x0)continue;const y=side.columnY-bw/2,sideNeck=neckShapes.find(n=>Math.abs(n.columnX-side.columnX)<1e-6&&Math.abs(n.columnY-side.columnY)<1e-6),centralNeck=neckShapes.find(n=>Math.abs(n.columnX-central.columnX)<1e-6&&Math.abs(n.columnY-central.columnY)<1e-6),z=sideNeck&&centralNeck?Math.max(sideNeck.z+sideNeck.H,centralNeck.z+centralNeck.H):side.z+side.H;result.push({item:{...item,gridGenerated:true,gridKind:'redress',gridLabel:side.item.gridLabel+' ↔ '+central.item.gridLabel},sourceItem:item,index:items.indexOf(item),x:x0,y,z,L:x1-x0,W:bw,H:bh,color:colors.beam});}linkedItems.add(item);}}
+  for(const side of sides){
+   if(side.side==='L'||side.side==='R'){const target=side.side==='L'?1:xs.length-2,central=centrals.find(s=>s.centralIndex===target&&s.axisIndex===side.axisIndex);if(central)pairs.push({side,central,axis:'x'});}
+   else if(fullPerimeter&&(side.side==='B'||side.side==='F')){const target=side.side==='B'?1:ys.length-2,central=centrals.find(s=>s.centralIndex===side.i&&s.axisIndex===target);if(central)pairs.push({side,central,axis:'y'});}
+  }
+  const expected=fullPerimeter?2*ys.length+2*xs.length:2*ys.length;
+  if(pairs.length===expected&&redressCount===expected){let cursor=0;for(const item of redress){const d=item.details||{},bw=Number(d.width),bh=Number(d.height);if(!(bw>0&&bh>0&&(Hc<=0||bh<=Hc)))continue;for(let q=0;q<countOf(item);q++){const pair=pairs[cursor++];if(!pair)break;const {side,central,axis}=pair;const x0=axis==='x'?Math.min(side.columnX,central.columnX)-Lc/2:side.columnX-bw/2,x1=axis==='x'?Math.max(side.columnX,central.columnX)+Lc/2:x0+bw,y0=axis==='x'?side.columnY-bw/2:Math.min(side.columnY,central.columnY)-Wc/2,y1=axis==='x'?y0+bw:Math.max(side.columnY,central.columnY)+Wc/2;if(x1<=x0||y1<=y0)continue;const sideNeck=neckShapes.find(n=>Math.abs(n.columnX-side.columnX)<1e-6&&Math.abs(n.columnY-side.columnY)<1e-6),centralNeck=neckShapes.find(n=>Math.abs(n.columnX-central.columnX)<1e-6&&Math.abs(n.columnY-central.columnY)<1e-6),z=sideNeck&&centralNeck?Math.max(sideNeck.z+sideNeck.H,centralNeck.z+centralNeck.H):side.z+side.H;result.push({item:{...item,gridGenerated:true,gridKind:'redress',gridLabel:side.item.gridLabel+' ↔ '+central.item.gridLabel},sourceItem:item,index:items.indexOf(item),x:x0,y:y0,z,L:x1-x0,W:y1-y0,H:bh,color:colors.beam});}linkedItems.add(item);}}
  }
  const rearStrip=roleItems('rearStrip');for(const item of rearStrip){const d=item.details||{},axis=d.foundationAxis||'x',L=axis==='y'?Number(d.width):Number(d.length)||geometry.xOuter,W=axis==='y'?Number(d.length):Number(d.width),H=Number(d.height),px=Number(item.position?.x||0),py=Number(item.position?.y||0);if(!(L>0&&W>0&&H>0))continue;result.push({item:{...item,gridGenerated:true,gridKind:'strip',gridLabel:axis==='y'?'Semelle filante · axe Y':'Semelle filante · axe X'},sourceItem:item,index:items.indexOf(item),x:px,y:py,z:Number(item.position?.z||-H),L,W,H,color:colors.foundations});linkedItems.add(item);}
  const rearVoiles=roleItems('rearVoile');for(const item of rearVoiles){const d=item.details||{},L=Number(d.length)||siteX,W=Number(d.width),H=Number(d.height);if(!(L>0&&W>0&&H>0&&L<=siteX+1e-7&&W<=siteY+1e-7))continue;result.push({item:{...item,gridGenerated:true,gridKind:'voile',gridLabel:'Voile arrière · côté −Y'},sourceItem:item,index:items.indexOf(item),x:0,y:0,z:Number(item.position?.z||0),L,W,H,color:colors.voile});linkedItems.add(item);}
