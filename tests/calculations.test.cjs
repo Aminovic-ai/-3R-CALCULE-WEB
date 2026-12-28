@@ -590,6 +590,17 @@ assert.equal(perimeterBeams.length,16,'redressement must link each edge node inw
 assert.ok(perimeterFootings.every(s=>s.x>=-1e-7&&s.y>=-1e-7&&s.x+s.L<=10+1e-7&&s.y+s.W<=15+1e-7),'default full-perimeter footings must stay inside the property when no overhang is allowed');
 assert.ok(perimeterBeams.every(s=>s.L>0&&s.W>0),'each perimeter redressement beam must have a positive X/Y footprint');
 
+const unequalNeckPerimeterItems=[
+ {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:12,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.7}},
+ {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:4,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.9}},
+ {tool:'beam',position:{modelRole:'redressBeam'},details:{count:16,width:0.3,height:0.5}}
+];
+const unequalNeckPerimeter=projectGridLinkedShapes({grid:structuralGrid,site:{width:10,length:15}},unequalNeckPerimeterItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
+const unequalNeckRedress=unequalNeckPerimeter.shapes.filter(s=>s.item.gridKind==='redress');
+assert.equal(unequalNeckRedress.length,8,'redressement beams between unequal-height footing necks must be omitted, while the eight level corner-to-edge links remain');
+assert.ok(unequalNeckRedress.every(s=>s.connectedFootingLabels?.length===2&&s.gridStart&&s.gridEnd),'each remaining redressement beam must retain its two actual footing connection points');
+
+
 assert.ok(perimeterFootings.every(s=>Number.isInteger(s.i)&&Number.isInteger(s.j)),'every generated perimeter footing must retain both original grid indices');
 const cornerFootings=perimeterFootings.filter(s=>(s.side==='L'||s.side==='R')&&(s.axisIndex===0||s.axisIndex===3));
 assert.equal(cornerFootings.length,4,'each of the four plot corners must be represented exactly once');
