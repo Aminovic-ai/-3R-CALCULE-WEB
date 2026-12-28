@@ -471,13 +471,13 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
  // Grid-linked structural model regression tests.
 assert.ok(app.includes('function projectGridLinkedShapes(p,items,colors)'), 'project grid must generate connected structural geometry');
 assert.ok(app.includes('const siteX=Number(p.site?.width)||geometry.xOuter,siteY=Number(p.site?.length)||geometry.yOuter'), 'footing placement must use the actual plot width and length');
-assert.ok(app.includes('const footingAt=(cx,cy,L,W)=>')&&app.includes('if(x<0)x=0;else if(x+L>siteX)x=siteX-L;')&&app.includes('if(y<0)y=0;else if(y+W>siteY)y=siteY-W;'), 'footings must shift inward independently on all four property edges and at corners');
+assert.ok(app.includes('const footingAt=(cx,cy,L,W,requiredX=Lc,requiredY=Wc)=>')&&app.includes('if(x<0)x=0;else if(x+L>siteX)x=siteX-L;')&&app.includes('if(y<0)y=0;else if(y+W>siteY)y=siteY-W;'), 'footings must shift inward independently on all four property edges and at corners');
 assert.ok(app.includes('if(cx-requiredX/2 < -e||cx+requiredX/2 > siteX+e||cy-requiredY/2 < -e||cy+requiredY/2 > siteY+e)'), 'column and foundation neck sections must also fit within property boundaries');
 assert.ok(app.includes("axis==='y'?Number(d.width):Number(d.length)")&&app.includes("axis==='y'?Number(d.length):Number(d.width)"), 'continuous footing geometry must respect the selected X or Y direction');
 assert.ok(app.includes("x:0,y:0,z:Number(item.position?.z||-H)")&&app.includes("gridLabel:'Voile arrière · côté −Y'"), 'rear continuous footing and rear wall must be placed at the negative Y boundary');
 assert.ok(app.includes('الواجهة الأمامية ثابتة جهة +Y')&&app.includes("facadeDirection:'y-max'"), 'the project setup must display a fixed positive Y frontage');
 assert.ok(app.includes('columnX:n.x,columnY:n.y'), 'eccentric footing movement must never move its column away from its saved grid axis');
-assert.ok(app.includes('const n=nodes[k++],rect=footingAt(n.x,n.y,L,W)')&&app.includes('allFit){result.push(...pending)'), 'ordinary isolated footing groups must also be kept fully inside the plot');
+assert.ok(app.includes('const n=nodes[k++],rect=footingAt(n.x,n.y,L,W,Math.max(Lc,Number(d.foundationColumnEnabled===true?d.foundationColumnLength:0)||0),Math.max(Wc,Number(d.foundationColumnEnabled===true?d.foundationColumnWidth:0)||0))')&&app.includes('allFit){result.push(...pending)'), 'ordinary isolated footing groups must also be kept fully inside the plot');
 assert.ok(app.includes('Number.isFinite(footing.columnX)?footing.columnX:footing.x+footing.L/2'), 'foundation necks must remain centered on the original column axis after footing shift');
 assert.ok(app.includes("p.facadeDirection='y-max'")&&app.includes("facadeDirection:'y-max'"), 'front facade must always be the positive Y boundary');
 
