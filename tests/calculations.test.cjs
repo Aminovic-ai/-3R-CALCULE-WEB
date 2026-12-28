@@ -178,8 +178,8 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v203'),'offline cache must be bumped for the latest installed-app report and concrete updates');
-assert.ok(page.includes('style.css?v=203'),'the installed app must request the versioned premium theme stylesheet');
+assert.ok(sw.includes('3r-calcule-pwa-v205'),'offline cache must be bumped for the latest installed-app report and concrete updates');
+assert.ok(page.includes('style.css?v=205'),'the installed app must request the versioned premium theme stylesheet');
 assert.ok(css.includes('--lux-gold:#b18a43')&&css.includes('Enforce the charcoal + champagne-gold identity'),'the charcoal and gold theme must be enforced after all legacy styles');
 
 assert.ok(app.includes("const stageIcons={setup:")&&app.includes('class="project-step-icon"'),'every project workflow stage must display a dedicated icon');
@@ -187,6 +187,8 @@ assert.ok(app.includes('data-project-step=')&&app.includes('aria-current=')&&app
 assert.ok(app.includes("const ready={setup:true,foundation:complete.setup,groundBeams:complete.foundation,columns:complete.groundBeams,stair:complete.columns,roof:complete.stair}"),'project calculations must still respect construction prerequisites');
 assert.ok(css.includes('.project-step-icon svg')&&css.includes('.project-stage-lock'),'project stage icons and prerequisite messages must be styled');
 
+assert.ok(app.includes('data-project-page-back')&&app.includes('data-project-lang')&&app.includes('function toggleLanguage()')&&app.includes('data-project-lang-3d'),'project pages must provide back navigation and Arabic/French switching, including the 3D page');
+assert.ok(app.includes("dataset.projectPage=activeProjectView")&&css.includes('.project-workflow-mode>.project-grid-setup{display:none!important}')&&css.includes('.project-setup-mode>.project-workflow{display:none!important}'),'project stages and axis setup must render as separate pages');
 assert.ok(app.includes('data-project-delete=')&&app.includes("Number(root.querySelector('[data-project-delete]').dataset.projectDelete)")&&app.includes('const removed=projects.splice(target,1)[0]'),'project details must offer deletion of the selected project only');
 assert.ok(app.includes('لا يمكن التراجع عن هذا الحذف')&&app.includes('if(!save()){projects.splice(target,0,removed);return;}'),'project deletion must require explicit confirmation and restore data if saving fails');
 assert.ok(app.includes("showProjectList();renderProjects();")&&css.includes('.project-delete-button'),'successful deletion must return to the refreshed project list and show a styled delete control');
