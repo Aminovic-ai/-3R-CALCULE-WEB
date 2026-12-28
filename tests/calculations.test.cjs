@@ -139,7 +139,8 @@ assert.ok(costFn.includes('if(!Number.isFinite(quantity)||quantity<=0)continue')
 assert.ok(costFn.includes("unit:'bars'"),'reinforcement must be costed by commercial bars');
 assert.ok(costFn.includes("kind==='foundations'&&d[0]==='concrete'?(out.extra2Label==='concreteVolume'?out.extra2:out.main):out[d[2]]"),'foundation concrete cost must use total concrete volume, not waste volume alone');
 assert.ok(app.includes("price-bar-'+p.diameter"),'reinforcement prices must be separated by diameter');
-assert.ok(app.includes("t('projectCost')"),'saved projects must display total cost');
+const projectListFn=app.slice(app.indexOf('function renderProjects()'),app.indexOf('\nfunction esc(s)'));
+assert.ok(projectListFn.includes('project-name-card')&&!projectListFn.includes("t('projectCost')")&&!projectListFn.includes('projectMaterialsMarkup'),'the home project list must show project names only, without calculation summaries');
 assert.ok(app.includes('const costLines=(x.cost?.lines||[]).map(v=>'),'in-app project dossier must show cost line breakdown');
 assert.ok(app.includes('function renderProjectDetail(index)'),'projects must open a dedicated full-detail dossier');
 assert.ok(app.includes('projectMaterialsMarkup(p,index)')&&app.includes('projectBudgetMarkup(p,index)'),'project dossier must include material needs and budget details');
