@@ -576,7 +576,7 @@ assert.equal(wideLinked.shapes.filter(s=>s.item.gridKind==='redress').length,8,'
 // Foundation-neck regression: dimensions are read from saved foundation calculation details, not defaults.
 const neckItems=[
  {tool:'foundations',stage:'footingStage',position:{modelRole:'sideEccentric'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
- {tool:'foundations',stage:'footingStage',position:{modelRole:'centralFooting'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.4,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
+ {tool:'foundations',stage:'footingStage',position:{modelRole:'centralFooting'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
  {tool:'beam',stage:'groundBeamStage',details:{count:8,length:3.23,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
  {tool:'beam',stage:'groundBeamStage',details:{count:4,length:3.24,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
  {tool:'beam',stage:'groundBeamStage',details:{count:12,length:4.9,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
