@@ -1374,3 +1374,5 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .project-setup-mode>.project-workflow{display:none!important}
 .project-setup-mode>.project-grid-setup{display:block!important}
 .project-workflow-mode>.project-workflow{display:block!important}
+
+.project-setup-mode>.foundation-summary{display:none!important}
