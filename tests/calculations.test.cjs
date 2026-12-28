@@ -761,7 +761,7 @@ assert.ok(app.includes("const values=inCalculator?[...document.querySelectorAll(
 
 assert.ok(app.includes('data-project-3d-open>▦')&&app.includes('فتح الرسم 2D و3D'),'workflow pages must expose a clear 2D/3D drawing button');
 assert.ok(app.includes('function projectDrawing2DHtml(p)')&&app.includes('projectDrawing2DHtml(p)+projectModel3DHtml(p)'),'the drawing page must display both the 2D plan and 3D model');
-assert.ok(app.includes('const minX=Math.min(0,...drawItems.map(v=>v.x))')&&app.includes('const maxY=Math.max(siteW,yOuter,...drawItems.map(v=>v.y+v.W))'), '2D plan viewport must expand to include plot boundaries and all out-of-bound elements');
+assert.ok(app.includes('const minX=Math.min(0,...drawItems.map(v=>v.x))')&&app.includes('maxY=Math.max(siteW,yOuter,...drawItems.map(v=>v.y+v.W))'), '2D plan viewport must expand to include plot boundaries and all out-of-bound elements');
 assert.ok(app.includes('const positional=(p.items||[]).filter')&&app.includes('يوجد \'+unplaced+\' عنصر محفوظ لم يُحدَّد موقعه'), '2D plan must draw saved elements with coordinates and warn about unplaced calculations instead of guessing');
 assert.ok(app.includes("root.querySelectorAll('[data-project-3d-open]').forEach"),'the drawing button in the workflow must open the drawing page');
 
