@@ -572,6 +572,23 @@ const wideLinked=projectGridLinkedShapes({grid:wideGrid},wideItems,{column:'#1',
 assert.equal(wideLinked.shapes.filter(s=>s.item.gridKind==='foundation'&&s.side).length,8,'side footings must still map to both exterior grid lines');
 assert.equal(wideLinked.shapes.filter(s=>s.item.gridKind==='foundation'&&s.centralIndex!==undefined).length,12,'all internal footings must map when the grid has three internal X-axis lines');
 assert.equal(wideLinked.shapes.filter(s=>s.item.gridKind==='redress').length,8,'redressement beams must still connect each exterior footing to its nearest internal footing on a wider grid');
+ 
+// Full-perimeter mode: 4x4 column grid => 12 edge/corner footings, 4 internal footings,
+// and 16 independent inward redressement links (two links at each corner).
+const perimeterItems=[
+ {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:12,length:1.8,width:1.8,height:0.5}},
+ {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:4,length:1.8,width:1.8,height:0.5}},
+ {tool:'beam',position:{modelRole:'redressBeam'},details:{count:16,width:0.3,height:0.5}}
+];
+const perimeterLinked=projectGridLinkedShapes({grid:structuralGrid,site:{width:10,length:15}},perimeterItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
+const perimeterFootings=perimeterLinked.shapes.filter(s=>s.item.gridKind==='foundation');
+const perimeterBeams=perimeterLinked.shapes.filter(s=>s.item.gridKind==='redress');
+assert.equal(perimeterFootings.filter(s=>s.side).length,12,'all four plot edges including corners must receive their perimeter footing');
+assert.equal(perimeterFootings.filter(s=>s.centralIndex!==undefined).length,4,'only fully internal grid nodes are central footings in full-perimeter mode');
+assert.equal(perimeterBeams.length,16,'redressement must link each edge node inward, including both directions at each corner');
+assert.ok(perimeterFootings.every(s=>s.x>=-1e-7&&s.y>=-1e-7&&s.x+s.L<=10+1e-7&&s.y+s.W<=15+1e-7),'default full-perimeter footings must stay inside the property when no overhang is allowed');
+assert.ok(perimeterBeams.every(s=>s.L>0&&s.W>0),'each perimeter redressement beam must have a positive X/Y footprint');
+
 
 // Foundation-neck regression: dimensions are read from saved foundation calculation details, not defaults.
 const neckItems=[
