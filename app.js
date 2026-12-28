@@ -688,7 +688,32 @@ function projectGridLinkedShapes(p,items,colors){
    }
   }
   const expected=fullPerimeter?2*ys.length+2*xs.length:2*ys.length;
-  if(pairs.length===expected&&redressCount===expected){let cursor=0;for(const item of redress){const d=item.details||{},bw=Number(d.width),bh=Number(d.height);if(!(bw>0&&bh>0&&(Hc<=0||bh<=Hc)))continue;for(let q=0;q<countOf(item);q++){const pair=pairs[cursor++];if(!pair)break;const {side,central,axis}=pair;const x0=axis==='x'?Math.min(side.columnX,central.columnX)-Lc/2:side.columnX-bw/2,x1=axis==='x'?Math.max(side.columnX,central.columnX)+Lc/2:x0+bw,y0=axis==='x'?side.columnY-bw/2:Math.min(side.columnY,central.columnY)-Wc/2,y1=axis==='x'?y0+bw:Math.max(side.columnY,central.columnY)+Wc/2;if(x1<=x0||y1<=y0)continue;const sideNeck=neckShapes.find(n=>Math.abs(n.columnX-side.columnX)<1e-6&&Math.abs(n.columnY-side.columnY)<1e-6),centralNeck=neckShapes.find(n=>Math.abs(n.columnX-central.columnX)<1e-6&&Math.abs(n.columnY-central.columnY)<1e-6),z=sideNeck&&centralNeck?Math.max(sideNeck.z+sideNeck.H,centralNeck.z+centralNeck.H):side.z+side.H;result.push({item:{...item,gridGenerated:true,gridKind:'redress',gridLabel:side.item.gridLabel+' ↔ '+central.item.gridLabel},sourceItem:item,index:items.indexOf(item),x:x0,y:y0,z,L:x1-x0,W:y1-y0,H:bh,color:colors.beam});}linkedItems.add(item);}}
+  if(pairs.length===expected&&redressCount===expected){
+  let cursor=0;
+  for(const item of redress){
+   const d=item.details||{},bw=Number(d.width),bh=Number(d.height);
+   if(!(bw>0&&bh>0&&(Hc<=0||bh<=Hc)))continue;
+   for(let q=0;q<countOf(item);q++){
+    const pair=pairs[cursor++];if(!pair)break;
+    const {side,central,axis}=pair;
+    const x0=axis==='x'?Math.min(side.columnX,central.columnX)-Lc/2:side.columnX-bw/2;
+    const x1=axis==='x'?Math.max(side.columnX,central.columnX)+Lc/2:x0+bw;
+    const y0=axis==='x'?side.columnY-bw/2:Math.min(side.columnY,central.columnY)-Wc/2;
+    const y1=axis==='x'?y0+bw:Math.max(side.columnY,central.columnY)+Wc/2;
+    if(x1<=x0||y1<=y0)continue;
+    const sideNeck=neckShapes.find(n=>Math.abs(n.columnX-side.columnX)<1e-6&&Math.abs(n.columnY-side.columnY)<1e-6);
+    const centralNeck=neckShapes.find(n=>Math.abs(n.columnX-central.columnX)<1e-6&&Math.abs(n.columnY-central.columnY)<1e-6);
+    // If neck data exists at either end, require complete and level support at both ends.
+    // Never place a redressement beam at the higher neck top by assumption.
+    if(Boolean(sideNeck)!==Boolean(centralNeck))continue;
+    if(sideNeck&&Math.abs((sideNeck.z+sideNeck.H)-(centralNeck.z+centralNeck.H))>1e-6)continue;
+    const z=sideNeck?sideNeck.z+sideNeck.H:side.z+side.H;
+    const start={x:side.columnX,y:side.columnY},end={x:central.columnX,y:central.columnY};
+    result.push({item:{...item,gridGenerated:true,gridKind:'redress',gridLabel:side.item.gridLabel+' ↔ '+central.item.gridLabel},sourceItem:item,index:items.indexOf(item),x:x0,y:y0,z,L:x1-x0,W:y1-y0,H:bh,color:colors.beam,gridStart:start,gridEnd:end,connectedFootingLabels:[side.item.gridLabel,central.item.gridLabel]});
+   }
+   linkedItems.add(item);
+  }
+ }
  }
  const rearStrip=roleItems('rearStrip');for(const item of rearStrip){const d=item.details||{},axis=d.foundationAxis||'x',L=axis==='y'?Number(d.width):Number(d.length)||geometry.xOuter,W=axis==='y'?Number(d.length):Number(d.width),H=Number(d.height),px=Number(item.position?.x||0),py=Number(item.position?.y||0);if(!(L>0&&W>0&&H>0))continue;result.push({item:{...item,gridGenerated:true,gridKind:'strip',gridLabel:axis==='y'?'Semelle filante · axe Y':'Semelle filante · axe X'},sourceItem:item,index:items.indexOf(item),x:px,y:py,z:Number(item.position?.z||-H),L,W,H,color:colors.foundations});linkedItems.add(item);}
  const rearVoiles=roleItems('rearVoile');for(const item of rearVoiles){const d=item.details||{},L=Number(d.length)||siteX,W=Number(d.width),H=Number(d.height);if(!(L>0&&W>0&&H>0&&L<=siteX+1e-7&&W<=siteY+1e-7))continue;result.push({item:{...item,gridGenerated:true,gridKind:'voile',gridLabel:'Voile arrière · côté −Y'},sourceItem:item,index:items.indexOf(item),x:0,y:0,z:Number(item.position?.z||0),L,W,H,color:colors.voile});linkedItems.add(item);}
