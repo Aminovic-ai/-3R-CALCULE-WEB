@@ -911,7 +911,7 @@ function renderProjects(){
   card.addEventListener('pointerup',cancelHold);
   card.addEventListener('pointerleave',cancelHold);
   card.addEventListener('pointercancel',cancelHold);
-  card.addEventListener('contextmenu',event=>{event.preventDefault();cancelHold();longPressed=true;deleteProject(Number(card.dataset.projectOpen));});
+  card.addEventListener('contextmenu',event=>{event.preventDefault();cancelHold();if(longPressed)return;longPressed=true;deleteProject(Number(card.dataset.projectOpen));});
   card.addEventListener('click',event=>{
    if(longPressed){event.preventDefault();event.stopPropagation();longPressed=false;return;}
    showProjectDetail(Number(card.dataset.projectOpen));
