@@ -883,4 +883,4 @@ const projectModelAxisCompass=new Function(compassSource+'; return projectModelA
 const compass45=projectModelAxisCompass(45,100,100,30);
 assert.ok(compass45.includes('class="model-axis-compass"')&&compass45.includes('>+X</text>')&&compass45.includes('>+Y</text>')&&compass45.includes('>+Z</text>'),'3D compass must label all positive axes');
 assert.ok(compass45.includes('x2="100" y2="130"')&&compass45.includes('x2="70" y2="100"'),'at 45 degrees the compass must project +X downward and +Y left, matching the 3D camera transform');
-assert.ok(app.includes('const axisCompass=projectModelAxisCompass(projectModelAngle,width-64,height-58,30)')&&app.includes('+faces+eccentricMarkers+axisCompass</svg>'),'the live 3D model must display the compass and update it with model rotation');
+assert.ok(app.includes('const axisCompass=projectModelAxisCompass(projectModelAngle,width-64,height-58,30)')&&app.includes("+faces+eccentricMarkers+axisCompass+'</svg>"),'the live 3D model must display the compass and update it with model rotation');
