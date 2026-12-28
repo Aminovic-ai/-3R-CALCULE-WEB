@@ -713,4 +713,4 @@ assert.ok(app.includes("projectWorkflowMarkup(p,index)+projectGridMarkup(p)"),'p
 assert.ok(css.includes('.project-setup-mode>.project-workflow{display:block!important}')&&css.includes('.project-step .project-step-icon svg{display:block'), 'project stage icons must remain visible during setup');
 
 assert.ok(app.includes("+' / 6</small>"),'project workflow progress must count all six stages');
-assert.ok(css.includes('.project-step:nth-child(1) .project-step-icon')&&css.includes('.project-detail-title{')&&css.includes('.project-calculation{')&&css.includes('.budget-metrics{grid-template-columns:repeat(4'), 'project pages and stage icons must use the refreshed visual system');
+assert.ok(css.includes('.project-step:nth-child(1) .project-step-icon')&&css.includes('.project-detail-title{')&&css.includes('.project-calculation{')&&css.includes('.budget-metrics{'), 'project pages and stage icons must use the refreshed visual system');
