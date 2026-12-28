@@ -665,7 +665,7 @@ function projectGridLinkedShapes(p,items,colors){
  for(const footing of footingShapes){
   const d=footing.sourceItem?.details||{};
   const neckL=Number(d.foundationColumnLength),neckW=Number(d.foundationColumnWidth),neckH=Number(d.foundationColumnHeight);
-  if(d.foundationColumnEnabled!==true||!(neckL>0&&neckW>0&&neckH>0))continue;
+  if(!(neckL>0&&neckW>0&&neckH>0))continue;
   const neck={item:{...footing.item,gridGenerated:true,gridKind:'foundationNeck',gridLabel:footing.item.gridLabel},sourceItem:footing.sourceItem,index:footing.index,x:footing.columnX-neckL/2,y:footing.columnY-neckW/2,z:footing.z+footing.H,L:neckL,W:neckW,H:neckH,color:colors.column,columnX:footing.columnX,columnY:footing.columnY};
   result.push(neck);neckShapes.push(neck);
  }
@@ -675,6 +675,14 @@ function projectGridLinkedShapes(p,items,colors){
   for(const side of sides){
    if(side.side==='L'||side.side==='R'){const target=side.side==='L'?1:xs.length-2,central=centrals.find(s=>s.centralIndex===target&&s.axisIndex===side.axisIndex);if(central)pairs.push({side,central,axis:'x'});}
    else if(fullPerimeter&&(side.side==='B'||side.side==='F')){const target=side.side==='B'?1:ys.length-2,central=centrals.find(s=>s.centralIndex===side.i&&s.axisIndex===target);if(central)pairs.push({side,central,axis:'y'});}
+  }
+  // Each corner also needs a perpendicular connection to its adjacent edge footing.
+  if(fullPerimeter){
+   for(const corner of sides.filter(s=>(s.side==='L'||s.side==='R')&&(s.axisIndex===0||s.axisIndex===ys.length-1))){
+    const nextIndex=corner.axisIndex===0?1:ys.length-2;
+    const adjacent=sides.find(s=>s.side===corner.side&&s.axisIndex===nextIndex);
+    if(adjacent)pairs.push({side:corner,central:adjacent,axis:'y'});
+   }
   }
   const expected=fullPerimeter?2*ys.length+2*xs.length:2*ys.length;
   if(pairs.length===expected&&redressCount===expected){let cursor=0;for(const item of redress){const d=item.details||{},bw=Number(d.width),bh=Number(d.height);if(!(bw>0&&bh>0&&(Hc<=0||bh<=Hc)))continue;for(let q=0;q<countOf(item);q++){const pair=pairs[cursor++];if(!pair)break;const {side,central,axis}=pair;const x0=axis==='x'?Math.min(side.columnX,central.columnX)-Lc/2:side.columnX-bw/2,x1=axis==='x'?Math.max(side.columnX,central.columnX)+Lc/2:x0+bw,y0=axis==='x'?side.columnY-bw/2:Math.min(side.columnY,central.columnY)-Wc/2,y1=axis==='x'?y0+bw:Math.max(side.columnY,central.columnY)+Wc/2;if(x1<=x0||y1<=y0)continue;const sideNeck=neckShapes.find(n=>Math.abs(n.columnX-side.columnX)<1e-6&&Math.abs(n.columnY-side.columnY)<1e-6),centralNeck=neckShapes.find(n=>Math.abs(n.columnX-central.columnX)<1e-6&&Math.abs(n.columnY-central.columnY)<1e-6),z=sideNeck&&centralNeck?Math.max(sideNeck.z+sideNeck.H,centralNeck.z+centralNeck.H):side.z+side.H;result.push({item:{...item,gridGenerated:true,gridKind:'redress',gridLabel:side.item.gridLabel+' ↔ '+central.item.gridLabel},sourceItem:item,index:items.indexOf(item),x:x0,y:y0,z,L:x1-x0,W:y1-y0,H:bh,color:colors.beam});}linkedItems.add(item);}}
@@ -687,7 +695,7 @@ function projectGridLinkedShapes(p,items,colors){
  const legacyFootings=result.filter(f=>f.item.gridKind==='foundation'&&legacy.includes(f.sourceItem));
  for(const footing of legacyFootings){
   const d=footing.sourceItem?.details||{},neckL=Number(d.foundationColumnLength),neckW=Number(d.foundationColumnWidth),neckH=Number(d.foundationColumnHeight);
-  if(d.foundationColumnEnabled!==true||!(neckL>0&&neckW>0&&neckH>0))continue;
+  if(!(neckL>0&&neckW>0&&neckH>0))continue;
   const cx=Number.isFinite(footing.columnX)?footing.columnX:footing.x+footing.L/2,cy=Number.isFinite(footing.columnY)?footing.columnY:footing.y+footing.W/2;
   result.push({item:{...footing.item,gridGenerated:true,gridKind:'foundationNeck',gridLabel:footing.item.gridLabel},sourceItem:footing.sourceItem,index:footing.index,x:cx-neckL/2,y:cy-neckW/2,z:footing.z+footing.H,L:neckL,W:neckW,H:neckH,color:colors.column,columnX:cx,columnY:cy});
  }
