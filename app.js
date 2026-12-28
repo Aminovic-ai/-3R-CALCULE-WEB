@@ -811,7 +811,7 @@ function openProjectCalculation(index,kind){
  const cfg=map[kind];if(!cfg)return;activeProjectView=cfg.view;p.workflowStage=cfg.view;save();tool=cfg.tool;editingTarget=null;
  document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));drawTool();
  if(cfg.elementStage&&$('#f-elementStage'))$('#f-elementStage').value=cfg.elementStage;if(cfg.foundationType&&$('#f-foundationType'))$('#f-foundationType').value=cfg.foundationType;if($('#modelRole'))$('#modelRole').value=cfg.modelRole||'';
- const nav=$('.workspace-nav');if(nav){let back=$('#backToProjectWorkflow');if(!back){back=document.createElement('button');back.type='button';back.id='backToProjectWorkflow';back.className='ghost';nav.appendChild(back);}back.textContent='← '+(lang==='ar'?'العودة إلى المشروع':'Retour au projet');back.onclick=()=>returnToProjectWorkflow(index);}
+ const nav=$('.workspace-nav');if(nav){let back=$('#backToProjectWorkflow');if(!back){back=document.createElement('button');back.type='button';back.id='backToProjectWorkflow';back.className='ghost';nav.appendChild(back);}back.textContent='← '+(lang==='ar'?'العودة إلى المشروع':'Retour au projet');back.onclick=()=>returnToProjectWorkflow(index);let language=nav.querySelector('[data-project-workspace-lang]');if(!language){language=document.createElement('button');language.type='button';language.className='ghost project-language-switch';language.dataset.projectWorkspaceLang='';nav.appendChild(language);language.onclick=toggleLanguage;}language.textContent=lang==='ar'?'Français':'العربية';}
  showCalculator(true);
 }
 function renderProjectDetail(index){
@@ -1195,7 +1195,7 @@ document.querySelectorAll('.tool-group-head').forEach(head=>head.addEventListene
 }));
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));drawTool();showCalculator();});
 $('#backToTools').onclick=showTools;
-function toggleLanguage(){lang=lang==='ar'?'fr':'ar';renderText();drawTool();renderProjects();renderPriceBook();const status=$('#priceBookStatus');if(status&&!status.hidden)status.textContent=t('pricesSaved');if(activeProjectIndex!==null)renderProjectDetail(activeProjectIndex);}
+function toggleLanguage(){lang=lang==='ar'?'fr':'ar';renderText();drawTool();renderProjects();renderPriceBook();const status=$('#priceBookStatus');if(status&&!status.hidden)status.textContent=t('pricesSaved');const workspaceLang=document.querySelector('[data-project-workspace-lang]');if(workspaceLang)workspaceLang.textContent=lang==='ar'?'Français':'العربية';const projectBack=$('#backToProjectWorkflow');if(projectBack)projectBack.textContent='← '+(lang==='ar'?'العودة إلى المشروع':'Retour au projet');if(activeProjectIndex!==null&&!document.body.classList.contains('calculator-mode'))renderProjectDetail(activeProjectIndex);}
 $('#lang').onclick=toggleLanguage;
 $('#addProject').onclick=createProject;$('#createAminDemo').onclick=createAminDemoProject;$('#createTest1014').onclick=createTest1014Project;$('#saveCalc').onclick=saveCalc;
 function exportBackup(){const payload={app:'3R-CALCULE',version:2,exportedAt:new Date().toISOString(),projects,prices:priceBook};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='3R-CALCULE-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
