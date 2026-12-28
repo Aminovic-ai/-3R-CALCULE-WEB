@@ -619,12 +619,14 @@ function projectGridLinkedShapes(p,items,colors){
  // Every footing is fitted to the real property rectangle. The column stays on its grid axis;
  // only the footing footprint is shifted inward, independently on X and Y (including corners).
  const siteX=Number(p.site?.width)||geometry.xOuter,siteY=Number(p.site?.length)||geometry.yOuter;
- const footingAt=(cx,cy,L,W)=>{
-  if(!(L>0&&W>0&&siteX>0&&siteY>0)||L>siteX+1e-7||W>siteY+1e-7)return null;
+ const footingAt=(cx,cy,L,W,requiredX=Lc,requiredY=Wc)=>{
+  const e=1e-7;
+  if(!(L>0&&W>0&&siteX>0&&siteY>0&&requiredX>0&&requiredY>0)||L>siteX+e||W>siteY+e)return null;
+  // The column/neck itself must also fit inside the plot; a footing cannot cure an axis placed too close to the boundary.
+  if(cx-requiredX/2 < -e||cx+requiredX/2 > siteX+e||cy-requiredY/2 < -e||cy+requiredY/2 > siteY+e)return null;
   let x=cx-L/2,y=cy-W/2;
   if(x<0)x=0;else if(x+L>siteX)x=siteX-L;
   if(y<0)y=0;else if(y+W>siteY)y=siteY-W;
-  const e=1e-7;
   if(cx<x-e||cx>x+L+e||cy<y-e||cy>y+W+e)return null;
   return{x,y};
  };
@@ -635,7 +637,7 @@ function projectGridLinkedShapes(p,items,colors){
  if(sideLinked){
   let k=0;const pending=[];
   for(const item of sideGroup){const d=item.details||{},L=Number(d.length),W=Number(d.width),H=Number(d.height);if(!(L>0&&W>0&&H>0)){sideLinked=false;break;}
-   for(let q=0;q<countOf(item);q++){const n=sideNodes[k++],rect=footingAt(n.x,n.y,L,W);if(!rect){sideLinked=false;break;}
+   for(let q=0;q<countOf(item);q++){const n=sideNodes[k++],rect=footingAt(n.x,n.y,L,W,Math.max(Lc,Number(d.foundationColumnEnabled===true?d.foundationColumnLength:0)||0),Math.max(Wc,Number(d.foundationColumnEnabled===true?d.foundationColumnWidth:0)||0));if(!rect){sideLinked=false;break;}
     pending.push({item:{...item,gridGenerated:true,gridKind:'foundation',gridLabel:gridAxisLabel(n.side==='L'?0:xs.length-1)+'-'+(n.j+1)+' · E'+n.side},sourceItem:item,index:items.indexOf(item),x:rect.x,y:rect.y,z:-H,L,W,H,color:colors.foundations,side:n.side,axisIndex:n.j,columnX:n.x,columnY:n.y});
    }if(!sideLinked)break;
   }
