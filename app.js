@@ -646,7 +646,7 @@ function projectGridLinkedShapes(p,items,colors){
  if(centralLinked){
   let k=0;const pending=[];
   for(const item of centralGroup){const d=item.details||{},L=Number(d.length),W=Number(d.width),H=Number(d.height);if(!(L>0&&W>0&&H>0)){centralLinked=false;break;}
-   for(let q=0;q<countOf(item);q++){const n=centralNodes[k++],rect=footingAt(n.x,n.y,L,W);if(!rect){centralLinked=false;break;}
+   for(let q=0;q<countOf(item);q++){const n=centralNodes[k++],rect=footingAt(n.x,n.y,L,W,Math.max(Lc,Number(d.foundationColumnEnabled===true?d.foundationColumnLength:0)||0),Math.max(Wc,Number(d.foundationColumnEnabled===true?d.foundationColumnWidth:0)||0));if(!rect){centralLinked=false;break;}
     pending.push({item:{...item,gridGenerated:true,gridKind:'foundation',gridLabel:gridAxisLabel(n.i)+'-'+(n.j+1)+' · C'},sourceItem:item,index:items.indexOf(item),x:rect.x,y:rect.y,z:-H,L,W,H,color:colors.foundations,axisIndex:n.j,centralIndex:n.i,columnX:n.x,columnY:n.y});
    }if(!centralLinked)break;
   }
