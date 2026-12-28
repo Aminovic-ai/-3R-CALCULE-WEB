@@ -1048,3 +1048,37 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Project workflow: keep every construction stage visible and clearly identified */
+.project-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.project-step{
+ min-width:0;min-height:92px;display:grid;grid-template-columns:36px minmax(0,1fr);
+ grid-template-rows:auto auto;align-items:center;column-gap:9px;row-gap:3px;
+ padding:10px;border:1px solid #dce6f1;border-radius:14px;background:#fff;
+ color:#29445f;text-align:start;white-space:normal;opacity:1
+}
+.project-step .project-step-icon{
+ grid-row:1/3;width:36px;height:36px;display:grid;place-items:center;
+ border-radius:11px;background:#edf4fc;color:#245b91
+}
+.project-step .project-step-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.project-step b{font-size:12px;line-height:1.5}
+.project-step-status{font-size:10px;color:#7a8ba0;line-height:1.4}
+.project-step.is-current{border-color:#6d9bc7;background:#edf5fd;box-shadow:0 0 0 2px rgba(55,119,177,.09)}
+.project-step.is-current .project-step-icon{background:#dceafa;color:#174f91}
+.project-step.is-complete .project-step-status{color:#27805b}
+.project-step:disabled{opacity:.58;cursor:not-allowed}
+.project-stage-lock{margin:12px 0 0;padding:10px 12px;border:1px solid #f0d8a6;border-radius:11px;background:#fff9ed;color:#795b22;font-size:12px;line-height:1.7}
+.project-workflow-current{min-width:0}
+.project-workflow-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.project-workflow-actions button{flex:1 1 190px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.project-workflow-actions button:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.25)}
+@media(max-width:560px){
+ .project-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .project-step{min-height:84px;padding:8px;grid-template-columns:32px minmax(0,1fr);column-gap:7px}
+ .project-step .project-step-icon{width:32px;height:32px}
+ .project-step b{font-size:11px}
+ .project-workflow-actions{display:grid;grid-template-columns:1fr}
+ .project-workflow-actions button{width:100%;flex:auto}
+}
