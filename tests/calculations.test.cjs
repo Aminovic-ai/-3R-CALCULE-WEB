@@ -476,6 +476,8 @@ assert.ok(app.includes("axis==='y'?Number(d.width):Number(d.length)")&&app.inclu
 assert.ok(app.includes("x:0,y:0,z:Number(item.position?.z||-H)")&&app.includes("gridLabel:'Voile arrière · côté −Y'"), 'rear continuous footing and rear wall must be placed at the negative Y boundary');
 assert.ok(app.includes('الواجهة الأمامية ثابتة جهة +Y')&&app.includes("facadeDirection:'y-max'"), 'the project setup must display a fixed positive Y frontage');
 assert.ok(app.includes('columnX:n.x,columnY:n.y'), 'eccentric footing movement must never move its column away from its saved grid axis');
+assert.ok(app.includes('const n=nodes[k++],rect=footingAt(n.x,n.y,L,W)')&&app.includes('allFit){result.push(...pending)'), 'ordinary isolated footing groups must also be kept fully inside the plot');
+assert.ok(app.includes('Number.isFinite(footing.columnX)?footing.columnX:footing.x+footing.L/2'), 'foundation necks must remain centered on the original column axis after footing shift');
 assert.ok(app.includes("p.facadeDirection='y-max'")&&app.includes("facadeDirection:'y-max'"), 'front facade must always be the positive Y boundary');
 
 assert.ok(app.includes("x.tool==='foundations'&&['isolated','isolatedGroup'].includes(x.details?.foundationType)"), 'only isolated foundations may be distributed across grid intersections');
