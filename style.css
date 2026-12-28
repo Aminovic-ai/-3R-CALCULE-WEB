@@ -1380,3 +1380,8 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .project-workflow-mode>.project-workflow{display:block!important}
 
 .project-setup-mode>.foundation-summary{display:none!important}
+
+/* Long-press hint for deleting a project from the project list. */
+.projects-mode .project-name-card{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.projects-mode .project-name-card .project-longpress-hint{display:block;margin-top:3px;color:#92743f;font-size:10px;font-weight:700;opacity:.9}
+.projects-mode .project-name-card.project-delete-armed{border-color:#b34c5c!important;box-shadow:0 0 0 3px rgba(179,76,92,.14)!important}
