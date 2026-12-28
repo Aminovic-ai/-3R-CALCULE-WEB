@@ -765,6 +765,9 @@ assert.ok(app.includes('const minX=Math.min(0,...drawItems.map(v=>v.x))')&&app.i
 assert.ok(app.includes('const positional=(p.items||[]).filter')&&app.includes('يوجد \'+unplaced+\' عنصر محفوظ لم يُحدَّد موقعه'), '2D plan must draw saved elements with coordinates and warn about unplaced calculations instead of guessing');
 assert.ok(app.includes("root.querySelectorAll('[data-project-3d-open]').forEach"),'the drawing button in the workflow must open the drawing page');
 
+
+const linkedShapes=app.slice(app.indexOf('function projectGridLinkedShapes(p,items,colors){'),app.indexOf('function projectDrawing2DHtml(p){'));
+assert.ok(linkedShapes.includes('px=Number(item.position?.x||0),py=Number(item.position?.y||0)')&&linkedShapes.includes('x:px,y:py,z:Number(item.position?.z||-H)'),'strip foundations must honor their saved plan origin in both X and Y');
 const drawing2D=app.slice(app.indexOf('function projectDrawing2DHtml(p){'),app.indexOf('function projectModel3DHtml(p){'));
 assert.ok(drawing2D.includes('const sx=v=>pad+(v-minX)*scale,sy=v=>pad+(maxY-v)*scale'),'2D plan must map positive Y upward');
 assert.ok(drawing2D.includes("+Y · '")&&drawing2D.includes("−Y · '")&&drawing2D.includes(">+X</text>")&&drawing2D.includes(">−X</text>"),'2D plan must label all four coordinate directions');
