@@ -184,7 +184,7 @@ assert.ok(app.includes('data-project-step=')&&app.includes('aria-current=')&&app
 assert.ok(app.includes("const ready={setup:true,foundation:complete.setup,groundBeams:complete.foundation,columns:complete.groundBeams,stair:complete.columns,roof:complete.stair}"),'project calculations must still respect construction prerequisites');
 assert.ok(css.includes('.project-step-icon svg')&&css.includes('.project-stage-lock'),'project stage icons and prerequisite messages must be styled');
 
-assert.ok(app.includes('data-project-delete="'+index+'"')&&app.includes('const removed=projects.splice(target,1)[0]'),'project details must offer deletion of the selected project only');
+assert.ok(app.includes('data-project-delete=')&&app.includes("Number(root.querySelector('[data-project-delete]').dataset.projectDelete)")&&app.includes('const removed=projects.splice(target,1)[0]'),'project details must offer deletion of the selected project only');
 assert.ok(app.includes('لا يمكن التراجع عن هذا الحذف')&&app.includes('if(!save()){projects.splice(target,0,removed);return;}'),'project deletion must require explicit confirmation and restore data if saving fails');
 assert.ok(app.includes("showProjectList();renderProjects();")&&css.includes('.project-delete-button'),'successful deletion must return to the refreshed project list and show a styled delete control');
 
