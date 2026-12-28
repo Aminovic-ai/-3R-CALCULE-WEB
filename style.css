@@ -1332,3 +1332,33 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 }
 
 /* Enforce the charcoal + champagne-gold identity after legacy theme rules. */
+
+
+/* v204 — true project pages with persistent back and language controls */
+.project-detail-toolbar-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.project-detail-toolbar-main .ghost{min-height:40px;padding:8px 13px;border:1px solid #d8e2ed;background:#fff;color:#284b70;border-radius:11px;font-weight:850}
+.project-language-switch{border-color:#b18a43!important;color:#8b682d!important;background:#fffaf0!important}
+.project-page-back{background:#f5f8fc!important}
+.project-workflow-mode>.project-grid-setup{display:none!important}
+.project-workflow-mode>.project-detail-metrics,
+.project-workflow-mode>.project-detail-section,
+.project-workflow-mode>.project-detail-bottom,
+.project-workflow-mode>.project-3d-open{display:none!important}
+.project-workflow-mode>.project-workflow{display:block!important}
+.project-workflow-mode>.project-detail-title{margin-bottom:14px}
+.project-workflow-mode>.project-workflow{min-height:calc(100dvh - 230px)}
+.project-workflow-mode .project-workflow-head{padding-bottom:12px;border-bottom:1px solid #e7edf4}
+.project-workflow-mode .project-workflow-current{padding:16px;border:1px solid #e5ebf2;border-radius:16px;background:#fff}
+.project-workflow-mode .project-workflow-current>h4{font-size:18px;margin:0 0 10px}
+.project-workflow-mode .project-next{display:flex;justify-content:center;width:100%;margin-top:18px;padding:13px;border-radius:12px;font-weight:900}
+.project-setup-mode>.project-grid-setup{display:block!important}
+.project-setup-mode>.project-workflow{display:none!important}
+.project-setup-mode>.project-detail-title{margin-bottom:14px}
+@media(max-width:600px){
+ .project-detail-toolbar{align-items:stretch;flex-direction:column}
+ .project-detail-toolbar-main{display:grid;grid-template-columns:1fr 1fr}
+ .project-detail-toolbar-main>[data-project-back]{grid-column:1/-1}
+ .project-detail-toolbar-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .project-detail-toolbar-actions>*{justify-content:center}
+ .project-workflow-mode>.project-workflow{min-height:calc(100dvh - 250px)}
+}
