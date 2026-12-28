@@ -573,7 +573,7 @@ function showProjectList(){
 }
 function showProjectDetail(index){
  if(!projects[index])return;
- activeProjectIndex=index;activeProjectView=(projects[index].grid?.x?.length&&projects[index].grid?.y?.length)?(projects[index].workflowStage||'foundation'):'setup';renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});
+ activeProjectIndex=index;activeProjectView=projects[index].workflowStage||'setup';if(activeProjectView==='setup'&&projects[index].grid?.x?.length&&projects[index].grid?.y?.length)activeProjectView='foundation';renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function parseGridSpacing(value){
