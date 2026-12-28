@@ -1211,3 +1211,65 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .save-calc{background:linear-gradient(100deg,#1e5f9d,#347fba);box-shadow:0 7px 16px rgba(35,100,158,.18)}
 @media(max-width:700px){.project-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project-step{min-height:91px;grid-template-columns:42px minmax(0,1fr);padding:10px}.project-step .project-step-icon{width:40px;height:40px}.project-step .project-step-icon svg{width:24px;height:24px}.project-detail-toolbar{align-items:stretch}.project-detail-toolbar>[data-project-back]{width:100%;justify-content:center}.project-detail-toolbar-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.project-detail-toolbar-actions>*{min-width:0;width:100%;font-size:11px}.project-detail-toolbar-actions .project-delete-button{grid-column:1/-1}.budget-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.project-calculation-head{align-items:flex-start;flex-direction:column}.project-actions{width:100%}.project-actions button{flex:1}.project-detail-result{align-items:flex-start;flex-direction:column;gap:4px}.project-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.project-step{grid-template-columns:35px minmax(0,1fr);padding:8px;column-gap:7px}.project-step .project-step-icon{width:34px;height:34px;border-radius:11px}.project-step b{font-size:10px}.project-step-status{font-size:9px}.project-detail-grid{grid-template-columns:1fr}.budget-metrics{gap:7px}.budget-metrics>div{padding:9px}}
+
+
+/* Premium architectural identity: charcoal headings with restrained champagne-gold accents. */
+:root{--lux-black:#17191c;--lux-gold:#b18a43;--lux-gold-soft:#eadbb9;--lux-gold-pale:#faf6ed}
+.top .brand b{color:var(--lux-black);letter-spacing:.35px}
+.welcome-copy h1,.section-head h2,.tool-group-head h3,
+.project-workflow-head h3,.project-detail-title h2,
+.project-grid-heading h3,.project-calculation-head b,
+.project-workflow-current h4,.project-materials .materials-head>b,
+.project-budget .budget-head>b,.workspace-card h2,.workspace-card h3{
+ color:var(--lux-black)!important;
+}
+.welcome-copy h1,.section-head h2,.project-detail-title h2{
+ text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+.eyebrow{color:#96702f!important;font-weight:900;letter-spacing:.08em}
+.section-head,.project-grid-heading,.materials-head,.budget-head{
+ position:relative;
+}
+.section-head>div:first-child,.project-grid-heading>div:first-child{
+ border-inline-start:3px solid var(--lux-gold);
+ padding-inline-start:12px;
+}
+.tool-group-head{
+ border-bottom:1px solid var(--lux-gold-soft);
+ padding-bottom:10px;
+}
+.tool-group-head h3:after{
+ content:"";display:block;width:34px;height:2px;margin-top:5px;
+ border-radius:2px;background:linear-gradient(90deg,var(--lux-gold),#e8d6ae);
+}
+.project-workflow{border-color:#e5dcc9}
+.project-workflow:before{background:linear-gradient(90deg,#17191c 0%,#8d6a2f 45%,#d7bd86 100%)}
+.project-workflow-head h3,.project-detail-title h2{color:var(--lux-black)!important}
+.project-workflow-head>small{border-color:#e3d4b3;background:var(--lux-gold-pale);color:#80612c}
+.project-step .project-step-icon{
+ border-color:#e5d5b3!important;
+ background:linear-gradient(145deg,#fffdf8,#f1e6ce)!important;
+ color:#8a682f!important;
+}
+.project-step b{color:#202124}
+.project-step.is-current{border-color:#b89453;background:linear-gradient(145deg,#fffaf0,#fff);box-shadow:0 0 0 2px rgba(177,138,67,.13),0 9px 22px rgba(64,49,23,.08)}
+.project-step.is-current:after{background:#b18a43;box-shadow:0 0 0 4px rgba(177,138,67,.15)}
+.project-step.is-complete .project-step-status{color:#8a682f}
+.project-next{border-color:#d8c49c;background:linear-gradient(100deg,#f8f1e3,#fffaf1);color:#6f5428}
+.project-calculation-head{border-bottom-color:#eee5d4}
+.project-calc-number{background:var(--lux-gold-pale);color:#89682f;border:1px solid #eadbb9}
+.project-detail-result{background:linear-gradient(100deg,#faf6ed,#fffdf9);border:1px solid #eee3cd}
+.project-detail-result b{color:#765a2c}
+.project-detail-title{border-color:#e5dac4;background:radial-gradient(circle at 95% 5%,rgba(177,138,67,.12),transparent 36%),linear-gradient(130deg,#faf7f0,#fff 68%)}
+.project-detail-title:after{color:rgba(139,105,48,.07)}
+.project-name-card:before{background:linear-gradient(#17191c,#b18a43)}
+.project-name-card{border-color:#e5dccb!important;background:linear-gradient(110deg,#fff,#fcfaf5)!important}
+.workspace-card{border-color:#e6ddcc}
+.workspace-card h2,.workspace-card h3{border-inline-start:3px solid var(--lux-gold);padding-inline-start:10px}
+.save-calc{background:linear-gradient(100deg,#202124,#80612f);box-shadow:0 7px 16px rgba(76,59,30,.18)}
+.save-calc:hover{background:linear-gradient(100deg,#111315,#98743a)}
+.result{border-color:#e7dcc5;background:linear-gradient(115deg,#faf6ed,#fffdf9)}
+.result strong{color:#73572b}
+@media(prefers-reduced-motion:no-preference){
+ .project-step .project-step-icon,.project-name-card,.project-next{transition:all .18s ease}
+}
