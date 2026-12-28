@@ -876,7 +876,7 @@ assert.ok(!drawing2D.includes('clipPath')&&!drawing2D.includes('planClip'),'2D d
  
 // The 3D orientation compass must follow the same projection as the model at every rotation.
 const compassStart=app.indexOf('function projectModelAxisCompass(');
-const compassEnd=app.indexOf('\\nfunction projectModel3DHtml',compassStart);
+const compassEnd=app.indexOf('\nfunction projectModel3DHtml',compassStart);
 const compassSource=app.slice(compassStart,compassEnd);
 assert.ok(compassSource,'3D axis compass helper must exist');
 const projectModelAxisCompass=new Function(compassSource+'; return projectModelAxisCompass;')();
