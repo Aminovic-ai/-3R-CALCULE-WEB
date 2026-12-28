@@ -672,8 +672,8 @@ assert.ok(app.includes("const eccentricMarkers=modelViewMode==='foundations'?sha
 assert.ok(centralShapes.every(f=>{
  const label=String.fromCharCode(65+f.centralIndex)+'-'+(f.axisIndex+1);
  const neck=necks.find(c=>String(c.item.gridLabel||'').startsWith(label+' ·'));
- return !!neck&&Math.abs(neck.x+neck.L/2-(f.x+f.L/2))<1e-9&&Math.abs(neck.y+neck.W/2-(f.y+f.W/2))<1e-9&&Math.abs(f.z+f.H-neck.z)<1e-9;
-}),'each central foundation neck must be centered over its footing');
+ return !!neck&&Math.abs(neck.x+neck.L/2-f.columnX)<1e-9&&Math.abs(neck.y+neck.W/2-f.columnY)<1e-9&&neck.x>=f.x-1e-9&&neck.y>=f.y-1e-9&&neck.x+neck.L<=f.x+f.L+1e-9&&neck.y+neck.W<=f.y+f.W+1e-9&&Math.abs(f.z+f.H-neck.z)<1e-9;
+}),'central and front/rear eccentric foundation necks must stay on their saved column axes and fully over their footings');
 assert.ok(app.includes('const renderShapes=shapes.filter(visibleInMode)')&&app.includes('faceRecords.sort((a,b)=>a.depth-b.depth||a.order-b.order)'),'3D rendering must depth-sort individual visible faces after applying the selected inspection view');
 assert.ok(app.includes('const shadeHex=(hex,delta)=>')&&app.includes('shadeHex(s.color,f.shade)')&&app.includes('sideDefs=[depthX>=0?{ids:[1,2,6,5],shade:-34}:{ids:[0,3,7,4],shade:-34},depthY>=0?{ids:[3,2,6,7],shade:-18}:{ids:[0,1,5,4],shade:-18}]'),'3D concrete faces must use opaque angle-selected adjacent prism faces, never alpha transparency');
 assert.ok(!app.includes("s.color+'cc'")&&!app.includes("s.color+'99'"),'3D structural faces must not use translucent hex-alpha fills');
