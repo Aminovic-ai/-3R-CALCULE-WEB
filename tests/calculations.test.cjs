@@ -764,3 +764,9 @@ assert.ok(app.includes('function projectDrawing2DHtml(p)')&&app.includes('projec
 assert.ok(app.includes('clipPath id="planClip"')&&app.includes('Math.max(siteL,xOuter,.1)')&&app.includes('Math.max(siteW,yOuter,.1)'), '2D plan must use a consistent clipped viewport for the plot and site boundaries');
 assert.ok(app.includes('const positional=(p.items||[]).filter')&&app.includes('يوجد \'+unplaced+\' عنصر محفوظ لم يُحدَّد موقعه'), '2D plan must draw saved elements with coordinates and warn about unplaced calculations instead of guessing');
 assert.ok(app.includes("root.querySelectorAll('[data-project-3d-open]').forEach"),'the drawing button in the workflow must open the drawing page');
+
+const drawing2D=app.slice(app.indexOf('function projectDrawing2DHtml(p){'),app.indexOf('function projectModel3DHtml(p){'));
+assert.ok(drawing2D.includes('const sx=v=>pad+(v-minX)*scale,sy=v=>pad+(maxY-v)*scale'),'2D plan must map positive Y upward');
+assert.ok(drawing2D.includes("+Y · '")&&drawing2D.includes("−Y · '")&&drawing2D.includes("'+X'")&&drawing2D.includes("'−X'"),'2D plan must label all four coordinate directions');
+assert.ok(drawing2D.includes('Les semelles dépassant la parcelle')&&drawing2D.includes('const minX=Math.min(0,...drawItems.map(v=>v.x))'),'2D viewport must expand to show complete footings outside plot boundaries');
+assert.ok(!drawing2D.includes('clipPath')&&!drawing2D.includes('planClip'),'2D drawing must not visually clip footing geometry');
