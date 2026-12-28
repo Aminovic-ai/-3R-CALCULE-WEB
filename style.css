@@ -1385,3 +1385,9 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .projects-mode .project-name-card{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .projects-mode .project-name-card .project-longpress-hint{display:block;margin-top:3px;color:#92743f;font-size:10px;font-weight:700;opacity:.9}
 .projects-mode .project-name-card.project-delete-armed{border-color:#b34c5c!important;box-shadow:0 0 0 3px rgba(179,76,92,.14)!important}
+
+/* v210: make foundation inputs and saved price fields comfortable to edit on touch screens. */
+.foundation-column-editor input,.foundation-column-editor select,.fields>.field input,.fields>.field select{pointer-events:auto;touch-action:manipulation;-webkit-user-select:text;user-select:text}
+.foundation-column-editor .field,.fields>.field{position:relative;z-index:0}
+.price-book-group .price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.price-book-group .price-grid{grid-template-columns:1fr}}
