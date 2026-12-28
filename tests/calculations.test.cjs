@@ -716,12 +716,14 @@ assert.ok(app.includes('data-project-calc="sideFooting"')&&app.includes("modelRo
 assert.ok(app.includes(`data-project-open="'+i+'"`)&&app.includes("showProjectDetail(Number(card.dataset.projectOpen))"), 'tapping a project card must open that project');
 
 
-// Project-first landing screen and visible project workflow icons.
+// Project-first landing screen: plot setup first, workflow icons only after save.
 assert.ok(app.includes("function showTools(){showProjectsPage();}"),'the home navigation must return to the project list');
 assert.ok(app.includes('class="project project-name-card" data-project-open=')&&app.includes("showProjectDetail(Number(card.dataset.projectOpen))"),'the landing screen must show project names that open their own project');
 assert.ok(app.includes("projectWorkflowMarkup(p,index)+projectGridMarkup(p)"),'project stage icons must appear before setup dimensions when a project opens');
-assert.ok(css.includes('.project-setup-mode>.project-workflow{display:block!important}')&&!css.includes('.project-setup-mode>.project-workflow{display:none!important}')&&css.includes('.project-setup-mode .project-step .project-step-icon svg{display:block!important'), 'project stage icons must remain visible during setup without a later hide rule');
-assert.ok(app.includes('data-scroll-grid')&&app.includes("root.querySelector('.project-grid-setup')?.scrollIntoView"), 'setup page must provide a clear action that scrolls to the axes form');
+assert.ok(css.includes('.project-setup-mode>.project-workflow{display:none!important}')&&css.includes('.project-workflow-mode>.project-workflow{display:block!important}')&&css.includes('.project-setup-mode>.project-grid-setup{display:block!important}'), 'plot setup must hide stage icons and show only the plot form; workflow mode must show stage icons');
+assert.ok(app.includes("activeProjectView='foundation';renderProjectDetail(index)")&&app.includes("if(!xs||!ys||!section||"), 'saving the plot with axes and column section must navigate to the separate foundation workflow');
+assert.ok(!app.includes('id="gridColumnHeight"'), 'the initial plot page must ask for column section only, not column height');
+assert.ok(app.includes('data-scroll-grid')&&app.includes("root.querySelector('.project-grid-setup')?.scrollIntoView"), 'workflow retains the setup navigation hook without showing it on the plot page');
 
 assert.ok(app.includes("+' / 6</small>"),'project workflow progress must count all six stages');
 assert.ok(css.includes('.project-step:nth-child(1) .project-step-icon')&&css.includes('.project-detail-title{')&&css.includes('.project-calculation{')&&css.includes('.budget-metrics{'), 'project pages and stage icons must use the refreshed visual system');
