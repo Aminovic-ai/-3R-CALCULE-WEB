@@ -113,7 +113,7 @@
     if (![lengthM,widthM,count,diameterX,diameterY,spacingXcm,spacingYcm,deductionCm,bendLengthCm,bendCorrectionCm,stockLengthM,lapLengthCm].every(finite) || lengthM<=0 || widthM<=0 || !Number.isInteger(count) || count<1 || count>10000 || !allowed.includes(Number(diameterX)) || !allowed.includes(Number(diameterY)) || spacingXcm<=0 || spacingYcm<=0 || deductionCm<0 || deductionCm>=Math.min(lengthM,widthM)*100 || bendLengthCm<0 || stockLengthM!==12 || lapLengthCm<0 || lapLengthCm>=1200) throw new RangeError('Invalid foundation reinforcement inputs');
     const deductionM=deductionCm/100, bendM=bendLengthCm/100, lapM=lapLengthCm/100;
     const make=(direction,runM,distributionM,diameter,spacingCm)=>{
-      const clearRun=runM-deductionM, clearDistribution=distributionM;
+      const clearRun=runM-deductionM, clearDistribution=distributionM-deductionM;
       if(clearRun<=0 || clearDistribution<=0) throw new RangeError('Invalid foundation clear dimensions');
       const qty=Math.ceil(clearDistribution/(spacingCm/100)-1e-9)+1;
       if(!Number.isSafeInteger(qty) || qty<2 || qty>10000) throw new RangeError('Invalid foundation bar count');
