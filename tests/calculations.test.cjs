@@ -680,6 +680,12 @@ assert.ok(!app.includes("s.color+'cc'")&&!app.includes("s.color+'99'"),'3D struc
 assert.equal(sideShapes.length,8,'eight side eccentric footings must be placed');
 assert.equal(leftSide.length,4,'four left side eccentric footings');
 assert.equal(rightSide.length,4,'four right side eccentric footings');
+assert.ok([...sideShapes,...centralShapes].every(f=>f.x>=-1e-9&&f.y>=-1e-9&&f.x+f.L<=10+1e-9&&f.y+f.W<=15+1e-9), 'every linked footing, including front and rear rows and all four corners, must remain inside the property');
+assert.ok(centralShapes.filter(f=>f.axisIndex===0).every(f=>Math.abs(f.y)<1e-9), 'rear (-Y) internal footings must align their rear edge with the property line');
+assert.ok(centralShapes.filter(f=>f.axisIndex===3).every(f=>Math.abs(f.y+f.W-15)<1e-9), 'front (+Y) internal footings must align their front edge with the property line');
+assert.ok(sideShapes.filter(f=>f.axisIndex===0).every(f=>Math.abs(f.y)<1e-9)&&sideShapes.filter(f=>f.axisIndex===3).every(f=>Math.abs(f.y+f.W-15)<1e-9), 'corner footings must be shifted inward on both intersecting property edges');
+assert.ok([...sideShapes,...centralShapes].every(f=>Math.abs(f.columnX-(f.side==='L'?0.15:f.side==='R'?9.85:f.columnX))<1e-9&&Number.isFinite(f.columnY)), 'footing movement must preserve the saved column axes');
+assert.ok(stripShape&&Math.abs(stripShape.y)<1e-9&&voileShape&&Math.abs(voileShape.y)<1e-9, 'rear strip footing and rear wall must start at the negative Y property edge');
 assert.ok(leftSide.every(s=>Math.abs(s.x)<1e-9&&Math.abs(s.x+s.L-1.8)<1e-9),'left side footings align to x=0 and extend inward');
 assert.ok(rightSide.every(s=>Math.abs(s.x+s.L-10)<1e-9&&Math.abs(s.x-8.2)<1e-9),'right side footings align to x=10 and extend inward');
 assert.equal(centralShapes.length,8,'eight central footings must occupy the two inner column lines');
