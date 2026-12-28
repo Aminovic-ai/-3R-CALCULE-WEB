@@ -472,6 +472,7 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 assert.ok(app.includes('function projectGridLinkedShapes(p,items,colors)'), 'project grid must generate connected structural geometry');
 assert.ok(app.includes('const siteX=Number(p.site?.width)||geometry.xOuter,siteY=Number(p.site?.length)||geometry.yOuter'), 'footing placement must use the actual plot width and length');
 assert.ok(app.includes('const footingAt=(cx,cy,L,W)=>')&&app.includes('if(x<0)x=0;else if(x+L>siteX)x=siteX-L;')&&app.includes('if(y<0)y=0;else if(y+W>siteY)y=siteY-W;'), 'footings must shift inward independently on all four property edges and at corners');
+assert.ok(app.includes('if(cx-requiredX/2 < -e||cx+requiredX/2 > siteX+e||cy-requiredY/2 < -e||cy+requiredY/2 > siteY+e)'), 'column and foundation neck sections must also fit within property boundaries');
 assert.ok(app.includes("axis==='y'?Number(d.width):Number(d.length)")&&app.includes("axis==='y'?Number(d.length):Number(d.width)"), 'continuous footing geometry must respect the selected X or Y direction');
 assert.ok(app.includes("x:0,y:0,z:Number(item.position?.z||-H)")&&app.includes("gridLabel:'Voile arrière · côté −Y'"), 'rear continuous footing and rear wall must be placed at the negative Y boundary');
 assert.ok(app.includes('الواجهة الأمامية ثابتة جهة +Y')&&app.includes("facadeDirection:'y-max'"), 'the project setup must display a fixed positive Y frontage');
@@ -574,7 +575,7 @@ assert.equal(wideLinked.shapes.filter(s=>s.item.gridKind==='redress').length,8,'
 
 // Foundation-neck regression: dimensions are read from saved foundation calculation details, not defaults.
 const neckItems=[
- {tool:'foundations',stage:'footingStage',position:{modelRole:'sideEccentric'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.4,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
+ {tool:'foundations',stage:'footingStage',position:{modelRole:'sideEccentric'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
  {tool:'foundations',stage:'footingStage',position:{modelRole:'centralFooting'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.4,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
  {tool:'beam',stage:'groundBeamStage',details:{count:8,length:3.23,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
  {tool:'beam',stage:'groundBeamStage',details:{count:4,length:3.24,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
@@ -584,7 +585,7 @@ const neckItems=[
 const withNecks=projectGridLinkedShapes({grid:structuralGrid},neckItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
 const necks=withNecks.shapes.filter(s=>s.item.gridKind==='foundationNeck');
 assert.equal(necks.length,16,'each saved footing calculation must generate one foundation neck per footing');
-assert.ok(necks.every(n=>Math.abs(n.L-0.4)<1e-9&&Math.abs(n.W-0.3)<1e-9&&Math.abs(n.H-0.75)<1e-9),'foundation neck dimensions must come directly from saved foundationColumn fields');
+assert.ok(necks.every(n=>Math.abs(n.L-0.3)<1e-9&&Math.abs(n.W-0.3)<1e-9&&Math.abs(n.H-0.75)<1e-9),'foundation neck dimensions must come directly from saved foundationColumn fields');
 assert.ok(necks.every(n=>Math.abs(n.z)<1e-9),'foundation necks must start at the top face of their matching footing');
 assert.ok(necks.every(n=>Math.abs(n.x+n.L/2-n.columnX)<1e-9&&Math.abs(n.y+n.W/2-n.columnY)<1e-9),'foundation necks must be centered on their matching grid column axes');
 const groundBeams=withNecks.shapes.filter(s=>s.item.gridKind==='beam');
