@@ -1366,3 +1366,7 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .project-3d-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .project-workflow-mode>.foundation-summary{display:none!important}
 @media(max-width:600px){.project-3d-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.project-3d-actions>*{justify-content:center}}
+
+.workspace-nav [data-project-workspace-lang]{border:1px solid #b18a43!important;background:#242424!important;color:#f5e7c7!important;border-radius:11px;font-weight:850}
+.workspace-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:520px){.workspace-nav>*{flex:1;justify-content:center}}
