@@ -590,6 +590,24 @@ assert.equal(perimeterBeams.length,16,'redressement must link each edge node inw
 assert.ok(perimeterFootings.every(s=>s.x>=-1e-7&&s.y>=-1e-7&&s.x+s.L<=10+1e-7&&s.y+s.W<=15+1e-7),'default full-perimeter footings must stay inside the property when no overhang is allowed');
 assert.ok(perimeterBeams.every(s=>s.L>0&&s.W>0),'each perimeter redressement beam must have a positive X/Y footprint');
 
+// Redressement geometry must be tied to the two real column/neck axes and use
+// the saved beam section; test both perpendicular corner links and straight links.
+for(const beam of perimeterBeams){
+ const [start,end]=[beam.gridStart,beam.gridEnd];
+ assert.ok(start&&end&&beam.connectedFootingLabels?.length===2,'each redressement must preserve both actual connection axes');
+ const dx=Math.abs(end.x-start.x),dy=Math.abs(end.y-start.y);
+ assert.ok((dx>0&&dy===0)||(dy>0&&dx===0),'redressement must follow exactly one grid axis');
+ assert.ok(Math.abs(beam.H-0.5)<1e-9,'redressement depth must equal the saved beam height');
+ if(dx>0){
+  assert.ok(Math.abs(beam.x-(Math.min(start.x,end.x)-0.15))<1e-9&&Math.abs(beam.L-(dx+0.3))<1e-9,'X redressement must extend to both column faces');
+  assert.ok(Math.abs(beam.W-0.3)<1e-9&&Math.abs(beam.y-(start.y-0.15))<1e-9,'X redressement must keep the saved width centered on its axis');
+ }else{
+  assert.ok(Math.abs(beam.y-(Math.min(start.y,end.y)-0.15))<1e-9&&Math.abs(beam.W-(dy+0.3))<1e-9,'Y redressement must extend to both column faces');
+  assert.ok(Math.abs(beam.L-0.3)<1e-9&&Math.abs(beam.x-(start.x-0.15))<1e-9,'Y redressement must keep the saved width centered on its axis');
+ }
+ assert.ok(Math.abs(beam.z)<1e-9,'without necks, redressement elevation must use the actual footing top, not an invented level');
+}
+
 const unequalNeckPerimeterItems=[
  {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:12,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.7}},
  {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:4,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.9}},
