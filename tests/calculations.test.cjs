@@ -57,7 +57,7 @@ assert.ok(app.includes("column:{unit:'kg',keys:['length','width','height','count
 assert.ok(app.includes("if(tool==='column'&&(vals.length<=0||vals.width<=0||vals.height<=0"),'column validation must use length, width and height');
 assert.ok(app.includes('const stockCuts=Array.isArray(r.stockCutLengths)&&r.stockCutLengths.length?r.stockCutLengths:[r.length],physicalPerBar=stockCuts.reduce((sum,x)=>sum+x,0),len=r.qty*physicalPerBar*multiplier'),'reinforcement weight and length must include every commercial cut segment and lap exactly once');
 assert.ok(app.includes('allocateSavedRebar(p,record)')&&app.includes('rebarOffcutsByDiameter'),'saved project calculations must persist rebar remnants by diameter');
-assert.ok(app.includes('const stockRows=rows.flatMap(row=>(Array.isArray(row.stockCutLengths)&&row.stockCutLengths.length?row.stockCutLengths:[row.length]).map(length=>({...row,length})))'),'saved project offcut allocation must consume all 12m segments of long beam bars');
+assert.ok(app.includes('const stockRows=rows.flatMap(row=>(Array.isArray(row.stockCutLengths)&&row.stockCutLengths.length?row.stockCutLengths:[row.length]).map(length=>({...row,length})))'),'saved project offcut allocation must consume all 12m segments of long beam bars');assert.ok(app.includes('physicalLength=stockCuts.reduce((sum,x)=>sum+x,0)')&&app.includes('spliceLapCount')&&app.includes('م تركيب + ')&&app.includes('m posé + ')&&app.includes('pieces*physicalLength'),'printable project rebar details must distinguish installed length from lap overlap and total the actual commercial cut lengths');assert.ok(app.includes('طول التركيب / تفاصيل القص')&&app.includes('إجمالي الحديد المقطوع'),'Arabic project report headings must clearly identify installed length and actual cut steel total');
 assert.ok(app.includes('CalcEngine.allocateProjectRebar(stockRows,Number(record.vals.count||1),p.rebarOffcutsByDiameter||{})'),'saved reinforcement must use the validated atomic multi-diameter allocator');
 assert.ok(app.includes('if(!save())')&&app.includes('p.items=previousItems'),'failed local storage writes must roll back saved project items and rebar stock');
 assert.ok(app.includes('projectAllocation:true')&&app.includes('!out.projectAllocation'),'project stock reuse must price only newly purchased commercial bars, including when no new bar is needed');
@@ -177,7 +177,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v194'),'offline cache must be bumped for the latest installed-app report and concrete updates');
+assert.ok(sw.includes('3r-calcule-pwa-v195'),'offline cache must be bumped for the latest installed-app report and concrete updates');
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=savedConcreteVolume(item)'),'foundation summary must sum concrete volume');
@@ -249,7 +249,7 @@ assert.ok(app.includes('data-model-svg')&&app.includes("addEventListener('pointe
 assert.ok(app.includes('depthX>=0?{ids:[1,2,6,5]'),'3D renderer must select the visible X face from the camera angle');
 assert.ok(app.includes('depthY>=0?{ids:[3,2,6,7]'),'3D renderer must select the adjacent visible Y face, not two opposite X faces');
 assert.ok(app.includes('poly(pts,shadeHex(s.color,f.shade),stroke)')&&app.includes('poly(topPts,s.color,stroke)')&&app.includes('labelRecords.join(\'\')'),'3D concrete bodies must render shaded opaque prism faces and optional labels above the model');
-assert.ok(sw.includes('3r-calcule-pwa-v194'), 'offline cache version must match the current PWA release');
+assert.ok(sw.includes('3r-calcule-pwa-v195'), 'offline cache version must match the current PWA release');
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
 assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
@@ -262,7 +262,7 @@ assert.ok(app.includes('@page{size:A4;margin:14mm}'), 'column and beam print rep
 assert.ok(app.includes("Number(a.key.split(':')[1])-Number(b.key.split(':')[1])"), 'rebar purchase rows must be sorted by diameter');
 assert.ok(app.includes('data.legacy?'), 'purchase list must warn about legacy calculations with incomplete material details');
 assert.ok(css.includes('.purchase-list-button{')&&css.includes('@media(max-width:520px){.purchase-list-button'), 'purchase-list action must adapt to mobile layouts');
-assert.ok(sw.includes('3r-calcule-pwa-v194'), 'offline cache must be bumped for v87');
+assert.ok(sw.includes('3r-calcule-pwa-v195'), 'offline cache must be bumped for v87');
 
 assert.ok(app.includes('function purchasePriceId(key)'), 'purchase cost must map each material to its saved unit price');
 assert.ok(app.includes('function projectPurchaseEstimate(data)'), 'purchase list must estimate remaining material costs');
@@ -270,7 +270,7 @@ assert.ok(app.includes('missingCount')&&app.includes('estimate.complete'), 'miss
 assert.ok(app.includes("priceConcrete")&&app.includes("priceBrick")&&app.includes("priceMortar")&&app.includes("pricePipe")&&app.includes("priceCable")&&app.includes("priceTile")&&app.includes("pricePaint")&&app.includes("pricePlaster"), 'all material types must use existing unit-price fields');
 assert.ok(app.includes("price-bar-'+match[1]"), 'rebar prices must match the 12m bar diameter');
 assert.ok(app.includes('estimateHtml')&&app.includes("Prix unitaire")&&app.includes("Coût estimatif"), 'print list must show unit prices and estimated subtotals');
-assert.ok(sw.includes('3r-calcule-pwa-v194'), 'offline cache must be bumped for v87');
+assert.ok(sw.includes('3r-calcule-pwa-v195'), 'offline cache must be bumped for v87');
 
 assert.ok(app.includes('الأسعار مأخوذة من لوحة أسعار الوحدة المحفوظة على هذا الهاتف')&&app.includes('prix proviennent du référentiel local enregistré sur cet appareil'), 'purchase estimate must disclose its local saved price source');
 
@@ -282,7 +282,7 @@ assert.ok(app.includes('oldQty-Number(record.quantity||0)'), 'deleting a purchas
 assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)"), 'actual project budget must include priced material purchases');
 assert.ok(app.includes('سجل المشتريات')&&app.includes('السعر غير مسجل'), 'purchase history must show records with missing prices clearly');
 assert.ok(app.includes('data-purchase-add')&&app.includes('data-purchase-del'), 'purchase register controls must be wired');
-assert.ok(sw.includes('3r-calcule-pwa-v194'), 'offline cache must be bumped for purchase ledger');
+assert.ok(sw.includes('3r-calcule-pwa-v195'), 'offline cache must be bumped for purchase ledger');
 
 assert.ok(app.includes('dateParts=/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/')&&app.includes('check.getFullYear()===year&&check.getMonth()===month-1&&check.getDate()===day'), 'purchase register must validate calendar dates using local date parts without UTC shifts');
 assert.ok(app.includes('now.getFullYear()')&&app.includes('now.getMonth()+1')&&app.includes('now.getDate()'), 'purchase date default must use the phone local date');
@@ -311,7 +311,7 @@ assert.ok(app.includes("['tieLarge'")&&app.includes("['tieSmall'")&&app.includes
 
 
 const serviceWorker=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
-assert.match(serviceWorker,/3r-calcule-pwa-v194/,'PWA cache version must advance whenever deployed application assets change');
+assert.match(serviceWorker,/3r-calcule-pwa-v195/,'PWA cache version must advance whenever deployed application assets change');
 assert.ok(app.includes("renderProjects();renderPriceBook();const status=$('#priceBookStatus')"),'changing language must always rerender the dynamic material price page and refresh its confirmation');
 assert.ok(app.includes('تفاصيل قص الحديد والكادرات')&&app.includes('خطة القضبان التجارية 12م والبقايا'),'project report must expose individual reinforcement cuts and 12m stock/offcut allocation');
 assert.ok(app.includes('reusedLengthM')&&app.includes('producedOffcutsM'),'project report must show reused steel length and new offcuts');
@@ -435,14 +435,14 @@ assert.ok(app.includes("data-model-rotate")&&app.includes('projectModelAngle'),'
 assert.ok(app.includes("z:Number(pos.z||0)-(item.tool==='excavation'?H:0)"),'excavation geometry must extend downward from the entered ground elevation');
 assert.ok(app.includes('const placementGroups=new Map()')&&app.includes('const stacked='),'model must detect elements sharing identical placement coordinates');
 assert.ok(indexHtml.includes('id="modelX"')&&indexHtml.includes('id="modelY"')&&indexHtml.includes('id="modelZ"'),'calculator must collect all three placement coordinates');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v194'),'service worker cache must refresh for the new model feature');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v195'),'service worker cache must refresh for the new model feature');
 
 // Project axis grid: unequal spacings define column intersections and feed the 3D model.
 assert.ok(app.includes('function parseGridSpacing(value)')&&app.includes('function projectGridMarkup(p)'), 'project must provide a compact unequal-spacing axis-grid editor');
 assert.ok(app.includes('columnWidthM:widthCm/100')&&app.includes('columnLengthM:lengthCm/100')&&app.includes('columnHeightM:height'), 'grid must persist column section and height in project geometry');
 assert.ok(app.includes("gridGenerated:true,gridKind:'column',gridLabel:n.label"), 'grid intersections must generate columns in the 3D model');
 assert.ok(app.includes('data-grid-save')&&app.includes('data-grid-clear'), 'project grid editor must save and clear its layout');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v194'), 'service worker cache must advance for the axis grid feature');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v195'), 'service worker cache must advance for the axis grid feature');
 
  // Grid-linked structural model regression tests.
 assert.ok(app.includes('function projectGridLinkedShapes(p,items,colors)'), 'project grid must generate connected structural geometry');
@@ -453,7 +453,7 @@ assert.ok(app.includes('beamsLinked:Object.values(beamStageLinks).some(Boolean)'
 assert.ok(app.includes("x.tool==='foundations'||x.tool==='beam'||x.tool==='slab'"), 'unlinked floor and roof slabs must be included in the 3D model warning');
 assert.ok(app.includes("gridKind:'beam'")&&app.includes("gridKind:'foundation'"), 'automatically linked beams and foundations must be identifiable in the 3D model');
 assert.ok(app.includes('gridLinkManual'), 'model must warn when foundation or beam quantities do not match the grid');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v194'), 'service worker cache must advance for structural linking');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v195'), 'service worker cache must advance for structural linking');
 
 
 // Dedicated 3D project page consumes saved calculation dimensions and concrete/rebar totals.
@@ -496,7 +496,7 @@ assert.ok(Math.abs(amineGeometry.xPositions[0]-0.15)<1e-9&&Math.abs(amineGeometr
 assert.ok(app.includes('columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3'), 'Amine demo must configure 16 columns of 30x30cm and 3m height');
 assert.ok(app.includes("$('#createAminDemo').onclick=createAminDemoProject"), 'the Amine demo button must create/open the saved example');
 assert.ok(page.includes('id="createAminDemo"'), 'the project list must expose the Amine demo button');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v194'), 'service worker cache must advance for the Amine demo project');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v195'), 'service worker cache must advance for the Amine demo project');
 
 
 // Structural layout roles: eccentric frontage footings, their one-to-one interior partners,
@@ -506,7 +506,7 @@ assert.ok(app.includes('rearStrip')&&app.includes('rearVoile'),'3D model must su
 assert.ok(app.includes("sideEccentric")&&app.includes("centralFooting"),'side and central footing roles must be available');
 assert.ok(app.includes("gridKind:'redress'"),'redressement beams must be separate model elements');
 assert.ok(app.includes('modelRole:$(\'#modelRole\')?.value||\'\''),'saved calculation must retain its 3D structural role');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v194'),'service worker cache must advance for structural model roles');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v195'),'service worker cache must advance for structural model roles');
 
 // Structural model geometry regression coverage
 
