@@ -748,7 +748,7 @@ function projectGridLinkedShapes(p,items,colors){
 function projectDrawing2DHtml(p){
  const ar=lang==='ar',g=p.grid||{},geo=projectGridGeometry(g),{x,y,xPositions,yPositions,xOuter,yOuter}=geo;
  if(!x.length||!y.length)return '<section class="project-drawing-2d"><div class="project-drawing-heading"><h3>'+(ar?'المخطط الأفقي 2D':'Plan horizontal 2D')+'</h3></div><div class="model3d-empty">'+(ar?'احفظ أبعاد قطعة الأرض والمحاور أولاً لعرض المخطط.':'Enregistrez le terrain et les axes pour afficher le plan.')+'</div></section>';
- const siteL=Number(p.site?.length||xOuter||1),siteW=Number(p.site?.width||yOuter||1),totalX=Math.max(siteL,xOuter,.1),totalY=Math.max(siteW,yOuter,.1);
+ const siteL=Number(p.site?.width||xOuter||1),siteW=Number(p.site?.length||yOuter||1),totalX=Math.max(siteL,xOuter,.1),totalY=Math.max(siteW,yOuter,.1);
  const scale=Math.min(62,680/Math.max(totalX,totalY)),pad=48,w=pad*2+totalX*scale,h=pad*2+totalY*scale;
  const shapes=projectGridLinkedShapes(p,p.items||[],{foundations:'#8b9bb0',column:'#2876b8',beam:'#3c91b8',slab:'#4c9a91',voile:'#6b85b8'}).shapes;
  const linked=new Set(shapes.map(v=>v.sourceItem));
@@ -993,6 +993,8 @@ function createTest1014Project(){
   rebarOffcutsByDiameter:{},
   demoKey:key,
   testOnly:true,
+  site:{length:14,width:10},
+  facadeDirection:'y-min',
   grid:{x:[3.70,3.70,2.30],y:[4.56,4.57,4.57],originX:0.15,originY:0.15,columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3}
  };
  projects.unshift(p);
