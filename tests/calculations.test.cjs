@@ -177,12 +177,17 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v198'),'offline cache must be bumped for the latest installed-app report and concrete updates');
+assert.ok(sw.includes('3r-calcule-pwa-v199'),'offline cache must be bumped for the latest installed-app report and concrete updates');
 
 assert.ok(app.includes("const stageIcons={setup:")&&app.includes('class="project-step-icon"'),'every project workflow stage must display a dedicated icon');
 assert.ok(app.includes("data-project-step=\\\"'+x.id+'\\\" aria-current=")&&!app.includes("steps.slice(0,i).every(v=>complete[v.id])?'disabled':''"),'all project stages must remain visible and navigable');
 assert.ok(app.includes("const ready={setup:true,foundation:complete.setup,groundBeams:complete.foundation,columns:complete.groundBeams,stair:complete.columns,roof:complete.stair}"),'project calculations must still respect construction prerequisites');
 assert.ok(css.includes('.project-step-icon svg')&&css.includes('.project-stage-lock'),'project stage icons and prerequisite messages must be styled');
+
+assert.ok(app.includes('data-project-delete="'+index+'"')&&app.includes('const removed=projects.splice(target,1)[0]'),'project details must offer deletion of the selected project only');
+assert.ok(app.includes('لا يمكن التراجع عن هذا الحذف')&&app.includes('if(!save()){projects.splice(target,0,removed);return;}'),'project deletion must require explicit confirmation and restore data if saving fails');
+assert.ok(app.includes("showProjectList();renderProjects();")&&css.includes('.project-delete-button'),'successful deletion must return to the refreshed project list and show a styled delete control');
+
 
 assert.ok(app.includes('function foundationProjectSummary(p)'),'projects must aggregate all saved foundation calculations');
 assert.ok(app.includes('total.concreteM3+=savedConcreteVolume(item)'),'foundation summary must sum concrete volume');
