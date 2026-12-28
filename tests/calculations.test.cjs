@@ -180,7 +180,7 @@ assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'
 assert.ok(sw.includes('3r-calcule-pwa-v199'),'offline cache must be bumped for the latest installed-app report and concrete updates');
 
 assert.ok(app.includes("const stageIcons={setup:")&&app.includes('class="project-step-icon"'),'every project workflow stage must display a dedicated icon');
-assert.ok(app.includes('data-project-step=')&&app.includes('aria-current=')&&!app.includes("steps.slice(0,i).every(v=>complete[v.id])?'disabled':''"),'all project stages must remain visible and navigable');
+assert.ok(app.includes('data-project-step=')&&app.includes('aria-current=')&&app.includes("querySelectorAll('[data-project-step]')")&&app.includes('activeProjectView=b.dataset.projectStep'),'all project stages must render as accessible buttons and support stage navigation');
 assert.ok(app.includes("const ready={setup:true,foundation:complete.setup,groundBeams:complete.foundation,columns:complete.groundBeams,stair:complete.columns,roof:complete.stair}"),'project calculations must still respect construction prerequisites');
 assert.ok(css.includes('.project-step-icon svg')&&css.includes('.project-stage-lock'),'project stage icons and prerequisite messages must be styled');
 
