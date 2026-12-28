@@ -1272,3 +1272,5 @@ decorateInterfaceIcons();
 // v209: project entry opens the saved plot first; saving it opens the separate calculation stages.
 
 // v210: regression suite updated for plot-only setup followed by staged calculations.
+
+// v209: first project page collects plot dimensions, facade, axes and column section only.
