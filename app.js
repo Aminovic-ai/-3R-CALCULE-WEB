@@ -400,9 +400,11 @@ function savedConcreteComponents(item){
 function buildMaterialNeeds(record,allocations){
  const {tool,vals,out}=record,needs=[];
  const add=(key,labelAr,labelFr,unitAr,unitFr,quantity,meta={})=>{const q=Number(quantity);if(Number.isFinite(q)&&q>0)needs.push({key,labelAr,labelFr,unitAr,unitFr,quantity:q,...meta});};
- let concrete=0;
- if(out.extra2Label==='concreteVolume')concrete=out.extra2;
- else if(tool==='foundations'||(['concrete','slab','stair'].includes(tool)&&out.label==='volume'))concrete=out.main;
+ let concrete=Number(out.concreteAdjustment?.totalM3||0);
+ if(!(concrete>0)){
+  if(out.extra2Label==='concreteVolume')concrete=out.extra2;
+  else if(tool==='foundations'||(['concrete','slab','stair'].includes(tool)&&out.label==='volume'))concrete=out.main;
+ }
  add('concrete:m3','الخرسانة الجاهزة','Béton prêt à l’emploi','م³','m³',concrete);
  if(tool==='wall'){
   add('brick:unit','الآجر','Briques','وحدة','unité',out.extra);
@@ -1068,7 +1070,7 @@ function saveCalc(){
  const o=record.out;
  const extras=[o.extra!==undefined?t(o.extraLabel)+': '+fmt(o.extra)+' '+t(o.extraUnit):'',o.extra2!==undefined?t(o.extra2Label)+': '+fmt(o.extra2)+' '+t(o.extra2Unit):'',o.layout||''].filter(Boolean).join(' · ');
  const stockDetails=allocations?.map(x=>lang==='ar'?'Ø'+x.diameter+': '+x.newBars+' قضيب تجاري جديد 12م، '+x.reusedOffcutCount+' قطع بقايا مستعملة، البقايا الجديدة: '+offcutPiecesText(x.producedOffcutsM):'Ø'+x.diameter+': '+x.newBars+' barres commerciales neuves de 12m, '+x.reusedOffcutCount+' chutes réutilisées, nouvelles chutes: '+offcutPiecesText(x.producedOffcutsM)).join(' · ')||'';
- const savedItem={tool:record.tool,position:{x:Number($('#modelX')?.value||0),y:Number($('#modelY')?.value||0),z:Number($('#modelZ')?.value||0),modelRole:$('#modelRole')?.value||''},stage:record.vals.elementStage||null,result:tool==='foundations'?fmt(o.extra2)+' m³':fmt(o.main)+' '+t(o.unit),extras:[extras,stockDetails].filter(Boolean).join(' · '),date:new Date().toISOString(),details:record.vals,columnTable:record.tool==='column'?(record.out.columnTakeoffSummary||''):null,cost:record.cost||null,rebarAllocation:allocations,stockBefore:allocations?stockBefore:null,materialNeeds:buildMaterialNeeds(record,allocations),summary:{costDA:record.cost?.total||0,weightKg:o.label==='rebarWeight'?o.main:0,concreteM3:o.extra2Label==='concreteVolume'?o.extra2:(['foundations','concrete','slab','stair'].includes(record.tool)&&o.label==='volume'?o.main:0),steelLengthM:o.extraLabel==='rebarLength'?o.extra:0}};
+ const savedItem={tool:record.tool,position:{x:Number($('#modelX')?.value||0),y:Number($('#modelY')?.value||0),z:Number($('#modelZ')?.value||0),modelRole:$('#modelRole')?.value||''},stage:record.vals.elementStage||null,result:tool==='foundations'?fmt(o.extra2)+' m³':fmt(o.main)+' '+t(o.unit),extras:[extras,stockDetails].filter(Boolean).join(' · '),date:new Date().toISOString(),details:record.vals,columnTable:record.tool==='column'?(record.out.columnTakeoffSummary||''):null,cost:record.cost||null,rebarAllocation:allocations,stockBefore:allocations?stockBefore:null,materialNeeds:buildMaterialNeeds(record,allocations),summary:{costDA:record.cost?.total||0,weightKg:o.label==='rebarWeight'?o.main:0,concreteM3:o.concreteAdjustment?.totalM3??(o.extra2Label==='concreteVolume'?o.extra2:(['foundations','concrete','slab','stair'].includes(record.tool)&&o.label==='volume'?o.main:0)),steelLengthM:o.extraLabel==='rebarLength'?o.extra:0}};
  if(editingTarget)p.items[editingTarget.itemIndex]=savedItem;else p.items.unshift(savedItem);
  if(allocationResult)p.rebarOffcutsByDiameter=allocationResult.stockByDiameter;
  if(!save()){
