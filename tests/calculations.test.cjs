@@ -470,6 +470,11 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 
  // Grid-linked structural model regression tests.
 assert.ok(app.includes('function projectGridLinkedShapes(p,items,colors)'), 'project grid must generate connected structural geometry');
+assert.ok(app.includes('const siteX=Number(p.site?.width)||geometry.xOuter,siteY=Number(p.site?.length)||geometry.yOuter'), 'footing placement must use the actual plot width and length');
+assert.ok(app.includes('const footingAt=(cx,cy,L,W)=>')&&app.includes('if(x<0)x=0;else if(x+L>siteX)x=siteX-L;')&&app.includes('if(y<0)y=0;else if(y+W>siteY)y=siteY-W;'), 'footings must shift inward independently on all four property edges and at corners');
+assert.ok(app.includes('columnX:n.x,columnY:n.y'), 'eccentric footing movement must never move its column away from its saved grid axis');
+assert.ok(app.includes("p.facadeDirection='y-max'")&&app.includes("facadeDirection:'y-max'"), 'front facade must always be the positive Y boundary');
+
 assert.ok(app.includes("x.tool==='foundations'&&['isolated','isolatedGroup'].includes(x.details?.foundationType)"), 'only isolated foundations may be distributed across grid intersections');
 assert.ok(app.includes('total===nodes.length')&&app.includes('z:-H'), 'isolated foundations must be placed below matching grid columns when counts match');
 assert.ok(app.includes('const spans=[]')&&app.includes('beamStageGroups')&&app.includes('beamCount!==spans.length'), 'each saved beam level must require a complete one-to-one match with its own grid spans');
