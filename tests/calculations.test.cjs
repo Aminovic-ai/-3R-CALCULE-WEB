@@ -703,3 +703,10 @@ assert.ok(app.includes("if($('#modelRole'))$('#modelRole').value=cfg.modelRole||
 assert.ok(app.includes('data-project-calc="sideFooting"')&&app.includes("modelRole:'sideEccentric'")&&app.includes('data-project-calc="centralFooting"')&&app.includes("modelRole:'centralFooting'"), 'foundation workflow must distinguish eccentric side footings from central footings');
 
 assert.ok(app.includes(`data-project-open="'+i+'"`)&&app.includes("showProjectDetail(Number(card.dataset.projectOpen))"), 'tapping a project card must open that project');
+
+
+// Project-first landing screen and visible project workflow icons.
+assert.ok(app.includes("function showTools(){showProjectsPage();}"),'the home navigation must return to the project list');
+assert.ok(app.includes('class="project project-name-card" data-project-open=')&&app.includes("showProjectDetail(Number(card.dataset.projectOpen))"),'the landing screen must show project names that open their own project');
+assert.ok(app.includes("projectWorkflowMarkup(p,index)+projectGridMarkup(p)"),'project stage icons must appear before setup dimensions when a project opens');
+assert.ok(css.includes('.project-setup-mode>.project-workflow{display:block!important}')&&css.includes('.project-step .project-step-icon svg{display:block'), 'project stage icons must remain visible during setup');
