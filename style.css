@@ -923,3 +923,128 @@ button.delete .ui-action-icon{color:currentColor}
 @media(max-width:650px){.column-rebar-note{font-size:10px}.column-simple-row .tie-dim-field:not([hidden]){grid-column:1/-1}}
 
 .beam-rebar-note{display:block;grid-column:1/-1;color:#56708a;font-size:11px;font-weight:750;line-height:1.65}
+
+
+/* 2026 interface polish: consistent page rhythm, cards, controls and icon treatment */
+:root{
+ --surface:#fff;--surface-soft:#f6f9fd;--accent-soft:#eaf2fc;
+ --radius-card:18px;--radius-control:11px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{min-height:100vh}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:3px solid rgba(44,126,190,.3);outline-offset:2px
+}
+.top{position:sticky;top:0;min-height:68px;height:auto;padding-block:9px;backdrop-filter:blur(12px)}
+.logo-img{flex:0 0 auto}
+main{padding-top:22px;padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+.section{scroll-margin-top:86px}
+.section-head{align-items:center;margin-bottom:16px}
+.section-head h2{letter-spacing:-.2px}
+.stage-nav{
+ display:flex;gap:7px;overflow-x:auto;overscroll-behavior-inline:contain;
+ padding:3px 2px 11px;margin:2px 0 12px;scrollbar-width:thin
+}
+.stage-nav a{
+ flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+ min-height:37px;padding:7px 11px;border:1px solid #dce6f1;border-radius:11px;
+ background:#fff;color:#405a75;text-decoration:none;font-size:11px;font-weight:800;
+ white-space:nowrap;transition:background .18s,border-color .18s,transform .18s
+}
+.stage-nav a:hover{background:#f0f6fd;border-color:#a9c4df}
+.stage-nav a.selected{background:#eaf3fc;border-color:#7da9d1;color:#174f91;box-shadow:inset 0 0 0 1px #c4d9ed}
+.stage-reset{flex:0 0 auto}
+.tool-group{scroll-margin-top:90px}
+.tool-group-head{min-height:54px}
+.stage-icon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#edf4fc;color:#245b91}
+.stage-icon svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.tool{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:5px;background:#fff}
+.tool-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;margin-bottom:3px;border:1px solid #dce9f7}
+.tool-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tool:focus-visible{outline-offset:3px}
+.workspace-card,#pricesSection,#projectsSection{
+ border:1px solid #dce6f1;border-radius:22px;background:#fff;
+ box-shadow:0 12px 34px rgba(13,42,78,.065)
+}
+.workspace-card{padding:clamp(14px,3vw,23px)}
+#pricesSection,#projectsSection{padding:clamp(14px,3vw,22px);margin-top:18px}
+.workspace-nav{display:flex;align-items:center;justify-content:flex-start}
+.workspace-nav button,.prices-back{min-height:39px}
+.fields{gap:12px}
+.field{min-width:0}
+.field label,.field>label{line-height:1.55}
+.field input,.field select,.field textarea,
+.model-position-grid input,.project-grid-fields input,.project-grid-fields select{
+ min-height:43px;border-radius:var(--radius-control);box-shadow:0 1px 2px rgba(18,45,80,.025)
+}
+.field input:focus,.field select:focus,.field textarea:focus,
+.model-position-grid input:focus,.project-grid-fields input:focus,.project-grid-fields select:focus{
+ outline:0;border-color:#5c91c2;box-shadow:0 0 0 3px rgba(23,79,145,.10)
+}
+.result{border-radius:15px;padding:14px 16px;gap:12px}
+.result strong{font-size:clamp(20px,4vw,27px);line-height:1.35}
+.note{line-height:1.8}
+.save-calc{width:100%;min-height:48px;border-radius:13px;margin-top:12px}
+.primary,.ghost,.view,.backup-btn,.project-next,.project-workflow-actions button{
+ min-height:40px;border-radius:11px;font-weight:800
+}
+.ui-action-icon{
+ width:20px;height:20px;flex-basis:20px;margin-inline-end:6px;
+ border-radius:6px;opacity:1
+}
+button:has(>.ui-action-icon){gap:4px}
+button .ui-action-icon svg,.stage-nav a .ui-action-icon svg{width:17px;height:17px}
+button.primary .ui-action-icon,button.save-calc .ui-action-icon{color:currentColor}
+.project,.project-card,.project-detail-section,.project-detail-metrics>div{
+ border-radius:15px
+}
+.project{padding:14px}
+.project-list-actions{display:flex;flex-wrap:wrap;gap:8px}
+.project-list-actions button{flex:1 1 150px}
+.projects{display:grid;gap:11px}
+.price-book-fields,.price-grid,.price-extras{gap:12px}
+.price-book-intro{padding:12px 14px;border:1px solid #e1eaf4;border-radius:12px;background:#f7faff;color:#5b7088;line-height:1.8}
+.save-prices{width:100%;min-height:47px;margin-top:15px}
+.safety{border-radius:15px;line-height:1.8}
+footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:center;color:#718197;font-size:11px}
+.bottom-nav{
+ z-index:20;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+ border-top:1px solid #dce6f1;background:rgba(255,255,255,.97);
+ box-shadow:0 -7px 24px rgba(12,39,77,.07);backdrop-filter:blur(14px)
+}
+.bottom-nav-item{
+ min-width:0;min-height:51px;gap:3px;border-radius:12px;color:#718197;
+ font-size:10px;font-weight:800
+}
+.bottom-nav-item.active{background:#edf5fd;color:#174f91}
+.bottom-nav-icon{width:22px;height:22px}
+.bottom-nav-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:650px){
+ main{padding:14px 12px calc(88px + env(safe-area-inset-bottom))}
+ .top{padding-inline:12px;min-height:62px}
+ .brand b{font-size:15px}.brand small{font-size:9px}
+ .welcome{border-radius:19px;padding:21px 17px}
+ .section{margin:20px 0}
+ .section-head{align-items:flex-start;flex-wrap:wrap}
+ .stage-nav{margin-inline:-2px}
+ .tool-group{padding:10px}
+ .tool-group-grid{gap:8px}
+ .tool-group .tool{min-height:112px;border-radius:14px}
+ .tool-group .tool-icon{width:38px;height:38px;flex-basis:38px}
+ .tool-group .tool-icon svg{width:21px;height:21px}
+ .workspace-card,#pricesSection,#projectsSection{border-radius:17px}
+ .project-list-actions{display:grid;grid-template-columns:1fr 1fr}
+ .project-list-actions button{min-width:0;padding-inline:8px;font-size:11px}
+ .price-grid,.price-extras{grid-template-columns:1fr}
+ .model-position-fields{border-radius:12px}
+ .bottom-nav-item{font-size:9px}
+}
+@media(max-width:370px){
+ .project-list-actions{grid-template-columns:1fr}
+ .stats div{min-width:0;flex:1}
+ .tool-group .tool{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
