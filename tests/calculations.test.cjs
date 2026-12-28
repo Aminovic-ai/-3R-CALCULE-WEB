@@ -537,10 +537,11 @@ assert.equal(amineGeometry.xPositions.length*amineGeometry.yPositions.length,16,
 assert.ok(Math.abs(amineGeometry.xOuter-10)<1e-9&&Math.abs(amineGeometry.yOuter-15)<1e-9,'Amine column faces must fit exactly within the 10m by 15m footprint');
 assert.ok(Math.abs(amineGeometry.xPositions[0]-0.15)<1e-9&&Math.abs(amineGeometry.yPositions[0]-0.15)<1e-9,'outer column axes must be offset by half the column section');
 const projectGridFitsSite=new Function(geometrySource+'; return projectGridFitsSite;')();
-assert.equal(projectGridFitsSite(structuralGrid,{width:10,length:15}),true,'10m X by 15m Y grid must fit the matching property');
-assert.equal(projectGridFitsSite({...structuralGrid,x:[3.24,3.24,3.23,0.01]},{width:10,length:15}),false,'grid X footprint must not exceed the property width');
-assert.equal(projectGridFitsSite({...structuralGrid,y:[4.9,4.9,4.9,0.01]},{width:10,length:15}),false,'grid Y footprint must not exceed the property length');
-assert.equal(projectGridFitsSite(structuralGrid,{width:9.99,length:15}),false,'a column face beyond the X property boundary must be rejected');
+const gridFitSample={x:[3.23,3.24,3.23],y:[4.9,4.9,4.9],originX:0.15,originY:0.15,columnWidthM:0.30,columnLengthM:0.30};
+assert.equal(projectGridFitsSite(gridFitSample,{width:10,length:15}),true,'10m X by 15m Y grid must fit the matching property');
+assert.equal(projectGridFitsSite({...gridFitSample,x:[3.24,3.24,3.23,0.01]},{width:10,length:15}),false,'grid X footprint must not exceed the property width');
+assert.equal(projectGridFitsSite({...gridFitSample,y:[4.9,4.9,4.9,0.01]},{width:10,length:15}),false,'grid Y footprint must not exceed the property length');
+assert.equal(projectGridFitsSite(gridFitSample,{width:9.99,length:15}),false,'a column face beyond the X property boundary must be rejected');
 assert.ok(app.includes("projectGridFitsSite(candidateGrid,{width:siteWidth,length:siteLength})")&&app.includes("alert(t('gridExceedsSite'))"),'saving the grid must reject axes or column faces extending beyond the property');
 assert.ok(app.includes('gridExceedsSite:"توزيع المحاور يتجاوز حدود القطعة')&&app.includes("gridExceedsSite:'Le quadrillage dépasse les limites du terrain."),'property-boundary validation must explain the issue in Arabic and French');
 
