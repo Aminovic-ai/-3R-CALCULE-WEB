@@ -865,7 +865,7 @@ body:not(.prices-mode):not(.projects-mode):not(.calculator-mode) #toolsSection{d
 
 
 /* Guided project workflow */
-.project-setup-mode>.project-workflow{display:block!important}
+.project-setup-mode>.project-workflow{display:none!important}
 .project-workflow{margin:18px 0;padding:18px;border:1px solid #dce6f0;border-radius:16px;background:#fff;box-shadow:0 6px 22px rgba(24,54,88,.045)}
 .project-workflow-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .project-workflow-head h3{margin:4px 0 0;font-size:19px}
@@ -1109,7 +1109,7 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .projects-mode .project-name-card b{font-size:15px;font-weight:850;color:#17385e}
 .projects-mode .project-name-card:focus-visible{outline:3px solid #8db7df;outline-offset:2px}
 /* Always show the six workflow icons as soon as a project is opened. */
-.project-setup-mode>.project-workflow{display:block!important}
+.project-setup-mode>.project-workflow{display:none!important}
 .project-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 .project-step .project-step-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#edf4fc;color:#245b91}
 .project-step .project-step-icon svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -1370,12 +1370,7 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .workspace-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 @media(max-width:520px){.workspace-nav>*{flex:1;justify-content:center}}
 
-/* v208: keep the six project stage icons visible from the first project screen. */
-.project-setup-mode>.project-workflow{display:block!important;margin:14px 0 18px}
-.project-setup-mode .project-steps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.project-setup-mode .project-step{min-height:104px;display:grid!important;visibility:visible!important;opacity:1!important}
-.project-setup-mode .project-step .project-step-icon{display:grid!important;place-items:center!important;width:48px;height:48px}
-.project-setup-mode .project-step .project-step-icon svg{display:block!important;width:28px;height:28px}
-.project-setup-mode .project-workflow-current{display:block!important;margin-top:14px;padding:15px;border:1px solid #e5dcc9;border-radius:16px;background:#fffdf8}
-.project-setup-mode .project-workflow-current .project-next{display:flex!important;width:100%;margin-top:12px}
-@media(max-width:390px){.project-setup-mode .project-steps{gap:7px}.project-setup-mode .project-step{min-height:92px;padding:9px}}
+/* Plot setup is a dedicated first page: no calculation-stage icons until the plot is saved. */
+.project-setup-mode>.project-workflow{display:none!important}
+.project-setup-mode>.project-grid-setup{display:block!important}
+.project-workflow-mode>.project-workflow{display:block!important}
