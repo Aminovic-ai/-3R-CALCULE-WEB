@@ -464,8 +464,8 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 // Project axis grid: unequal spacings define column intersections and feed the 3D model.
 assert.ok(app.includes('function parseGridSpacing(value)')&&app.includes('function projectGridMarkup(p)'), 'project must provide a compact unequal-spacing axis-grid editor');
 assert.ok(app.includes('const sy=v=>pad+(yOuter-v)*scale'), 'setup grid preview must draw positive Y upward toward the fixed front façade');
-assert.ok(app.includes('>+Y · '+(ar?') , 'setup preview must label +Y as the front façade');
-assert.ok(app.includes('>−Y · '+(ar?') , 'setup preview must label −Y as the rear');
+assert.ok(app.includes("+Y · '+(ar?'الواجهة':'Façade')"), 'setup preview must label +Y as the front façade');
+assert.ok(app.includes("−Y · '+(ar?'الخلف':'Arrière')"), 'setup preview must label −Y as the rear');
 assert.ok(app.includes('>+X</text>')&&app.includes('>−X</text>'), 'setup preview must show positive X right and negative X left');
 assert.ok(app.includes('project-grid-directions')&&css.includes('.project-grid-directions{'), 'setup page must display a clear Arabic/French axis direction legend');
 assert.ok(app.includes('columnWidthM:widthCm/100')&&app.includes('columnLengthM:lengthCm/100')&&app.includes('columnHeightM:Number(old?.columnHeightM||0)'), 'grid must persist the requested column section while preserving legacy optional height data');
