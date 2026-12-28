@@ -1268,3 +1268,5 @@ renderText();drawTool();renderProjects();showProjectsPage();
 decorateInterfaceIcons();
 })();
 // v114: one shared column rebar diameter; all tie rows inherit it automatically.
+
+// v209: project entry opens the saved plot first; saving it opens the separate calculation stages.
