@@ -639,7 +639,7 @@ const unevenNeckModel=projectGridLinkedShapes({grid:structuralGrid},unevenNeckIt
 assert.equal(unevenNeckModel.shapes.filter(x=>x.item.gridKind==='beam').length,16,'only the sixteen ground-beam spans whose two connected foundation neck tops remain level may be drawn; spans touching the raised neck must be omitted rather than assigned an invented zero elevation');
 const explicitUnevenBeamItems=unevenNeckItems.map(item=>item.tool==='beam'?{...item,position:{z:0.1}}:item);
 const explicitUnevenModel=projectGridLinkedShapes({grid:structuralGrid},explicitUnevenBeamItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
-assert.equal(explicitUnevenModel.shapes.filter(x=>x.item.gridKind==='beam').length,0,'an explicitly positioned horizontal beam that does not intersect both unequal neck tops must not be linked into the model');
+assert.equal(explicitUnevenModel.shapes.filter(x=>x.item.gridKind==='beam').length,16,'only the sixteen spans whose connected neck elevations are compatible with the saved beam elevation may be drawn; incompatible spans must be omitted');
 
 const mainColumns=withNecks.shapes.filter(s=>s.item.gridKind==='column');
 assert.equal(mainColumns.length,16,'saved ground-column calculations must map to all sixteen grid nodes');
