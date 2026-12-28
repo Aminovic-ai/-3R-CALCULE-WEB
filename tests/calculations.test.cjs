@@ -592,7 +592,7 @@ assert.ok(perimeterBeams.every(s=>s.L>0&&s.W>0),'each perimeter redressement bea
 
 // Foundation-neck regression: dimensions are read from saved foundation calculation details, not defaults.
 const neckItems=[
- {tool:'foundations',stage:'footingStage',position:{modelRole:'sideEccentric'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
+ {tool:'foundations',stage:'footingStage',position:{modelRole:'sideEccentric'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:false,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
  {tool:'foundations',stage:'footingStage',position:{modelRole:'centralFooting'},details:{count:8,length:1.8,width:1.8,height:0.5,foundationColumnEnabled:true,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.75}},
  {tool:'beam',stage:'groundBeamStage',details:{count:8,length:3.23,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
  {tool:'beam',stage:'groundBeamStage',details:{count:4,length:3.24,width:0.3,height:0.5,elementStage:'groundBeamStage'}},
