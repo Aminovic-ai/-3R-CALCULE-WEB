@@ -180,8 +180,8 @@ assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline 
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
 assert.ok(sw.includes('3r-calcule-pwa-v219'),'offline cache must be bumped for the latest installed-app report and concrete updates');
-assert.ok(page.includes('style.css?v=217'),'the installed app must request the versioned premium theme stylesheet');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes("'./style.css?v=217'"),'offline app shell must precache the exact versioned stylesheet URL requested by the page');
+assert.ok(page.includes('style.css?v=219'),'the installed app must request the versioned premium theme stylesheet');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes("'./style.css?v=219'"),'offline app shell must precache the exact versioned stylesheet URL requested by the page');
 assert.ok(css.includes('--lux-gold:#b18a43')&&css.includes('Enforce the charcoal + champagne-gold identity'),'the charcoal and gold theme must be enforced after all legacy styles');
 
 assert.ok(app.includes("const stageIcons={setup:")&&app.includes('class="project-step-icon"'),'every project workflow stage must display a dedicated icon');
