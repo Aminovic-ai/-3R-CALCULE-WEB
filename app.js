@@ -845,15 +845,7 @@ function renderProjectDetail(index){
   const name=prompt(t('nameProject'),project.name);
   if(name&&name.trim()){const old=project.name;project.name=name.trim();if(!save()){project.name=old;renderProjectDetail(index);}}
  });
- root.querySelector('[data-project-delete]')?.addEventListener('click',()=>{
-  const target=Number(root.querySelector('[data-project-delete]').dataset.projectDelete),project=projects[target];
-  if(!project)return;
-  const message=lang==='ar'?'هل تريد حذف المشروع «'+project.name+'» نهائياً مع جميع حساباته ومشترياته ومصاريفه؟ لا يمكن التراجع عن هذا الحذف.':'Supprimer définitivement le projet «'+project.name+'» avec ses calculs, achats et dépenses ? Cette action est irréversible.';
-  if(!confirm(message))return;
-  const removed=projects.splice(target,1)[0];
-  if(!save()){projects.splice(target,0,removed);return;}
-  showProjectList();renderProjects();window.scrollTo({top:0,behavior:'smooth'});
- });
+ root.querySelector('[data-project-delete]')?.addEventListener('click',()=>deleteProject(Number(root.querySelector('[data-project-delete]').dataset.projectDelete)));
  root.querySelector('[data-project-3d-open]')?.addEventListener('click',()=>{activeProjectView='3d';renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});});
  root.querySelector('[data-project-3d-back]')?.addEventListener('click',()=>{activeProjectView=p.workflowStage||'setup';renderProjectDetail(index);window.scrollTo({top:0,behavior:'smooth'});});
  root.querySelector('#projectDetailOverview').hidden=activeProjectView==='3d';root.querySelector('#projectDetailOverview').dataset.projectPage=activeProjectView;root.querySelector('#projectDetailOverview').classList.toggle('project-setup-mode',activeProjectView==='setup');root.querySelector('#projectDetailOverview').classList.toggle('project-workflow-mode',activeProjectView!=='setup');root.querySelector('#project3DPage').hidden=activeProjectView!=='3d';
@@ -893,12 +885,38 @@ function renderProjectDetail(index){
  root.querySelectorAll('[data-del-item]').forEach(b=>b.onclick=()=>{const [pi,ii]=b.dataset.delItem.split(':').map(Number);deleteSavedItem(pi,ii)});
 }
 
+function deleteProject(index){
+ const project=projects[index];if(!project)return;
+ const message=lang==='ar'?'هل تريد حذف المشروع «'+project.name+'» نهائياً مع جميع حساباته ومشترياته ومصاريفه؟ لا يمكن التراجع عن هذا الحذف.':'Supprimer définitivement le projet «'+project.name+'» avec ses calculs, achats et dépenses ? Cette action est irréversible.';
+ if(!confirm(message))return;
+ const removed=projects.splice(index,1)[0];
+ if(!save()){projects.splice(index,0,removed);renderProjects();return;}
+ if(activeProjectIndex===index){activeProjectIndex=null;activeProjectView='setup';showProjectList();}
+ else if(activeProjectIndex!==null&&activeProjectIndex>index)activeProjectIndex--;
+ renderProjects();window.scrollTo({top:0,behavior:'smooth'});
+}
 function renderProjects(){
  $('#projectCount').textContent=projects.length;
  const root=$('#projects');
  if(!projects.length){root.innerHTML='<p class="empty">'+t('empty')+'</p>';return;}
- root.innerHTML=projects.map((p,i)=>'<button type="button" class="project project-name-card" data-project-open="'+i+'"><b>'+esc(p.name)+'</b></button>').join('');
- root.querySelectorAll('[data-project-open]').forEach(card=>card.addEventListener('click',()=>showProjectDetail(Number(card.dataset.projectOpen))));
+ root.innerHTML=projects.map((p,i)=>'<button type="button" class="project project-name-card" data-project-open="'+i+'" aria-label="'+esc(p.name)+' — '+(lang==='ar'?'اضغط مطولاً للحذف':'appui long pour supprimer')+'"><b>'+esc(p.name)+'</b><small class="project-longpress-hint">'+(lang==='ar'?'اضغط مطولاً للحذف':'Appui long pour supprimer')+'</small></button>').join('');
+ root.querySelectorAll('[data-project-open]').forEach(card=>{
+  let holdTimer=null,longPressed=false;
+  const cancelHold=()=>{if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}};
+  card.addEventListener('pointerdown',event=>{
+   if(event.pointerType==='mouse'&&event.button!==0)return;
+   longPressed=false;cancelHold();
+   holdTimer=setTimeout(()=>{holdTimer=null;longPressed=true;card.classList.add('project-delete-armed');deleteProject(Number(card.dataset.projectOpen));card.classList.remove('project-delete-armed');},650);
+  });
+  card.addEventListener('pointerup',cancelHold);
+  card.addEventListener('pointerleave',cancelHold);
+  card.addEventListener('pointercancel',cancelHold);
+  card.addEventListener('contextmenu',event=>{event.preventDefault();cancelHold();longPressed=true;deleteProject(Number(card.dataset.projectOpen));});
+  card.addEventListener('click',event=>{
+   if(longPressed){event.preventDefault();event.stopPropagation();longPressed=false;return;}
+   showProjectDetail(Number(card.dataset.projectOpen));
+  });
+ });
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function createProject(){const name=prompt(t('nameProject'));if(!name||!name.trim())return;const p={name:name.trim(),date:new Date().toLocaleDateString(),items:[],rebarOffcutsByDiameter:{},site:{},grid:null,facadeDirection:'y-min',workflowStage:'setup'};projects.unshift(p);activeProjectIndex=null;activeProjectView='setup';if(save())showProjectList();window.scrollTo({top:0,behavior:'smooth'});}
