@@ -636,7 +636,7 @@ assert.equal(groundBeams.length,24,'saved ground-beam calculations must map to e
 assert.ok(groundBeams.every(b=>Math.abs(b.z-0.75)<1e-9),'ground beams must sit at the top level of matching foundation necks');
 const unevenNeckItems=neckItems.map((item,index)=>index===1?{...item,details:{...item.details,foundationColumnHeight:0.9}}:item);
 const unevenNeckModel=projectGridLinkedShapes({grid:structuralGrid},unevenNeckItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
-assert.equal(unevenNeckModel.shapes.filter(x=>x.item.gridKind==='beam').length,0,'ground beams must not be drawn at an invented zero elevation when connected foundation neck tops differ');
+assert.equal(unevenNeckModel.shapes.filter(x=>x.item.gridKind==='beam').length,16,'only the sixteen ground-beam spans whose two connected foundation neck tops remain level may be drawn; spans touching the raised neck must be omitted rather than assigned an invented zero elevation');
 const explicitUnevenBeamItems=unevenNeckItems.map(item=>item.tool==='beam'?{...item,position:{z:0.1}}:item);
 const explicitUnevenModel=projectGridLinkedShapes({grid:structuralGrid},explicitUnevenBeamItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
 assert.equal(explicitUnevenModel.shapes.filter(x=>x.item.gridKind==='beam').length,0,'an explicitly positioned horizontal beam that does not intersect both unequal neck tops must not be linked into the model');
