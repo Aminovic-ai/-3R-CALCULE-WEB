@@ -1330,3 +1330,5 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 @media(prefers-reduced-motion:no-preference){
  .tool,.project-step,.project-name-card,.project-next{transition:all .18s ease}
 }
+
+/* Enforce the charcoal + champagne-gold identity after legacy theme rules. */
