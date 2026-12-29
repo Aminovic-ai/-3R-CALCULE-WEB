@@ -723,8 +723,8 @@ function projectGridLinkedShapes(p,items,colors){
     // Never place a redressement beam at the higher neck top by assumption.
     if(Boolean(sideNeck)!==Boolean(centralNeck))continue;
     if(sideNeck&&Math.abs((sideNeck.z+sideNeck.H)-(centralNeck.z+centralNeck.H))>1e-6)continue;
-    // The redressement beam starts at the neck base (footing top), so its concrete volume overlaps the neck instead of merely touching its top face.
-    const z=sideNeck?sideNeck.z:side.z+side.H;
+    // Align the redressement beam soffit with the footing underside. A deeper beam therefore rises above the footing top by (beam depth - footing thickness).
+    const z=side.z;
     const start={x:side.columnX,y:side.columnY},end={x:central.columnX,y:central.columnY};
     result.push({item:{...item,gridGenerated:true,gridKind:'redress',gridLabel:side.item.gridLabel+' ↔ '+central.item.gridLabel},sourceItem:item,index:items.indexOf(item),x:x0,y:y0,z,L:x1-x0,W:y1-y0,H:bh,color:colors.beam,gridStart:start,gridEnd:end,connectedFootingLabels:[side.item.gridLabel,central.item.gridLabel]});
    }
