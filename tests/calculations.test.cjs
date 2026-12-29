@@ -959,3 +959,12 @@ assert.ok(axisLineEnds(compass180)[0][2]<100&&axisLineEnds(compass180)[0][3]<100
 assert.ok(axisLineEnds(compass270)[0][2]>100&&axisLineEnds(compass270)[0][3]<100,'at 270 degrees +X must project right and up');
 assert.ok([compass0,compass90,compass180,compass270].every(svg=>['>+X</text>','>−X</text>','>+Y</text>','>−Y</text>','>+Z</text>','>−Z</text>'].every(label=>svg.includes(label))),'all rotation states must retain positive and negative axis labels');
 assert.ok(app.includes('const axisCompass=projectModelAxisCompass(projectModelAngle,width-64,height-58,30)')&&app.includes("+faces+eccentricMarkers+axisCompass+'</svg>"),'the live 3D model must display the compass and update it with model rotation');
+
+ 
+// Numbered footing workflow: bulk creation, per-number boundary permissions, and explicit coordinates.
+assert.ok(app.includes('function foundationNumberList(raw,maxId)')&&app.includes("text.split(/[.,،;؛\\s]+/)"),'numbered footing input must accept dot-separated number lists such as 1.2.3.4');
+assert.ok(app.includes('data-foundation-create')&&app.includes("next.foundations.push({id:id++,x:null,y:null,L,W,H,boundary:'inside'})"),'bulk footing creation must assign stable sequential numbers without inventing positions');
+assert.ok(app.includes('data-foundation-boundary')&&app.includes("set.has(f.id)?{...f,boundary:mode}:f"),'boundary mode must apply only to the selected footing numbers');
+assert.ok(app.includes("raw===undefined||String(raw).trim()===''")&&app.includes("return NaN"),'blank X/Y coordinates must be rejected rather than silently converted to zero');
+assert.ok(app.includes('data-foundation-connect')&&app.includes("next.connections.push({ids,type,width,height})"),'connection groups must be saved from explicitly selected footing numbers');
+assert.ok(app.includes("['groundBeamStage','tieBeamStage','numberedTieBeam'].includes(stage)"),'the 3D foundations view must display numbered tie beams as well as grid tie beams');
