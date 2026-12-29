@@ -974,7 +974,7 @@ assert.ok(app.includes("gridKind:'foundation',gridLabel:'F'+f.id")&&app.includes
 assert.ok(app.includes("stage:type==='strip'?'numberedStrip':'numberedTieBeam'")&&app.includes('rotation,color:type==='),'numbered connections must create correctly oriented 3D tie-beam or strip-foundation solids');
 assert.ok(sw.includes('3r-calcule-pwa-v238'),'offline cache must be bumped for the numbered footing drawing and 3D integration');
 
-assert.ok(app.includes("if(unauthorized.length){alert(")&&app.includes("return}\\n  p.foundationLayout=next;if(!save())"),'a footing that crosses an unapproved property edge must not be saved');
+assert.ok(app.includes("if(unauthorized.length){alert(")&&app.includes("return}\n  p.foundationLayout=next;if(!save())"),'a footing that crosses an unapproved property edge must not be saved');
 assert.ok(!app.includes("const numberedLayout=p.foundationLayout||{},numberedFoundations=numberedLayout.foundations||[];"),'the 3D model must not duplicate numbered footing solids already supplied by projectGridLinkedShapes');
 assert.ok(app.includes("z:-H,L,W,H,color:colors.foundations")&&app.includes("z:-Number(a.H)"),'numbered footing and tie-beam geometry must use the footing bottom elevation, not ground level');
 assert.ok(app.includes("const numbered=projectNumberedFoundationDrawing2D(p);return numbered||")&&app.includes("gridRect+axes+elements+direction+'</svg></div>"),'the numbered plan must appear without axes and must not be duplicated when the axis drawing exists');
