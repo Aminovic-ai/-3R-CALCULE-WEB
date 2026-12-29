@@ -205,7 +205,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v233'),'offline cache must be bumped for the latest installed-app report and concrete updates');
+assert.ok(sw.includes('3r-calcule-pwa-v234'),'offline cache must be bumped for the latest installed-app report and concrete updates');
 assert.ok(page.includes('style.css?v=221'),'the installed app must request the versioned premium theme stylesheet');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes("'./style.css?v=221'"),'offline app shell must precache the exact versioned stylesheet URL requested by the page');
 assert.ok(css.includes('--lux-gold:#b18a43')&&css.includes('Enforce the charcoal + champagne-gold identity'),'the charcoal and gold theme must be enforced after all legacy styles');
@@ -968,3 +968,8 @@ assert.ok(app.includes('data-foundation-boundary')&&app.includes("set.has(f.id)?
 assert.ok(app.includes("raw===undefined||String(raw).trim()===''")&&app.includes("return NaN"),'blank X/Y coordinates must be rejected rather than silently converted to zero');
 assert.ok(app.includes('data-foundation-connect')&&app.includes("next.connections.push({ids,type,width,height})"),'connection groups must be saved from explicitly selected footing numbers');
 assert.ok(app.includes("['groundBeamStage','tieBeamStage','numberedTieBeam'].includes(stage)"),'the 3D foundations view must display numbered tie beams as well as grid tie beams');
+
+assert.ok(app.includes('function projectNumberedFoundationDrawing2D(p)')&&app.includes('projectNumberedFoundationDrawing2D(p);'),'numbered footing layout must appear on the project 2D drawing even when the project has no grid axes');
+assert.ok(app.includes("gridLabel:'#'+f.id")&&app.includes("gridKind:'foundation'"),'numbered footing positions must become 3D foundation solids');
+assert.ok(app.includes("stage:tie?'numberedTieBeam':'numberedStripFoundation'")&&app.includes('rotation:Math.atan2(dy,dx)'),'numbered connections must create correctly oriented 3D tie-beam or strip-foundation solids');
+assert.ok(sw.includes('3r-calcule-pwa-v234'),'offline cache must be bumped for the numbered footing drawing and 3D integration');
