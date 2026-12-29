@@ -814,9 +814,11 @@ function projectGridLinkedShapes(p,items,colors){
    const d=sourceItem.details||{},colL=Number(d.length),colW=Number(d.width),colH=Number(d.height);
    const neck=neckShapes.find(v=>Math.abs(v.columnX-(sideNodes.find(q=>Math.abs(q.x-n.x)<1e-6&&Math.abs(q.y-n.y)<1e-6)?.x??n.x))<1e-6&&Math.abs(v.columnY-n.y)<1e-6)||neckShapes.find(v=>String(v.item.gridLabel||'').startsWith(n.label+' ·'));
    const nodeX=neck?.columnX??n.x,nodeY=neck?.columnY??n.y;
-   // Foundation-column height is measured from the top face of its footing.
-   // Tie/ground-beam elevations must never shift the column's base level.
-   const baseZ=neck?neck.z+neck.H:0;
+   // Main ground-floor columns start at the top of their saved ground/tie beams.
+   // If no compatible ground beam is linked, use the top of the foundation neck.
+   const supportedGroundBeams=result.filter(v=>v.item.gridKind==='beam'&&['groundBeamStage','tieBeamStage'].includes(v.item.details?.elementStage||v.item.stage||'')&&((Math.abs(v.gridStart?.x-n.x)<1e-6&&Math.abs(v.gridStart?.y-n.y)<1e-6)||(Math.abs(v.gridEnd?.x-n.x)<1e-6&&Math.abs(v.gridEnd?.y-n.y)<1e-6)));
+   const beamTop=supportedGroundBeams.length?Math.max(...supportedGroundBeams.map(v=>v.z+v.H)):null;
+   const baseZ=beamTop!==null?beamTop:(neck?neck.z+neck.H:0);
    const columnItem={...sourceItem,gridGenerated:true,gridKind:'column',gridLabel:n.label};
    result.push({item:columnItem,sourceItem,index:items.indexOf(sourceItem),x:n.x-colL/2,y:n.y-colW/2,z:baseZ,L:colL,W:colW,H:colH,color:colors.column});
    linkedItems.add(sourceItem);sourceRemaining--;
