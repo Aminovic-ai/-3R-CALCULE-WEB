@@ -995,6 +995,10 @@ assert.ok(app.includes("levelDatum:type==='tieBeam'?'footing-bottom':'axis'"),'s
 // Numbered footing reinforcement regression: each footing is calculated from its own dimensions and saved cut/stock plan.
 assert.ok(app.includes('data-foundation-rebar="\'+f.id+\'"'),'each numbered footing must expose its own reinforcement calculation action');
 assert.ok(app.includes('CalcEngine.foundationGridTakeoff(Number(f.L),Number(f.W),1,{diameterX,diameterY,spacingXcm,spacingYcm,deductionCm:5,bendLengthCm:20,stockLengthM:12})'),'numbered footing mesh must use the established cover, bend and 12m stock rules');
+assert.ok(app.includes('id="fn-rd-')&&!app.includes('id="fn-rdx-')&&!app.includes('id="fn-rdy-'),'numbered footing mesh must ask for one bar diameter shared by X and Y');
+assert.ok(app.includes("diameterMm=val('rd'),spacingXcm=15,spacingYcm=15,diameterX=diameterMm,diameterY=diameterMm"),'numbered footing mesh must apply the selected diameter and fixed 15 cm spacing in both directions');
+assert.ok(app.includes('dimension finale − 5 cm + crochet de 20 cm à chaque extrémité')&&app.includes('البعد النهائي − 5 سم + ثنية 20 سم في كل طرف'),'numbered footing panel must disclose the automatic cut-length rule');
+assert.ok(app.includes('target.reinforcement={calculated:true,diameterMm,diameterX,diameterY,spacingXcm,spacingYcm,deductionCm:5,bendLengthCm:20,stockLengthM:12'),'saved numbered footing reinforcement must retain its single selected diameter and fixed spacing');
 assert.ok(app.includes("f.reinforcement?.weightKg"),'numbered footing reinforcement weight must contribute to project steel totals');
 assert.ok(app.includes("'rebar:'+x.diameter+':bar12'"),'numbered footing 12m bars must contribute to project material requirements');
 
