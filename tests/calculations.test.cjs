@@ -463,7 +463,13 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-c
 
 // Project axis grid: unequal spacings define column intersections and feed the 3D model.
 assert.ok(app.includes('function parseGridSpacing(value)')&&app.includes('function projectGridMarkup(p)'), 'project must provide a compact unequal-spacing axis-grid editor');
-assert.ok(app.includes('const sy=v=>pad+(yOuter-v)*scale'), 'setup grid preview must draw positive Y upward toward the fixed front façade');
+assert.ok(app.includes('const sx=v=>pad+(v-minX)*scale,sy=v=>pad+(maxY-v)*scale'), 'setup grid preview must preserve mathematical +Y-up coordinates');
+assert.ok(app.includes('const minX=Math.min(0,...planShapes.map(v=>v.x))')&&app.includes('const maxX=Math.max(siteWidth,xOuter,...planShapes.map(v=>v.x+v.L))')&&app.includes('const minY=Math.min(0,...planShapes.map(v=>v.y))')&&app.includes('const maxY=Math.max(siteLength,yOuter,...planShapes.map(v=>v.y+v.W))'), 'setup preview viewport must include every full footing extent and the entire property');
+assert.ok(app.includes("fill=\"none\" stroke=\"#29445f\" stroke-width=\"2.2\"" )&&app.includes("stroke=\"#b18a43\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\""), 'setup preview must distinguish the property boundary from the building grid boundary');
+const gridMarkupStart=app.indexOf('function projectGridMarkup(p){');
+const gridMarkupEnd=app.indexOf('\\nfunction projectGridLinkedShapes',gridMarkupStart);
+const gridMarkupSource=app.slice(gridMarkupStart,gridMarkupEnd);
+assert.ok(gridMarkupSource.indexOf('const planShapes=')<gridMarkupSource.indexOf('const minX='), 'setup viewport bounds must be computed only after linked shapes exist');
 assert.ok(app.includes("+Y · '+(ar?'الواجهة':'Façade')"), 'setup preview must label +Y as the front façade');
 assert.ok(app.includes("−Y · '+(ar?'الخلف':'Arrière')"), 'setup preview must label −Y as the rear');
 assert.ok(app.includes('>+X</text>')&&app.includes('>−X</text>'), 'setup preview must show positive X right and negative X left');
