@@ -1027,3 +1027,8 @@ assert.ok(app.includes("s.item.stage==='numberedFooting'")&&app.includes("projec
 assert.ok(sw.includes('3r-calcule-pwa-v251'),'offline cache must match 3D eccentric footing markers');
 
 assert.ok(app.includes("axisX:Number.isFinite(Number(f.axisX))?Number(f.axisX):x,axisY:Number.isFinite(Number(f.axisY))?Number(f.axisY):y"),'3D footing geometry must retain the real fixed column-axis coordinates for eccentricity markers');
+
+assert.ok(app.includes("type==='beam'?(Number.isFinite(Number(a.axisX))?Number(a.axisX):Number(a.x))"),'3D tie beams must use the fixed column axes rather than shifted eccentric footing centres');
+assert.ok(app.includes("c.type==='tieBeam'?(Number.isFinite(Number(a.axisX))?Number(a.axisX):Number(a.x))"),'2D tie beams must use the fixed column axes rather than shifted eccentric footing centres');
+assert.ok(app.includes("القاعدة الشريطية تصل بين مركزي القاعدتين"),'the 2D plan must distinguish tie-beam axis connections from strip-footing centre connections');
+assert.ok(sw.includes('3r-calcule-pwa-v252'),'offline cache must match tie-beam axis alignment');
