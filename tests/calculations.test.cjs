@@ -997,3 +997,5 @@ assert.ok(app.includes('data-foundation-rebar="\'+f.id+\'"'),'each numbered foot
 assert.ok(app.includes('CalcEngine.foundationGridTakeoff(Number(f.L),Number(f.W),1,{diameterX,diameterY,spacingXcm,spacingYcm,deductionCm:5,bendLengthCm:20,stockLengthM:12})'),'numbered footing mesh must use the established cover, bend and 12m stock rules');
 assert.ok(app.includes("f.reinforcement?.weightKg"),'numbered footing reinforcement weight must contribute to project steel totals');
 assert.ok(app.includes("'rebar:'+x.diameter+':bar12'"),'numbered footing 12m bars must contribute to project material requirements');
+
+assert.ok(app.includes("numberedCuts.forEach((cuts,d)=>{const plan=CalcEngine.cutPlan(cuts,12)"),'numbered footing cuts must be optimized together by diameter across the project instead of summing isolated bar counts');
