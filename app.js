@@ -723,6 +723,9 @@ function projectGridLinkedShapes(p,items,colors){
     const y0=axis==='x'?side.columnY-bw/2:Math.min(side.columnY-sideNeckW/2,central.columnY-centralNeckW/2);
     const y1=axis==='x'?y0+bw:Math.max(side.columnY+sideNeckW/2,central.columnY+centralNeckW/2);
     if(x1<=x0||y1<=y0)continue;
+    // The beam soffit must align with both footing undersides; a single beam cannot
+    // satisfy this rule when the connected footings have different bottom elevations.
+    if(Math.abs(side.z-central.z)>1e-6)continue;
     // If neck data exists at either end, require complete and level support at both ends.
     // Never place a redressement beam at the higher neck top by assumption.
     if(Boolean(sideNeck)!==Boolean(centralNeck))continue;
