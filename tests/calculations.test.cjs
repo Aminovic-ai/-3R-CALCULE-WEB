@@ -25,6 +25,29 @@ assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focu
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+
+// Numbered footing workflow: bulk boundary assignment and ordered connections use IDs.
+const foundationParserStart=app.indexOf('function foundationNumberList(');
+const foundationParserEnd=app.indexOf('\nfunction ',foundationParserStart+20);
+assert.ok(foundationParserStart>=0&&foundationParserEnd>foundationParserStart,'numbered footing ID parser must exist');
+const foundationNumberList=new Function(app.slice(foundationParserStart,foundationParserEnd)+'; return foundationNumberList;')();
+assert.deepEqual(foundationNumberList('1.2.3.4',16),[1,2,3,4],'dot-separated IDs must support bulk boundary assignment');
+assert.deepEqual(foundationNumberList('1-2-3-4',16),[1,2,3,4],'hyphen-separated IDs must preserve connection order');
+assert.deepEqual(foundationNumberList('10-11-12',16),[10,11,12],'multi-digit footing IDs must remain intact when explicitly separated');
+assert.equal(foundationNumberList('1.2.2.4',16),null,'duplicate footing IDs must be rejected');
+assert.equal(foundationNumberList('1.2.17',16),null,'unknown footing IDs must be rejected');
+assert.ok(app.includes('data-foundation-boundary')&&app.includes('data-foundation-connect')&&app.includes('data-foundation-layout-save'),'numbered footing panel must provide bulk boundary, connection, and save actions');
+assert.ok(app.includes("next.foundations=next.foundations.map(f=>set.has(f.id)?{...f,boundary:mode}:f)"),'bulk boundary changes must affect only the selected footing IDs');
+assert.ok(app.includes("ids=[...raw.trim()].map(Number)"),'compact sequences such as 1234 must be interpreted as ordered footing IDs');
+const numberedShapesStart=app.indexOf('function projectGridLinkedShapes(p,items,colors){');
+const numberedShapesEnd=app.indexOf('\nfunction projectDrawing2DHtml(p){',numberedShapesStart);
+const projectGridLinkedShapes=new Function(app.slice(numberedShapesStart,numberedShapesEnd)+'; return projectGridLinkedShapes;')();
+const numberedLayout={foundationLayout:{foundations:[1,2,3,4].map((id)=>({id,x:id*2,y:2,L:1.8,W:1.8,H:.5,boundary:'inside'})),connections:[{ids:[1,2,3,4],type:'strip',width:.3,height:.4}]}};
+const numberedModel=projectGridLinkedShapes(numberedLayout,[],{foundations:'#8b9bb0',beam:'#3c91b8'});
+assert.equal(numberedModel.shapes.filter(s=>s.item.gridKind==='foundation').length,4,'four numbered footings must be drawn independently');
+assert.equal(numberedModel.shapes.filter(s=>s.item.gridKind==='strip').length,3,'a 1-2-3-4 continuous strip must create three consecutive segments');
+assert.ok(numberedModel.shapes.filter(s=>s.item.gridKind==='strip').every(s=>Math.abs(s.z+.5)<1e-9&&Math.abs(s.L-2)<1e-9),'continuous footing segments must connect consecutive footing centers at the footing base elevation');
+
 assert.ok(app.includes('z:footing.z+footing.H')&&app.includes('const baseZ=beamTop!==null?beamTop:(neck?neck.z+neck.H:0);'),'foundation necks must start at the footing top, while main columns start at the top of linked ground beams when present');
 assert.ok(app.includes("document.body.classList.add('home-categories-mode')")&&app.includes("document.body.classList.add('stage-detail-mode')"),'home must show category tiles and open a dedicated stage page');
 assert.ok(!css.includes('.prices-mode .top,.prices-mode .bottom-nav'),'prices page must keep the bottom navigation visible');
