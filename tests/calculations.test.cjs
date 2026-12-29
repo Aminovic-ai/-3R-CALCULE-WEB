@@ -467,9 +467,9 @@ assert.ok(app.includes('const sx=v=>pad+(v-minX)*scale,sy=v=>pad+(maxY-v)*scale'
 assert.ok(app.includes('const minX=Math.min(0,...planShapes.map(v=>v.x))')&&app.includes('const maxX=Math.max(siteWidth,xOuter,...planShapes.map(v=>v.x+v.L))')&&app.includes('const minY=Math.min(0,...planShapes.map(v=>v.y))')&&app.includes('const maxY=Math.max(siteLength,yOuter,...planShapes.map(v=>v.y+v.W))'), 'setup preview viewport must include every full footing extent and the entire property');
 assert.ok(app.includes("fill=\"none\" stroke=\"#29445f\" stroke-width=\"2.2\"" )&&app.includes("stroke=\"#b18a43\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\""), 'setup preview must distinguish the property boundary from the building grid boundary');
 const gridMarkupStart=app.indexOf('function projectGridMarkup(p){');
-const gridMarkupEnd=app.indexOf('\\nfunction projectGridLinkedShapes',gridMarkupStart);
-const gridMarkupSource=app.slice(gridMarkupStart,gridMarkupEnd);
-assert.ok(gridMarkupSource.indexOf('const planShapes=')<gridMarkupSource.indexOf('const minX='), 'setup viewport bounds must be computed only after linked shapes exist');
+const planShapesIndex=app.indexOf('const planShapes=projectGridLinkedShapes',gridMarkupStart);
+const viewportBoundsIndex=app.indexOf('const minX=Math.min(0,...planShapes.map',gridMarkupStart);
+assert.ok(planShapesIndex>=0&&viewportBoundsIndex>planShapesIndex, 'setup viewport bounds must be computed only after linked shapes exist');
 assert.ok(app.includes("+Y · '+(ar?'الواجهة':'Façade')"), 'setup preview must label +Y as the front façade');
 assert.ok(app.includes("−Y · '+(ar?'الخلف':'Arrière')"), 'setup preview must label −Y as the rear');
 assert.ok(app.includes('>+X</text>')&&app.includes('>−X</text>'), 'setup preview must show positive X right and negative X left');
