@@ -37,6 +37,8 @@ assert.deepEqual(foundationNumberList('10-11-12',16),[10,11,12],'multi-digit foo
 assert.equal(foundationNumberList('1.2.2.4',16),null,'duplicate footing IDs must be rejected');
 assert.equal(foundationNumberList('1.2.17',16),null,'unknown footing IDs must be rejected');
 assert.ok(app.includes('data-foundation-boundary')&&app.includes('data-foundation-connect')&&app.includes('data-foundation-layout-save'),'numbered footing panel must provide bulk boundary, connection, and save actions');
+assert.ok(app.includes('data-foundation-no-axes')&&app.includes("p.workflowStage='foundation';activeProjectView='foundation'"),'numbered footing workflow must continue to foundations without requiring an axis grid');
+assert.ok(app.includes('projectFoundationNumberMarkup(p)+projectGridMarkup(p)')&&css.includes('.project-workflow-mode>.project-grid-setup:not(.foundation-number-panel){display:none!important}'),'numbered footing controls must remain visible while axis setup stays optional');
 assert.ok(app.includes("next.foundations=next.foundations.map(f=>set.has(f.id)?{...f,boundary:mode}:f)"),'bulk boundary changes must affect only the selected footing IDs');
 assert.ok(app.includes("ids=[...raw.trim()].map(Number)"),'compact sequences such as 1234 must be interpreted as ordered footing IDs');
 const numberedShapesStart=app.indexOf('function projectGridLinkedShapes(p,items,colors){');
