@@ -991,3 +991,9 @@ assert.ok(app.includes('numberedFootingConcrete')&&app.includes('Number(f.L)*Num
 assert.ok(app.includes("type==='tieBeam'&&selected.some(f=>Math.abs(Number(f.H)-Number(selected[0].H))>1e-6)"),'tie beams must not be generated across different footing bottom levels');
 assert.ok(app.includes("Math.hypot(Number(selected[i+1].x)-Number(selected[i].x),Number(selected[i+1].y)-Number(selected[i].y))<1e-7"),'connection chains must reject consecutive footings with coincident centers');
 assert.ok(app.includes("levelDatum:type==='tieBeam'?'footing-bottom':'axis'"),'saved tie beams must record the footing-bottom vertical datum');
+
+// Numbered footing reinforcement regression: each footing is calculated from its own dimensions and saved cut/stock plan.
+assert.ok(app.includes('data-foundation-rebar="\'+f.id+\'"'),'each numbered footing must expose its own reinforcement calculation action');
+assert.ok(app.includes('CalcEngine.foundationGridTakeoff(Number(f.L),Number(f.W),1,{diameterX,diameterY,spacingXcm,spacingYcm,deductionCm:5,bendLengthCm:20,stockLengthM:12})'),'numbered footing mesh must use the established cover, bend and 12m stock rules');
+assert.ok(app.includes("f.reinforcement?.weightKg"),'numbered footing reinforcement weight must contribute to project steel totals');
+assert.ok(app.includes("'rebar:'+x.diameter+':bar12'"),'numbered footing 12m bars must contribute to project material requirements');
