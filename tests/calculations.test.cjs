@@ -999,3 +999,5 @@ assert.ok(app.includes("f.reinforcement?.weightKg"),'numbered footing reinforcem
 assert.ok(app.includes("'rebar:'+x.diameter+':bar12'"),'numbered footing 12m bars must contribute to project material requirements');
 
 assert.ok(app.includes("numberedCuts.forEach((cuts,d)=>{const plan=CalcEngine.cutPlan(cuts,12)"),'numbered footing cuts must be optimized together by diameter across the project instead of summing isolated bar counts');
+
+assert.ok(app.includes('geometryChanged?{reinforcement:null}:{}'),'changing footing dimensions must invalidate the previously calculated footing reinforcement');
