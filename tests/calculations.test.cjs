@@ -979,3 +979,10 @@ assert.ok(!app.includes("const numberedLayout=p.foundationLayout||{},numberedFou
 assert.ok(app.includes("z:-H,L,W,H,color:colors.foundations")&&app.includes("z:-Number(a.H)"),'numbered footing and tie-beam geometry must use the footing bottom elevation, not ground level');
 assert.ok(app.includes("const numbered=projectNumberedFoundationDrawing2D(p);return numbered||")&&app.includes("gridRect+axes+elements+direction+'</svg></div>"),'the numbered plan must appear without axes and must not be duplicated when the axis drawing exists');
 assert.ok(sw.includes('3r-calcule-pwa-v241'),'offline cache must be refreshed after boundary validation and model deduplication');
+
+// Axis-driven footing placement: saved grid intersections create the numbered footing centers automatically.
+assert.ok(app.includes('const gridNodes=gridGeometry.xPositions.flatMap((x,i)=>gridGeometry.yPositions.map((y,j)=>({x,y,label:gridAxisLabel(i)+\'-\'+(j+1)})))'),'numbered footing centers must come from every saved X/Y axis intersection');
+assert.ok(app.includes('autoFromGrid:true')&&app.includes('centerSource:\'grid\'')&&app.includes('axisLabel:node.label'),'each generated footing must retain its grid-derived center and axis label');
+assert.ok(app.includes('id="gridFootingL"')&&app.includes('id="gridFootingW"')&&app.includes('id="gridFootingH"'),'the project setup page must collect footing dimensions before saving the plan');
+assert.ok(app.includes('id="fn-x-\'+f.id+\'" value="\'+(Number.isFinite(f.x)?esc(String(f.x)):\'\')+\'" readonly')&&app.includes('id="fn-y-\'+f.id+\'" value="\'+(Number.isFinite(f.y)?esc(String(f.y)):\'\')+\'" readonly'),'axis-derived footing centers must be displayed read-only instead of requesting manual coordinates');
+assert.ok(app.includes('numberedFootingConcrete')&&app.includes('Number(f.L)*Number(f.W)*Number(f.H)'),'project totals and printable report must include concrete volume of numbered footings');
