@@ -41,9 +41,9 @@ assert.ok(app.includes("next.foundations=next.foundations.map(f=>set.has(f.id)?{
 assert.ok(app.includes("ids=[...raw.trim()].map(Number)"),'compact sequences such as 1234 must be interpreted as ordered footing IDs');
 const numberedShapesStart=app.indexOf('function projectGridLinkedShapes(p,items,colors){');
 const numberedShapesEnd=app.indexOf('\nfunction projectDrawing2DHtml(p){',numberedShapesStart);
-const projectGridLinkedShapes=new Function(app.slice(numberedShapesStart,numberedShapesEnd)+'; return projectGridLinkedShapes;')();
+const numberedProjectGridLinkedShapes=new Function(app.slice(numberedShapesStart,numberedShapesEnd)+'; return projectGridLinkedShapes;')();
 const numberedLayout={foundationLayout:{foundations:[1,2,3,4].map((id)=>({id,x:id*2,y:2,L:1.8,W:1.8,H:.5,boundary:'inside'})),connections:[{ids:[1,2,3,4],type:'strip',width:.3,height:.4}]}};
-const numberedModel=projectGridLinkedShapes(numberedLayout,[],{foundations:'#8b9bb0',beam:'#3c91b8'});
+const numberedModel=numberedProjectGridLinkedShapes(numberedLayout,[],{foundations:'#8b9bb0',beam:'#3c91b8'});
 assert.equal(numberedModel.shapes.filter(s=>s.item.gridKind==='foundation').length,4,'four numbered footings must be drawn independently');
 assert.equal(numberedModel.shapes.filter(s=>s.item.gridKind==='strip').length,3,'a 1-2-3-4 continuous strip must create three consecutive segments');
 assert.ok(numberedModel.shapes.filter(s=>s.item.gridKind==='strip').every(s=>Math.abs(s.z+.5)<1e-9&&Math.abs(s.L-2)<1e-9),'continuous footing segments must connect consecutive footing centers at the footing base elevation');
