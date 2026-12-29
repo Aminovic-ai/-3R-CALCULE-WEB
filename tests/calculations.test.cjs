@@ -490,8 +490,6 @@ assert.ok(app.includes('const footingAt=(cx,cy,L,W,requiredX=Lc,requiredY=Wc,per
 assert.ok(app.includes('if(cx-requiredX/2 < -e||cx+requiredX/2 > siteX+e||cy-requiredY/2 < -e||cy+requiredY/2 > siteY+e)'), 'column and foundation neck sections must also fit within property boundaries');
 assert.ok(app.includes("axis==='y'?Number(d.width):Number(d.length)")&&app.includes("axis==='y'?Number(d.length):Number(d.width)"), 'continuous footing geometry must respect the selected X or Y direction');
 assert.ok(app.includes('rawX=Number(item.position?.x||0),rawY=Number(item.position?.y||0)')&&app.includes('const px=rawX,py=rawY')&&app.includes('x:px,y:py,z:Number(item.position?.z??-H)')&&app.includes("gridLabel:'Voile arrière · côté −Y'")&&app.includes('x:0,y:0,z:Number(item.position?.z||0)'), 'continuous footing must preserve its saved lower-left origin and the legacy rear wall must remain on the negative Y boundary');
-const defaultStrip=linked.shapes.find(s=>s.item.gridKind==='strip');
-assert.ok(defaultStrip&&Math.abs(defaultStrip.x)<1e-9&&Math.abs(defaultStrip.y)<1e-9&&Math.abs(defaultStrip.L-10)<1e-9&&Math.abs(defaultStrip.W-0.8)<1e-9, 'default X-axis strip footing must span horizontally across the 10m site width from the rear-left origin');
 assert.ok(app.includes('الواجهة الأمامية ثابتة جهة +Y')&&app.includes("facadeDirection:'y-max'"), 'the project setup must display a fixed positive Y frontage');
 assert.ok(app.includes('columnX:n.x,columnY:n.y'), 'eccentric footing movement must never move its column away from its saved grid axis');
 assert.ok(app.includes('const n=nodes[k++],rect=footingAt(n.x,n.y,L,W,Math.max(Lc,Number(d.foundationColumnEnabled===true?d.foundationColumnLength:0)||0),Math.max(Wc,Number(d.foundationColumnEnabled===true?d.foundationColumnWidth:0)||0),item.position||{})')&&app.includes('allFit){result.push(...pending)'), 'ordinary isolated footing groups must apply their saved edge-overhang permissions');
@@ -586,6 +584,8 @@ const structuralItems=[
  {tool:'voile',position:{modelRole:'rearVoile'},details:{length:10,width:0.2,height:2.8}}
 ];
 const linked=projectGridLinkedShapes({grid:structuralGrid},structuralItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
+const defaultStrip=linked.shapes.find(s=>s.item.gridKind==='strip');
+assert.ok(defaultStrip&&Math.abs(defaultStrip.x)<1e-9&&Math.abs(defaultStrip.y)<1e-9&&Math.abs(defaultStrip.L-10)<1e-9&&Math.abs(defaultStrip.W-0.8)<1e-9, 'default X-axis strip footing must span horizontally across the 10m site width from the rear-left origin');
 // Interior footing placement must scale with every internal X-axis line, not assume exactly two.
 const wideGrid={...structuralGrid,x:[3.23,3.24,3.23,3.20]};
 const wideItems=[
