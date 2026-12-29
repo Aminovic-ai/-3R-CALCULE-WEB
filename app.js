@@ -1087,7 +1087,11 @@ function renderProjectDetail(index){
   let ids=null;if(/^\d{2,}$/.test(raw.trim()))ids=[...raw.trim()].map(Number);else ids=foundationNumberList(raw,max);
   const width=Number(root.querySelector('#fn-connect-width')?.value),height=Number(root.querySelector('#fn-connect-height')?.value),type=root.querySelector('#fn-connect-type')?.value;
   if(!ids||ids.length<2||ids.some(id=>!layout.foundations.some(f=>f.id===id))||!(width>0&&height>0)){alert(lang==='ar'?'تحقق من أرقام القواعد ومقاسات الربط.':'Vérifiez les numéros et les dimensions.');return}
-  const old=p.foundationLayout,next=JSON.parse(JSON.stringify(layout));next.connections=next.connections||[];next.connections.push({ids,type,width,height});p.foundationLayout=next;if(!save()){p.foundationLayout=old;return}renderProjectDetail(index);
+  const selected=ids.map(id=>layout.foundations.find(f=>f.id===id));
+  if(selected.some(f=>!Number.isFinite(Number(f.x))||!Number.isFinite(Number(f.y))||!Number.isFinite(Number(f.H)))){alert(lang==='ar'?'بيانات إحدى القواعد غير مكتملة.':'Données incomplètes pour une semelle.');return}
+  if(type==='tieBeam'&&selected.some(f=>Math.abs(Number(f.H)-Number(selected[0].H))>1e-6)){alert(lang==='ar'?'لا يمكن ربط هذه القواعد بعارضة واحدة لأن مناسيب أسفل القواعد مختلفة. وحّد سمك/منسوب القواعد أو أنشئ الربط بعد ضبط المناسيب.':'Impossible de relier ces semelles avec une longrine au même niveau : les profondeurs diffèrent. Harmonisez les niveaux avant de créer la liaison.');return}
+  for(let i=0;i<selected.length-1;i++){if(Math.hypot(Number(selected[i+1].x)-Number(selected[i].x),Number(selected[i+1].y)-Number(selected[i].y))<1e-7){alert(lang==='ar'?'قاعدتان متتاليتان لهما نفس المركز؛ راجع ترتيب الأرقام.':'Deux semelles consécutives ont le même centre. Vérifiez l’ordre des numéros.');return}}
+  const old=p.foundationLayout,next=JSON.parse(JSON.stringify(layout));next.connections=next.connections||[];next.connections.push({ids,type,width,height,levelDatum:type==='tieBeam'?'footing-bottom':'axis'});p.foundationLayout=next;if(!save()){p.foundationLayout=old;return}renderProjectDetail(index);
  });
  root.querySelector('[data-foundation-layout-save]')?.addEventListener('click',()=>{
   const old=p.foundationLayout||{foundations:[],connections:[]},next=JSON.parse(JSON.stringify(old));let valid=true;
