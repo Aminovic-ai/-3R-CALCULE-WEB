@@ -642,7 +642,10 @@ function projectFoundationNumberMarkup(p){
 
 function projectGridLinkedShapes(p,items,colors){
  const result=[],linkedItems=new Set(),g=p.grid;
- if(!g||!Array.isArray(g.x)||!Array.isArray(g.y)||!g.x.length||!g.y.length)return{shapes:result,linkedItems};
+ // Numbered footing layout is independent of the optional axis grid.
+ const numbered=p.foundationLayout?.foundations||[];
+ for(const f of numbered){const x=Number(f.x),y=Number(f.y),L=Number(f.L),W=Number(f.W),H=Number(f.H);if(![x,y,L,W,H].every(Number.isFinite)||L<=0||W<=0||H<=0)continue;const item={tool:'foundations',stage:'numberedFooting',details:{foundationType:'isolated',count:1,length:L,width:W,height:H},gridGenerated:true,gridKind:'foundation',gridLabel:'F'+f.id,foundationNumber:f.id,boundary:f.boundary};result.push({item,sourceItem:null,index:-1,x:x-L/2,y:y-W/2,z:-H,L,W,H,color:colors.foundations||'#8b9bb0'});}
+ if(!g||!Array.isArray(g.x)||!Array.isArray(g.y)||!g.x.length||!g.y.length)return{shapes:result,linkedItems,beamStageLinks:{},beamsLinked:false,sideEccentricLinked:false,centralFootingsLinked:false,redressLinked:false,rearStripLinked:false,groundColumnsLinked:false,upperColumnLinks:{},slabLinks:{},rearVoileLinked:false};
  const geometry=projectGridGeometry(g),xs=geometry.xPositions,ys=geometry.yPositions;
  const nodes=xs.flatMap((x,i)=>ys.map((y,j)=>({x,y,label:gridAxisLabel(i)+'-'+(j+1),i,j})));
  const Lc=Number(g.columnWidthM),Wc=Number(g.columnLengthM),Hc=Number(g.columnHeightM);
