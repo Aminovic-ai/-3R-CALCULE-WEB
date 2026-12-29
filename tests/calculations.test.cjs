@@ -25,6 +25,7 @@ assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focu
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+assert.ok(app.includes('const baseZ=neck?neck.z+neck.H:0;')&&!app.includes('const baseZ=connectedBeamTops.length?'),'foundation-column elevation must start at the footing top and must not be raised by tie/ground beams');
 assert.ok(app.includes("document.body.classList.add('home-categories-mode')")&&app.includes("document.body.classList.add('stage-detail-mode')"),'home must show category tiles and open a dedicated stage page');
 assert.ok(!css.includes('.prices-mode .top,.prices-mode .bottom-nav'),'prices page must keep the bottom navigation visible');
 assert.ok(css.includes('.prices-mode main{padding-top:12px!important;padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}'),'prices page content must leave room for the fixed bottom navigation');
