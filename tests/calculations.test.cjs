@@ -897,7 +897,7 @@ assert.ok(app.includes("root.querySelectorAll('[data-project-3d-open]').forEach"
 
 
 const linkedShapes=app.slice(app.indexOf('function projectGridLinkedShapes(p,items,colors){'),app.indexOf('function projectDrawing2DHtml(p){'));
-assert.ok(linkedShapes.includes('px=Number(item.position?.x||0),py=Number(item.position?.y||0)')&&linkedShapes.includes('x:px,y:py,z:Number(item.position?.z||-H)'),'strip foundations must honor their saved plan origin in both X and Y');
+assert.ok(linkedShapes.includes('rawX=Number(item.position?.x||0),rawY=Number(item.position?.y||0)')&&linkedShapes.includes('const px=rawX,py=rawY')&&linkedShapes.includes('x:px,y:py,z:Number(item.position?.z??-H)'),'strip foundations must honor their saved plan origin in both X and Y');
 
 assert.ok(page.includes('id="allowOutsideXMin"')&&page.includes('id="allowOutsideXMax"')&&page.includes('id="allowOutsideYMin"')&&page.includes('id="allowOutsideYMax"'),'foundation form must expose independent overhang permissions for all four plot edges');
 assert.ok(app.includes('allowOutsideXMin:!!$(\'#allowOutsideXMin\')?.checked')&&app.includes('allowOutsideYMax:!!$(\'#allowOutsideYMax\')?.checked'),'each footing calculation must persist its selected overhang permissions');
