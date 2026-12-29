@@ -631,9 +631,9 @@ for(const beam of perimeterBeams){
 }
 
 const equalNeckPerimeterItems=[
- {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:12,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.5,foundationColumnWidth:0.5,foundationColumnHeight:0.7}},
- {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:4,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.5,foundationColumnWidth:0.5,foundationColumnHeight:0.7}},
- {tool:'beam',position:{modelRole:'redressBeam'},details:{count:16,width:0.3,height:0.5}}
+ {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:12,length:1.8,width:1.8,height:0.3,foundationColumnLength:0.5,foundationColumnWidth:0.5,foundationColumnHeight:0.7}},
+ {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:4,length:1.8,width:1.8,height:0.3,foundationColumnLength:0.5,foundationColumnWidth:0.5,foundationColumnHeight:0.7}},
+ {tool:'beam',position:{modelRole:'redressBeam'},details:{count:16,width:0.3,height:0.4}}
 ];
 const equalNeckPerimeter=projectGridLinkedShapes({grid:structuralGrid,site:{width:10,length:15}},equalNeckPerimeterItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
 const equalNeckRedress=equalNeckPerimeter.shapes.filter(s=>s.item.gridKind==='redress');
@@ -644,8 +644,9 @@ for(const beam of equalNeckRedress){
  const neckA=equalNeckShapes.find(n=>n.item.gridLabel===a);
  const neckB=equalNeckShapes.find(n=>n.item.gridLabel===b);
  assert.ok(neckA&&neckB,'each redressement beam must connect two existing foundation necks');
- assert.ok(Math.abs(beam.z-neckA.z)<1e-9&&Math.abs(beam.z-neckB.z)<1e-9,'redressement beam must start at the actual footing-top/neck-base elevation');
- assert.ok(beam.z+beam.H>neckA.z&&beam.z<neckA.z+neckA.H&&beam.z+beam.H>neckB.z&&beam.z<neckB.z+neckB.H,'redressement beam concrete must overlap both necks vertically, not only touch their top faces');
+ assert.ok(Math.abs(beam.z-(neckA.z-0.3))<1e-9&&Math.abs(beam.z-(neckB.z-0.3))<1e-9,'redressement beam underside must align with the footing underside');
+ assert.ok(Math.abs((beam.z+beam.H)- (neckA.z+0.1))<1e-9&&Math.abs((beam.z+beam.H)-(neckB.z+0.1))<1e-9,'a 40 cm beam over a 30 cm footing must rise 10 cm above the footing top');
+ assert.ok(beam.z<neckA.z&&beam.z+beam.H>neckA.z&&beam.z<neckB.z&&beam.z+beam.H>neckB.z,'redressement beam must overlap both necks while starting at the footing underside');
  const dx=Math.abs(beam.gridEnd.x-beam.gridStart.x),dy=Math.abs(beam.gridEnd.y-beam.gridStart.y);
  if(dx>0){
   assert.ok(Math.abs(beam.x-Math.min(neckA.x,neckB.x))<1e-9&&Math.abs(beam.x+beam.L-Math.max(neckA.x+neckA.L,neckB.x+neckB.L))<1e-9,'X redressement must reach the actual neck faces, including necks wider than columns');
