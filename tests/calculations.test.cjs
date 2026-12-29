@@ -630,6 +630,24 @@ for(const beam of perimeterBeams){
  assert.ok(Math.abs(beam.z)<1e-9,'without necks, redressement elevation must use the actual footing top, not an invented level');
 }
 
+const equalNeckPerimeterItems=[
+ {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:12,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.7}},
+ {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:4,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.7}},
+ {tool:'beam',position:{modelRole:'redressBeam'},details:{count:16,width:0.3,height:0.5}}
+];
+const equalNeckPerimeter=projectGridLinkedShapes({grid:structuralGrid,site:{width:10,length:15}},equalNeckPerimeterItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
+const equalNeckRedress=equalNeckPerimeter.shapes.filter(s=>s.item.gridKind==='redress');
+const equalNeckShapes=equalNeckPerimeter.shapes.filter(s=>s.item.gridKind==='foundationNeck');
+assert.equal(equalNeckRedress.length,16,'equal-height necks must produce every planned redressement link');
+for(const beam of equalNeckRedress){
+ const [a,b]=beam.connectedFootingLabels;
+ const neckA=equalNeckShapes.find(n=>n.item.gridLabel===a);
+ const neckB=equalNeckShapes.find(n=>n.item.gridLabel===b);
+ assert.ok(neckA&&neckB,'each redressement beam must connect two existing foundation necks');
+ assert.ok(Math.abs(beam.z-neckA.z)<1e-9&&Math.abs(beam.z-neckB.z)<1e-9,'redressement beam must start at the actual footing-top/neck-base elevation');
+ assert.ok(beam.z+beam.H>neckA.z&&beam.z<neckA.z+neckA.H&&beam.z+beam.H>neckB.z&&beam.z<neckB.z+neckB.H,'redressement beam concrete must overlap both necks vertically, not only touch their top faces');
+}
+
 const unequalNeckPerimeterItems=[
  {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:12,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.7}},
  {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:4,length:1.8,width:1.8,height:0.5,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.9}},
