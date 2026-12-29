@@ -452,7 +452,8 @@ function projectMaterialTotals(p){
   needs.forEach(n=>{const old=totals.get(n.key)||{...n,quantity:0,reusedPieces:0,cutPieces:0,requiredLengthM:0};old.quantity+=Number(n.quantity||0);old.reusedPieces+=Number(n.reusedPieces||0);old.cutPieces+=Number(n.cutPieces||0);old.requiredLengthM+=Number(n.requiredLengthM||0);totals.set(n.key,old);});
  });
  const numberedCuts=new Map();
- (p.foundationLayout?.foundations||[]).forEach(f=>(f.reinforcement?.stock||[]).forEach(x=>{const key='rebar:'+x.diameter+':bar12',old=totals.get(key)||{key,labelAr:'قضبان حديد Ø'+x.diameter+' بطول 12م',labelFr:'Barres acier Ø'+x.diameter+' de 12m',unitAr:'قضيب',unitFr:'barre',quantity:0,reusedPieces:0,cutPieces:0,requiredLengthM:0};old.quantity+=Number(x.bars||0);old.cutPieces+=Number(x.barLoadsM?.length||0);totals.set(key,old);}));
+ (p.foundationLayout?.foundations||[]).forEach(f=>(f.reinforcement?.rows||[]).forEach(row=>{const d=Number(row.diameter);if(!Number.isFinite(d)||!Array.isArray(row.cutLengths))return;const cuts=numberedCuts.get(d)||[];for(let q=0;q<Number(row.qty||0);q++)cuts.push(...row.cutLengths);numberedCuts.set(d,cuts);}));
+ numberedCuts.forEach((cuts,d)=>{const plan=CalcEngine.cutPlan(cuts,12),key='rebar:'+d+':bar12',old=totals.get(key)||{key,labelAr:'قضبان حديد Ø'+d+' بطول 12م',labelFr:'Barres acier Ø'+d+' de 12m',unitAr:'قضيب',unitFr:'barre',quantity:0,reusedPieces:0,cutPieces:0,requiredLengthM:0};old.quantity+=plan.bars;old.cutPieces+=cuts.length;old.requiredLengthM+=plan.requiredM;totals.set(key,old);});
  return {items:[...totals.values()].sort((a,b)=>a.key.localeCompare(b.key)),legacy};
 }
 function projectMaterialsMarkup(p,index){
