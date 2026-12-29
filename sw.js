@@ -1,9 +1,9 @@
 'use strict';
-const CACHE_NAME='3r-calcule-pwa-v231';
+const CACHE_NAME='3r-calcule-pwa-v232';
 const APP_SHELL=[
   './',
   './index.html',
-  './style.css?v=219',
+  './style.css?v=220',
   './app.js',
   './calc-engine.js',
   './manifest.webmanifest',
