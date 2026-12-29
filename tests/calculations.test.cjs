@@ -651,7 +651,7 @@ for(const beam of equalNeckRedress){
  assert.ok(beam.z<neckA.z&&beam.z+beam.H>neckA.z&&beam.z<neckB.z&&beam.z+beam.H>neckB.z,'redressement beam must overlap both necks while starting at the footing underside');
  const dx=Math.abs(beam.gridEnd.x-beam.gridStart.x),dy=Math.abs(beam.gridEnd.y-beam.gridStart.y);
  if(dx>0){
-  assert.ok(Math.abs(beam.x-Math.min(neckA.x,neckB.x))<1e-9&&Math.abs(beam.x+beam.L-Math.max(neckA.x+neckA.L,neckB.x+neckB.L))<1e-9,'X redressement must reach the actual neck faces, including necks wider than columns');
+  assert.ok(Math.abs(beam.x-Math.min(neckA.x,neckB.x))<1e-9&&Math.abs(beam.x+beam.L-Math.max(neckA.x+neckA.L,neckB.x+neckB.L))<1e-9,`X redressement must reach neck faces: beam=${beam.x},${beam.x+beam.L}; necks=${neckA.x},${neckA.x+neckA.L};${neckB.x},${neckB.x+neckB.L}; labels=${a}|${b}`);
  }else{
   assert.ok(Math.abs(beam.y-Math.min(neckA.y,neckB.y))<1e-9&&Math.abs(beam.y+beam.W-Math.max(neckA.y+neckA.W,neckB.y+neckB.W))<1e-9,'Y redressement must reach the actual neck faces, including necks wider than columns');
  }
