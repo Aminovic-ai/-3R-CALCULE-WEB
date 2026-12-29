@@ -686,6 +686,10 @@ function projectGridLinkedShapes(p,items,colors){
  if(sideLinked&&centralLinked&&redress.length){
   const sides=result.filter(s=>s.item.gridKind==='foundation'&&s.side),centrals=result.filter(s=>s.item.gridKind==='foundation'&&s.centralIndex!==undefined),pairs=[];
   for(const side of sides){
+   // Corner footings receive two links to their adjacent perimeter footings below;
+   // exclude them here so they are not counted twice or linked to an internal footing.
+   const isCorner=(side.side==='L'||side.side==='R')&&(side.axisIndex===0||side.axisIndex===ys.length-1);
+   if(isCorner)continue;
    if(side.side==='L'||side.side==='R'){const target=side.side==='L'?1:xs.length-2,central=centrals.find(s=>s.centralIndex===target&&s.axisIndex===side.axisIndex);if(central)pairs.push({side,central,axis:'x'});}
    else if(fullPerimeter&&(side.side==='B'||side.side==='F')){const target=side.side==='B'?1:ys.length-2,central=centrals.find(s=>s.centralIndex===side.i&&s.axisIndex===target);if(central)pairs.push({side,central,axis:'y'});}
   }
