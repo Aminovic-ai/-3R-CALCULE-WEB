@@ -986,3 +986,8 @@ assert.ok(app.includes('autoFromGrid:true')&&app.includes('centerSource:\'grid\'
 assert.ok(app.includes('id="gridFootingL"')&&app.includes('id="gridFootingW"')&&app.includes('id="gridFootingH"'),'the project setup page must collect footing dimensions before saving the plan');
 assert.ok(app.includes('id="fn-x-')&&app.includes('id="fn-y-')&&app.includes('readonly aria-label="X مركز القاعدة من المحاور"'),'axis-derived footing centers must be displayed read-only instead of requesting manual coordinates');
 assert.ok(app.includes('numberedFootingConcrete')&&app.includes('Number(f.L)*Number(f.W)*Number(f.H)'),'project totals and printable report must include concrete volume of numbered footings');
+
+// Tie-beam safety: reject different footing bottom levels and coincident consecutive centers.
+assert.ok(app.includes("type==='tieBeam'&&selected.some(f=>Math.abs(Number(f.H)-Number(selected[0].H))>1e-6)"),'tie beams must not be generated across different footing bottom levels');
+assert.ok(app.includes("Math.hypot(Number(selected[i+1].x)-Number(selected[i].x),Number(selected[i+1].y)-Number(selected[i].y))<1e-7"),'connection chains must reject consecutive footings with coincident centers');
+assert.ok(app.includes("levelDatum:type==='tieBeam'?'footing-bottom':'axis'"),'saved tie beams must record the footing-bottom vertical datum');
