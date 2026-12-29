@@ -273,7 +273,8 @@ function printProjectReport(p){
  if(!p)return;
  const ar=lang==='ar',dir=ar?'rtl':'ltr',currency=ar?'دج':'DA';
  const items=p.items||[];
- const totalConcrete=items.reduce((s,x)=>s+savedConcreteVolume(x),0);
+ const numberedFootingConcrete=(p.foundationLayout?.foundations||[]).reduce((sum,f)=>sum+(Number(f.L)>0&&Number(f.W)>0&&Number(f.H)>0?Number(f.L)*Number(f.W)*Number(f.H):0),0);
+ const totalConcrete=items.reduce((s,x)=>s+savedConcreteVolume(x),0)+numberedFootingConcrete;
  const totalSteel=items.reduce((s,x)=>s+Number(x.summary?.weightKg||0),0);
  const totalCost=items.reduce((s,x)=>s+Number(x.summary?.costDA??x.cost?.total??0),0);
  const actualExpenses=(p.expenses||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)+(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0),budget=Number(p.budgetDA||0),budgetHtml='<h2>'+(ar?'الميزانية والمصاريف الفعلية':'Budget et dépenses réelles')+'</h2><div class="summary"><div><b>'+fmt(budget)+' '+currency+'</b><small>'+(ar?'الميزانية المعتمدة':'Budget approuvé')+'</small></div><div><b>'+fmt(actualExpenses)+' '+currency+'</b><small>'+(ar?'المصاريف والمشتريات الفعلية':'Dépenses et achats réels')+'</small></div><div><b>'+(budget>0?fmt(budget-actualExpenses)+' '+currency:'—')+'</b><small>'+(ar?'المتبقي':'Solde')+'</small></div></div><table><thead><tr><th>'+(ar?'وصف المصروف':'Dépense')+'</th><th>'+(ar?'التاريخ':'Date')+'</th><th>'+(ar?'المبلغ':'Montant')+'</th></tr></thead><tbody>'+(((p.expenses||[]).map(x=>'<tr><td>'+esc(x.description||'—')+'</td><td>'+esc(x.date||'')+'</td><td>'+fmt(x.amountDA)+' '+currency+'</td></tr>').join(''))+((p.purchaseLog||[]).map(x=>'<tr><td>'+esc((ar?x.labelAr:x.labelFr)||'')+(x.supplier?' · '+esc(x.supplier):'')+'</td><td>'+esc(x.date||'')+'</td><td>'+(x.amountDA===null||x.amountDA===undefined?(ar?'غير مسعّر':'Non chiffré'):fmt(x.amountDA)+' '+currency)+'</td></tr>').join(''))||'<tr><td colspan="3">'+(ar?'لا توجد مصاريف أو مشتريات مسجلة':'Aucune dépense ou achat')+'</td></tr>')+'</tbody></table>' + (((p.purchaseLog||[]).filter(x=>x.amountDA===null||x.amountDA===undefined).length)?'<p class="warn">'+(ar?'تنبيه: توجد مشتريات دون سعر مسجل؛ المجموع الفعلي جزئي.':'Attention : certains achats n’ont pas de prix ; le total réel est partiel.')+'</p>':'');
@@ -1020,7 +1021,8 @@ function renderProjectDetail(index){
  if(!p||!root){showProjectList();return;}
  if(list)list.hidden=true;root.hidden=false;
  const ar=lang==='ar',items=p.items||[],currency=ar?'دج':'DA';
- const concrete=items.reduce((n,x)=>n+savedConcreteVolume(x),0);
+ const numberedFootingConcrete=(p.foundationLayout?.foundations||[]).reduce((sum,f)=>sum+(Number(f.L)>0&&Number(f.W)>0&&Number(f.H)>0?Number(f.L)*Number(f.W)*Number(f.H):0),0);
+ const concrete=items.reduce((n,x)=>n+savedConcreteVolume(x),0)+numberedFootingConcrete;
  const steel=items.reduce((n,x)=>n+Number(x.summary?.weightKg||0),0);
  const cost=items.reduce((n,x)=>n+Number(x.summary?.costDA??x.cost?.total??0),0);
  const actual=(p.expenses||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)+(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0);
