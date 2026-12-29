@@ -1025,3 +1025,5 @@ assert.ok(sw.includes('3r-calcule-pwa-v251'),'offline cache must match eccentric
 
 assert.ok(app.includes("s.item.stage==='numberedFooting'")&&app.includes("project(ax,ay,z)"),'3D foundations view must show the fixed column axis separately from an eccentric numbered footing centre');
 assert.ok(sw.includes('3r-calcule-pwa-v251'),'offline cache must match 3D eccentric footing markers');
+
+assert.ok(app.includes("axisX:Number.isFinite(Number(f.axisX))?Number(f.axisX):x,axisY:Number.isFinite(Number(f.axisY))?Number(f.axisY):y"),'3D footing geometry must retain the real fixed column-axis coordinates for eccentricity markers');
