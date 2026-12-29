@@ -658,7 +658,7 @@ function projectGridLinkedShapes(p,items,colors){
   let k=0;const pending=[];
   for(const item of sideGroup){const d=item.details||{},L=Number(d.length),W=Number(d.width),H=Number(d.height);if(!(L>0&&W>0&&H>0)){sideLinked=false;break;}
    for(let q=0;q<countOf(item);q++){const n=sideNodes[k++],rect=footingAt(n.x,n.y,L,W,Math.max(Lc,Number(d.foundationColumnLength)||0),Math.max(Wc,Number(d.foundationColumnWidth)||0),item.position||{});if(!rect){sideLinked=false;break;}
-    pending.push({item:{...item,gridGenerated:true,gridKind:'foundation',gridLabel:gridAxisLabel(n.side==='L'?0:xs.length-1)+'-'+(n.j+1)+' · E'+n.side},sourceItem:item,index:items.indexOf(item),x:rect.x,y:rect.y,z:-H,L,W,H,color:colors.foundations,side:n.side,axisIndex:n.j,i:n.i,j:n.j,columnX:n.x,columnY:n.y});
+    pending.push({item:{...item,gridGenerated:true,gridKind:'foundation',gridLabel:gridAxisLabel(n.i)+'-'+(n.j+1)+' · E'+n.side},sourceItem:item,index:items.indexOf(item),x:rect.x,y:rect.y,z:-H,L,W,H,color:colors.foundations,side:n.side,axisIndex:n.j,i:n.i,j:n.j,columnX:n.x,columnY:n.y});
    }if(!sideLinked)break;
   }
   if(sideLinked){result.push(...pending);sideGroup.forEach(item=>linkedItems.add(item));}
