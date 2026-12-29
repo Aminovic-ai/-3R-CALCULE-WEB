@@ -627,7 +627,9 @@ for(const beam of perimeterBeams){
   assert.ok(Math.abs(beam.y-(Math.min(start.y,end.y)-0.15))<1e-9&&Math.abs(beam.W-(dy+0.3))<1e-9,'Y redressement must extend to both column faces');
   assert.ok(Math.abs(beam.L-0.3)<1e-9&&Math.abs(beam.x-(start.x-0.15))<1e-9,'Y redressement must keep the saved width centered on its axis');
  }
- assert.ok(Math.abs(beam.z)<1e-9,'without necks, redressement elevation must use the actual footing top, not an invented level');
+ const connectedFootings=beam.connectedFootingLabels.map(label=>perimeterFootings.find(s=>s.item.gridLabel===label));
+ assert.ok(connectedFootings.every(s=>s),'legacy redressement must resolve both actual connected footings');
+ assert.ok(connectedFootings.every(s=>Math.abs(beam.z-s.z)<1e-9),'without necks, redressement beam underside must align with the actual footing underside');
 }
 
 const equalNeckPerimeterItems=[
