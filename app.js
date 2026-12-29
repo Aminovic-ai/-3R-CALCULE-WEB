@@ -709,13 +709,16 @@ function projectGridLinkedShapes(p,items,colors){
    for(let q=0;q<countOf(item);q++){
     const pair=pairs[cursor++];if(!pair)break;
     const {side,central,axis}=pair;
-    const x0=axis==='x'?Math.min(side.columnX,central.columnX)-Lc/2:side.columnX-bw/2;
-    const x1=axis==='x'?Math.max(side.columnX,central.columnX)+Lc/2:x0+bw;
-    const y0=axis==='x'?side.columnY-bw/2:Math.min(side.columnY,central.columnY)-Wc/2;
-    const y1=axis==='x'?y0+bw:Math.max(side.columnY,central.columnY)+Wc/2;
-    if(x1<=x0||y1<=y0)continue;
     const sideNeck=neckShapes.find(n=>Math.abs(n.columnX-side.columnX)<1e-6&&Math.abs(n.columnY-side.columnY)<1e-6);
     const centralNeck=neckShapes.find(n=>Math.abs(n.columnX-central.columnX)<1e-6&&Math.abs(n.columnY-central.columnY)<1e-6);
+    const sideNeckL=sideNeck?.L||Lc,centralNeckL=centralNeck?.L||Lc;
+    const sideNeckW=sideNeck?.W||Wc,centralNeckW=centralNeck?.W||Wc;
+    // Extend the strap beam to the actual neck faces, not merely the column faces.
+    const x0=axis==='x'?Math.min(side.columnX-sideNeckL/2,central.columnX-centralNeckL/2):side.columnX-bw/2;
+    const x1=axis==='x'?Math.max(side.columnX+sideNeckL/2,central.columnX+centralNeckL/2):x0+bw;
+    const y0=axis==='x'?side.columnY-bw/2:Math.min(side.columnY-sideNeckW/2,central.columnY-centralNeckW/2);
+    const y1=axis==='x'?y0+bw:Math.max(side.columnY+sideNeckW/2,central.columnY+centralNeckW/2);
+    if(x1<=x0||y1<=y0)continue;
     // If neck data exists at either end, require complete and level support at both ends.
     // Never place a redressement beam at the higher neck top by assumption.
     if(Boolean(sideNeck)!==Boolean(centralNeck))continue;
