@@ -633,8 +633,8 @@ for(const beam of perimeterBeams){
 }
 
 const equalNeckPerimeterItems=[
- {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:12,length:1.8,width:1.8,height:0.3,foundationColumnLength:0.5,foundationColumnWidth:0.5,foundationColumnHeight:0.7}},
- {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:4,length:1.8,width:1.8,height:0.3,foundationColumnLength:0.5,foundationColumnWidth:0.5,foundationColumnHeight:0.7}},
+ {tool:'foundations',position:{modelRole:'sideEccentric'},details:{count:12,length:1.8,width:1.8,height:0.3,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.7}},
+ {tool:'foundations',position:{modelRole:'centralFooting'},details:{count:4,length:1.8,width:1.8,height:0.3,foundationColumnLength:0.3,foundationColumnWidth:0.3,foundationColumnHeight:0.7}},
  {tool:'beam',position:{modelRole:'redressBeam'},details:{count:16,width:0.3,height:0.4}}
 ];
 const equalNeckPerimeter=projectGridLinkedShapes({grid:structuralGrid,site:{width:10,length:15}},equalNeckPerimeterItems,{column:'#1',foundations:'#2',beam:'#3',voile:'#4'});
