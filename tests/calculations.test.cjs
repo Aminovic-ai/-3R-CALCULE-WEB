@@ -966,7 +966,7 @@ assert.ok(app.includes('function foundationNumberList(raw,maxId)')&&app.includes
 assert.ok(app.includes('data-foundation-create')&&app.includes("next.foundations.push({id:id++,x:null,y:null,L,W,H,boundary:'inside'})"),'bulk footing creation must assign stable sequential numbers without inventing positions');
 assert.ok(app.includes('data-foundation-boundary')&&app.includes("set.has(f.id)?{...f,boundary:mode}:f"),'boundary mode must apply only to the selected footing numbers');
 assert.ok(app.includes("raw===undefined||String(raw).trim()===''")&&app.includes("return NaN"),'blank X/Y coordinates must be rejected rather than silently converted to zero');
-assert.ok(app.includes('data-foundation-connect')&&app.includes("next.connections.push({ids,type,width,height,levelDatum:type==='tieBeam'?'footing-bottom':'axis'})"),'connection groups must be saved from explicitly selected footing numbers');
+assert.ok(app.includes('data-foundation-connect')&&app.includes('for(const pair of pairs)next.connections.push({ids:pair,type,width,height,levelDatum:type===\'tieBeam\'?\'footing-bottom\':\'axis\'})'),'each table row must save one explicit pair of footing numbers');
 assert.ok(app.includes("['groundBeamStage','tieBeamStage','numberedTieBeam'].includes(stage)"),'the 3D foundations view must display numbered tie beams as well as grid tie beams');
 
 assert.ok(app.includes('function projectNumberedFoundationDrawing2D(p)')&&app.includes('projectNumberedFoundationDrawing2D(p);'),'numbered footing layout must appear on the project 2D drawing even when the project has no grid axes');
