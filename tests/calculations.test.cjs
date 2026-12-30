@@ -1037,3 +1037,9 @@ assert.ok(app.includes("type==='beam'?(Number.isFinite(Number(a.axisX))?Number(a
 assert.ok(app.includes("c.type==='tieBeam'?(Number.isFinite(Number(a.axisX))?Number(a.axisX):Number(a.x))"),'2D tie beams must use the fixed column axes rather than shifted eccentric footing centres');
 assert.ok(app.includes("القاعدة الشريطية تصل بين مركزي القاعدتين"),'the 2D plan must distinguish tie-beam axis connections from strip-footing centre connections');
 assert.ok(sw.includes('3r-calcule-pwa-v254'),'offline cache must match tie-beam axis alignment');
+
+// Numbered tie-beam pairing and section display regressions.
+assert.ok(app.includes("eccentric(pair[0])===eccentric(pair[1])"),'a numbered tie beam must connect exactly one eccentric side footing and one centered footing');
+assert.ok(app.includes("positionMode==='eccentric'"),'tie-beam validation must use the saved eccentric footing designation');
+assert.ok(app.includes("Math.round(Number(c.width)*100)+' × '+Math.round(Number(c.height)*100)+' cm"),'saved tie-beam section width and height must be shown in the connection summary');
+assert.ok(app.includes("Math.round(Number(c.width)*100)+'×'+Math.round(Number(c.height)*100)+' cm"),'2D tie-beam plan must label the actual section width and height');
