@@ -1055,6 +1055,6 @@ assert.match(app, /قائمة اختيارية ومطوية/);
 
 // v257: lateral rows along the 14 m sides shift inward on X, not on Y.
 assert.ok(app.includes('leftDistance=Math.abs(axisX),rightDistance=Math.abs(siteW-axisX),left=leftDistance<=rightDistance'),'side footing placement must identify left/right boundaries using X');
-assert.ok(app.includes('centerX=left?L/2:siteW-L/2,offsetX=centerX-axisX,y=axisY'),'side footings must shift only in X while preserving the column Y axis');
+assert.ok(app.includes('centerX=left?L/2:siteW-L/2,offsetX=centerX-axisX')&&app.includes('x:centerX,y:axisY'),'side footings must shift only in X while preserving the column Y axis');
 assert.ok(app.includes('offsetX,offsetY:0,positionMode:Math.abs(offsetX)>1e-8?\'eccentric\':\'centered\',x:centerX,y:axisY,boundary:\'inside\''),'side footing centre and eccentric offset must be saved on X');
 assert.ok(app.includes('axisY-W/2< -1e-7||axisY+W/2>siteL+1e-7')&&app.includes('centerX-L/2< -1e-7||centerX+L/2>siteW+1e-7'),'side footing must fit fully within 10x14 plot boundaries');
