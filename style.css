@@ -1429,19 +1429,19 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .foundation-number-panel [data-foundation-drag]{cursor:grab;touch-action:none}
 .foundation-number-panel [data-foundation-drag]:active{cursor:grabbing}
 
-/* v260: larger, touch-scrollable numbered foundation plan on phones */
+/* v261: portrait-scaled numbered footing plan; use the full phone width */
 .foundation-number-panel .project-grid-plan{
  width:100%;max-width:100%;box-sizing:border-box;overflow:auto;
  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
  scrollbar-width:thin;scrollbar-color:#9aafc4 #edf3f8;
 }
 .foundation-number-panel .project-grid-plan svg{
- display:block;width:100%;max-width:760px;min-width:0;height:auto;margin:0 auto;
+ display:block;width:100%;max-width:760px;min-width:0;height:auto;max-height:none;margin:0 auto;
 }
 @media(max-width:650px){
  .foundation-number-panel .project-grid-plan{padding:8px;touch-action:pan-x pan-y}
  .foundation-number-panel .project-grid-plan svg{
-  width:720px;min-width:720px;max-width:none;height:460px;margin:0;
+  width:100%;min-width:0;max-width:100%;height:auto;max-height:none;margin:0;
   touch-action:pan-x pan-y;
  }
  .foundation-number-panel .foundation-drag-hint{
