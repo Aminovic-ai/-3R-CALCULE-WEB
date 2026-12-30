@@ -514,7 +514,7 @@ assert.ok(app.includes("data-model-rotate")&&app.includes('projectModelAngle'),'
 assert.ok(app.includes("z:Number(pos.z||0)-(item.tool==='excavation'?H:0)"),'excavation geometry must extend downward from the entered ground elevation');
 assert.ok(app.includes('const placementGroups=new Map()')&&app.includes('const stacked='),'model must detect elements sharing identical placement coordinates');
 assert.ok(indexHtml.includes('id="modelX"')&&indexHtml.includes('id="modelY"')&&indexHtml.includes('id="modelZ"'),'calculator must collect all three placement coordinates');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v258'),'service worker cache must refresh for the new model feature');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v259'),'service worker cache must refresh for the new model feature');
 
 // Project axis grid: unequal spacings define column intersections and feed the 3D model.
 assert.ok(app.includes('function parseGridSpacing(value)')&&app.includes('function projectGridMarkup(p)'), 'project must provide a compact unequal-spacing axis-grid editor');
@@ -536,7 +536,7 @@ assert.ok(app.includes('columnWidthM:widthCm/100')&&app.includes('columnLengthM:
 assert.ok(!app.includes('id="gridColumnHeight"'), 'plot setup must not ask for column height');
 assert.ok(app.includes("gridGenerated:true,gridKind:'column',gridLabel:n.label"), 'grid intersections must generate columns in the 3D model');
 assert.ok(app.includes('data-grid-save')&&app.includes('data-grid-clear'), 'project grid editor must save and clear its layout');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v258'), 'service worker cache must advance for the axis grid feature');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v259'), 'service worker cache must advance for the axis grid feature');
 
  // Grid-linked structural model regression tests.
 assert.ok(app.includes('function projectGridLinkedShapes(p,items,colors)'), 'project grid must generate connected structural geometry');
@@ -558,7 +558,7 @@ assert.ok(app.includes('beamsLinked:Object.values(beamStageLinks).some(Boolean)'
 assert.ok(app.includes("x.tool==='foundations'||x.tool==='beam'||x.tool==='slab'"), 'unlinked floor and roof slabs must be included in the 3D model warning');
 assert.ok(app.includes("gridKind:'beam'")&&app.includes("gridKind:'foundation'"), 'automatically linked beams and foundations must be identifiable in the 3D model');
 assert.ok(app.includes('gridLinkManual'), 'model must warn when foundation or beam quantities do not match the grid');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v258'), 'service worker cache must advance for structural linking');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v259'), 'service worker cache must advance for structural linking');
 
 
 // Dedicated 3D project page consumes saved calculation dimensions and concrete/rebar totals.
@@ -609,7 +609,7 @@ assert.ok(app.includes('gridExceedsSite:"توزيع المحاور يتجاوز 
 assert.ok(app.includes('columnWidthCm:30,columnLengthCm:30,columnWidthM:0.30,columnLengthM:0.30,columnHeightM:3'), 'Amine demo must configure 16 columns of 30x30cm and 3m height');
 assert.ok(app.includes("$('#createAminDemo').onclick=createAminDemoProject"), 'the Amine demo button must create/open the saved example');
 assert.ok(page.includes('id="createAminDemo"'), 'the project list must expose the Amine demo button');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v258'), 'service worker cache must advance for the Amine demo project');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v259'), 'service worker cache must advance for the Amine demo project');
 
 
 // Structural layout roles: eccentric frontage footings, their one-to-one interior partners,
@@ -619,7 +619,7 @@ assert.ok(app.includes('rearStrip')&&app.includes('rearVoile'),'3D model must su
 assert.ok(app.includes("sideEccentric")&&app.includes("centralFooting"),'side and central footing roles must be available');
 assert.ok(app.includes("gridKind:'redress'"),'redressement beams must be separate model elements');
 assert.ok(app.includes('modelRole:$(\'#modelRole\')?.value||\'\''),'saved calculation must retain its 3D structural role');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v258'),'service worker cache must advance for structural model roles');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('3r-calcule-pwa-v259'),'service worker cache must advance for structural model roles');
 
 // Structural model geometry regression coverage
 
