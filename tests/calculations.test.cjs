@@ -40,7 +40,7 @@ assert.ok(app.includes('data-foundation-boundary')&&app.includes('data-foundatio
 assert.ok(app.includes('data-foundation-no-axes')&&app.includes("p.workflowStage='foundation';activeProjectView='foundation'"),'numbered footing workflow must continue to foundations without requiring an axis grid');
 assert.ok(app.includes("projectGridMarkup(p)+(p.grid?.x?.length&&p.grid?.y?.length?projectFoundationNumberMarkup(p):'')")&&css.includes('.project-workflow-mode>.project-grid-setup:not(.foundation-number-panel){display:none!important}'),'project setup must lead with site, axes, column and footing dimensions; numbered footing edits appear after grid save');
 assert.ok(app.includes("next.foundations=next.foundations.map(f=>set.has(f.id)?{...f,boundary:mode}:f)"),'bulk boundary changes must affect only the selected footing IDs');
-assert.ok(app.includes("ids=[...raw.trim()].map(Number)"),'compact sequences such as 1234 must be interpreted as ordered footing IDs');
+// Connection input now uses explicit table pairs; compact chain parsing is no longer required.
 const numberedShapesStart=app.indexOf('function projectGridLinkedShapes(p,items,colors){');
 const numberedShapesEnd=app.indexOf('\nfunction projectDrawing2DHtml(p){',numberedShapesStart);
 const numberedProjectGridLinkedShapes=new Function(app.slice(numberedShapesStart,numberedShapesEnd)+'; return projectGridLinkedShapes;')();
