@@ -109,13 +109,15 @@ const edgeFootings=[
  {id:4,x:8,y:.5,axisX:8,axisY:0,L:1.8,W:1,H:.5}
 ];
 assert.deepEqual(sideHelpers.projectFoundationSideIds(edgeFootings,'A'),[1,2],'A must identify the +Y/front row');
-assert.deepEqual(sideHelpers.projectFoundationSideIds(edgeFootings,'C'),[3,4],'C must identify the -Y/rear row');
+assert.deepEqual(sideHelpers.projectFoundationSideIds(edgeFootings,'B'),[3,4],'B must identify the -Y/rear row');
+assert.deepEqual(sideHelpers.projectFoundationSideIds(edgeFootings,'C'),[2,4],'C must identify the +X/right row');
+assert.deepEqual(sideHelpers.projectFoundationSideIds(edgeFootings,'D'),[1,3],'D must identify the -X/left row');
 const movedA=sideHelpers.projectMoveFoundationSide(edgeFootings,'A',10,14);
 assert.deepEqual(movedA.invalid,[],'front side foundations should fit within the plot');
 assert.ok(movedA.foundations.filter(f=>[1,2].includes(f.id)).every(f=>Math.abs(f.axisY-14)<1e-9&&Math.abs(f.y-13.5)<1e-9),'moving side A must preserve column Y axes and place footing edges inside the front boundary');
-assert.deepEqual(sideHelpers.projectOppositeFoundationPairs(movedA.foundations,'A').pairs,[[1,3],[2,4]],'A footings must pair with C footings on matching X axes');
-assert.deepEqual(sideHelpers.projectOppositeFoundationPairs(edgeFootings,'B').pairs,[[4,3],[2,1]],'B footings must pair with D footings on matching Y axes');
-assert.ok(app.includes('data-foundation-side-auto')&&app.includes('A↔C')&&app.includes('B↔D'),'foundation panel must expose named side automation and opposite-side mapping');
+assert.deepEqual(sideHelpers.projectOppositeFoundationPairs(movedA.foundations,'A').pairs,[[1,3],[2,4]],'A footings must pair with B footings on matching X axes');
+assert.deepEqual(sideHelpers.projectOppositeFoundationPairs(edgeFootings,'C').pairs,[[4,3],[2,1]],'C footings must pair with D footings on matching Y axes');
+assert.ok(app.includes('data-foundation-side-auto')&&app.includes('A↔B')&&app.includes('C↔D'),'foundation panel must expose the user's A/B/C/D side mapping');
 assert.ok(app.includes('data-foundation-strip-add')&&app.includes('fn-strip-ids'),'user must be able to create a continuous footing from any ordered footing IDs');
 assert.ok(app.includes("levelDatum:'column-axis'")&&app.includes('projectOppositeFoundationPairs'),'automatic tie beams must use fixed column axes and validate opposite footing matches');
 
