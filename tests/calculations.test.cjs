@@ -1081,5 +1081,5 @@ assert.match(app, /قائمة اختيارية ومطوية/);
 // v258: named sides A/B/C/D are handled by axis-aware movement and opposite-side matching.
 assert.ok(app.includes('function projectFoundationSideIds(')&&app.includes("if(side==='A')y=siteL-W/2")&&app.includes("if(side==='D')x=L/2"),'all four property sides must shift their footing footprints inward on the correct axis');
 assert.ok(app.includes('return{...f,axisX,axisY,x,y,offsetX:x-axisX,offsetY:y-axisY'),'side movement must preserve the saved column axes while storing both footing offsets');
-assert.ok(app.includes('projectOppositeFoundationPairs(moved.foundations,side)')&&app.includes('A↔C')&&app.includes('B↔D'),'named sides must automatically match their opposite rows');
+assert.ok(app.includes('projectOppositeFoundationPairs(moved.foundations,side)')&&app.includes('A↔B')&&app.includes('C↔D'),'named sides must automatically match their opposite rows');
 assert.ok(app.includes("levelDatum:'column-axis'")&&app.includes('automaticSide:side'),'automatic opposite-side tie beams must be recorded as column-axis connections');
