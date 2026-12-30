@@ -120,7 +120,7 @@ assert.deepEqual(sideHelpers.projectOppositeFoundationPairs(edgeFootings,'C').pa
 assert.ok(app.includes('data-foundation-plan-svg')&&app.includes('data-foundation-drag')&&app.includes('finishFoundationDrag'),'foundation panel must support direct drag positioning of numbered footings');
 assert.ok(app.includes('foundation-drag-hint')&&app.includes('fn-ox-')&&app.includes('data-foundation-layout-save'),'dragged footing offsets must be reviewable and explicitly saved');
 assert.ok(app.includes('data-foundation-strip-add')&&app.includes('fn-strip-ids'),'user must be able to create a continuous footing from any ordered footing IDs');
-assert.ok(app.includes("levelDatum:'column-axis'")&&app.includes('projectOppositeFoundationPairs'),'automatic tie beams must use fixed column axes and validate opposite footing matches');
+assert.ok(app.includes('data-foundation-axis-x')&&app.includes('data-foundation-axis-y')&&app.includes('f.axisX=axisX;f.axisY=axisY'),'dragging must retain each column axis independently from its footing centre');
 
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
 const defaultsStart=app.indexOf('const fieldDefaults={');
