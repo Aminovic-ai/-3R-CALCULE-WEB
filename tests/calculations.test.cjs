@@ -1085,3 +1085,9 @@ assert.ok(app.includes('return{...f,axisX,axisY,x,y,offsetX:x-axisX,offsetY:y-ax
 assert.ok(app.includes('data-foundation-plan-svg')&&app.includes('finishFoundationDrag')&&app.includes('f.offsetX=f.x-axisX'),'foundation positions must be adjusted by dragging while column axes stay fixed');
 assert.ok(!app.includes('data-foundation-side-auto')&&!app.includes('fn-side-select'),'manual dragging must replace the automatic A/B/C/D side selector');
 assert.ok(app.includes('data-foundation-guide')&&app.includes('data-foundation-layout-save'),'dragging must show a guide and require an explicit save');
+
+// v259: touch dragging must not be cancelled by vertical browser panning; pointer movement and release are tracked at window level.
+assert.ok(css.includes('touch-action:none!important')&&css.includes('overscroll-behavior:contain'),'the numbered footing plan must disable browser touch gestures while dragging');
+assert.ok(app.includes("window.addEventListener('pointermove',ev=>{")&&app.includes("window.addEventListener('pointerup',finishFoundationDrag)"),'foundation drag must continue tracking pointer movement and release even when the pointer leaves the SVG');
+assert.ok(app.includes("try{foundationPlanSvg.setPointerCapture(ev.pointerId)}catch{}"),'pointer capture failure must not abort drag initialization');
+assert.ok(sw.includes('3r-calcule-pwa-v259'),'offline cache must refresh the corrected touch dragging behavior');
