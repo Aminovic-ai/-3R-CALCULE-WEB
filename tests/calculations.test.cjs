@@ -992,8 +992,8 @@ assert.ok(app.includes('id="fn-x-')&&app.includes('id="fn-y-')&&app.includes('re
 assert.ok(app.includes('numberedFootingConcrete')&&app.includes('Number(f.L)*Number(f.W)*Number(f.H)'),'project totals and printable report must include concrete volume of numbered footings');
 
 // Tie-beam safety: reject different footing bottom levels and coincident consecutive centers.
-assert.ok(app.includes("type==='tieBeam'&&selected.some(f=>Math.abs(Number(f.H)-Number(selected[0].H))>1e-6)"),'tie beams must not be generated across different footing bottom levels');
-assert.ok(app.includes("Math.hypot(Number(selected[i+1].x)-Number(selected[i].x),Number(selected[i+1].y)-Number(selected[i].y))<1e-7"),'connection chains must reject consecutive footings with coincident centers');
+assert.ok(app.includes("type==='tieBeam'&&selected.some(pair=>Math.abs(Number(pair[0].H)-Number(pair[1].H))>1e-6)"),'tie beams must not be generated across different footing bottom levels');
+assert.ok(app.includes("Math.hypot(Number(pair[1].x)-Number(pair[0].x),Number(pair[1].y)-Number(pair[0].y))<1e-7"),'connection chains must reject consecutive footings with coincident centers');
 assert.ok(app.includes("levelDatum:type==='tieBeam'?'footing-bottom':'axis'"),'saved tie beams must record the footing-bottom vertical datum');
 
 // Numbered footing reinforcement regression: each footing is calculated from its own dimensions and saved cut/stock plan.
