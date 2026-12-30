@@ -1205,9 +1205,9 @@ function renderProjectDetail(index){
    const id=Number(target.dataset.foundationDrag),f=(p.foundationLayout?.foundations||[]).find(item=>Number(item.id)===id);if(!f)return;
    const pt=svgPoint(ev),scale=Number(foundationPlanSvg.dataset.planScale),ox=Number(foundationPlanSvg.dataset.planOx),oy=Number(foundationPlanSvg.dataset.planOy),height=Number(foundationPlanSvg.dataset.planHeight);
    footingDrag={id,target,pointerId:ev.pointerId,startPoint:pt,startX:Number(f.x),startY:Number(f.y),axisX:Number.isFinite(Number(f.axisX))?Number(f.axisX):Number(f.x)-Number(f.offsetX||0),axisY:Number.isFinite(Number(f.axisY))?Number(f.axisY):Number(f.y)-Number(f.offsetY||0),scale,ox,oy,height,dx:0,dy:0};
-   target.style.cursor='grabbing';foundationPlanSvg.setPointerCapture(ev.pointerId);ev.preventDefault();
+   target.style.cursor='grabbing';ev.preventDefault();try{foundationPlanSvg.setPointerCapture(ev.pointerId)}catch{}
   });
-  foundationPlanSvg.addEventListener('pointermove',ev=>{
+  window.addEventListener('pointermove',ev=>{
    if(!footingDrag||footingDrag.pointerId!==ev.pointerId)return;
    const d=footingDrag,pt=svgPoint(ev),dx=(pt.x-d.startPoint.x)/d.scale,dy=-(pt.y-d.startPoint.y)/d.scale,f=(p.foundationLayout?.foundations||[]).find(item=>Number(item.id)===d.id);if(!f)return;
    const L=Number(f.L),W=Number(f.W),siteW=Number(p.site?.width)||10,siteL=Number(p.site?.length)||14,boundary=String(f.boundary||'inside'),allow=side=>boundary==='outsideAll'||boundary.split(',').includes(side);
@@ -1227,7 +1227,7 @@ function renderProjectDetail(index){
    const oxInput=root.querySelector('#fn-ox-'+d.id),oyInput=root.querySelector('#fn-oy-'+d.id),xInput=root.querySelector('#fn-x-'+d.id),yInput=root.querySelector('#fn-y-'+d.id);if(oxInput)oxInput.value=String(f.offsetX);if(oyInput)oyInput.value=String(f.offsetY);if(xInput)xInput.value=String(f.x);if(yInput)yInput.value=String(f.y);
    renderProjectDetail(index);
   };
-  foundationPlanSvg.addEventListener('pointerup',finishFoundationDrag);foundationPlanSvg.addEventListener('pointercancel',finishFoundationDrag);
+  window.addEventListener('pointerup',finishFoundationDrag);window.addEventListener('pointercancel',finishFoundationDrag);
  }
  const modelSvg=root.querySelector('[data-model-svg]');if(modelSvg){let drag=null;const applyView=()=>{const w=Number(modelSvg.dataset.modelBaseWidth),h=Number(modelSvg.dataset.modelBaseHeight),vw=w/modelZoom,vh=h/modelZoom;modelSvg.setAttribute('viewBox',(((w-vw)/2)+modelPanX)+' '+(((h-vh)/2)+modelPanY)+' '+vw+' '+vh)};modelSvg.addEventListener('pointerdown',ev=>{if(ev.button!==undefined&&ev.button!==0)return;drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,panX:modelPanX,panY:modelPanY};modelSvg.setPointerCapture(ev.pointerId);});modelSvg.addEventListener('pointermove',ev=>{if(!drag||drag.id!==ev.pointerId)return;const r=modelSvg.getBoundingClientRect(),w=Number(modelSvg.dataset.modelBaseWidth),h=Number(modelSvg.dataset.modelBaseHeight);modelPanX=drag.panX-(ev.clientX-drag.x)*(w/modelZoom/Math.max(1,r.width));modelPanY=drag.panY-(ev.clientY-drag.y)*(h/modelZoom/Math.max(1,r.height));applyView();});const stopDrag=ev=>{if(drag&&drag.id===ev.pointerId)drag=null};modelSvg.addEventListener('pointerup',stopDrag);modelSvg.addEventListener('pointercancel',stopDrag);}
  root.querySelectorAll('[data-project-back]').forEach(b=>b.onclick=showProjectList);
