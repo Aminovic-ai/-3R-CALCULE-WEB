@@ -1035,4 +1035,4 @@ assert.ok(app.includes("axisX:Number.isFinite(Number(f.axisX))?Number(f.axisX):x
 assert.ok(app.includes("type==='beam'?(Number.isFinite(Number(a.axisX))?Number(a.axisX):Number(a.x))"),'3D tie beams must use the fixed column axes rather than shifted eccentric footing centres');
 assert.ok(app.includes("c.type==='tieBeam'?(Number.isFinite(Number(a.axisX))?Number(a.axisX):Number(a.x))"),'2D tie beams must use the fixed column axes rather than shifted eccentric footing centres');
 assert.ok(app.includes("القاعدة الشريطية تصل بين مركزي القاعدتين"),'the 2D plan must distinguish tie-beam axis connections from strip-footing centre connections');
-assert.ok(sw.includes('3r-calcule-pwa-v252'),'offline cache must match tie-beam axis alignment');
+assert.ok(sw.includes('3r-calcule-pwa-v253'),'offline cache must match tie-beam axis alignment');
