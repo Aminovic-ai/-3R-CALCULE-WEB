@@ -975,7 +975,7 @@ assert.ok(app.includes("stage:type==='strip'?'numberedStrip':'numberedTieBeam'")
 assert.ok(sw.includes('3r-calcule-pwa-v253'),'offline cache must be bumped for the numbered footing drawing and 3D integration');
 
 
-assert.ok(app.includes('function projectTieBeamSection(p,a,b)')&&app.includes('clearLength=len-2*trimA')&&app.includes('L:clearLength,W:width'),'numbered 3D tie beams must stop at the column faces and use the clear face-to-face length');
+assert.ok(app.includes('function projectTieBeamSection(p,a,b)')&&app.includes('clearLength=length-trimA-trimB')&&app.includes('L:clearLength,W:width'),'numbered 3D tie beams must stop at the column faces and use the clear face-to-face length');
 assert.ok(app.includes('clearLen=len-2*trim')&&app.includes('sx0+nx,sy0+ny')&&app.includes('projectTieBeamSection(p,a,b)'),'numbered 2D tie beams must stop at the column faces using the same column section');
 assert.ok(app.includes('عارضة الربط تصل بين وجهي العمودين')&&app.includes('Les longrines relient les faces des poteaux'),'the drawing legend must describe face-to-face column connections');
 assert.ok(app.includes("if(unauthorized.length){alert(")&&app.includes("return}\n  p.foundationLayout=next;if(!save())"),'a footing that crosses an unapproved property edge must not be saved');
