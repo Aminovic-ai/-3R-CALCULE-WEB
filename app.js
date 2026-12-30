@@ -1095,7 +1095,7 @@ function renderProjectDetail(index){
   const siteW=Number(p.site?.width)||10,siteL=Number(p.site?.length)||14,selected=new Set(ids),old=p.foundationLayout,next=JSON.parse(JSON.stringify(layout));let invalid=[];
   next.foundations=next.foundations.map(f=>{
    if(!selected.has(f.id))return f;
-   const axisX=Number.isFinite(Number(f.axisX))?Number(f.axisX):Number(f.x)-Number(f.offsetX||0),axisY=Number.isFinite(Number(f.axisY))?Number(f.axisY):Number(f.y)-Number(f.offsetY||0),L=Number(f.L),W=Number(f.W);
+   const axisX=f.axisX!==null&&f.axisX!==undefined&&Number.isFinite(Number(f.axisX))?Number(f.axisX):f.x!==null&&f.x!==undefined&&Number.isFinite(Number(f.x))?Number(f.x)-Number(f.offsetX||0):NaN,axisY=f.axisY!==null&&f.axisY!==undefined&&Number.isFinite(Number(f.axisY))?Number(f.axisY):f.y!==null&&f.y!==undefined&&Number.isFinite(Number(f.y))?Number(f.y)-Number(f.offsetY||0):NaN,L=Number(f.L),W=Number(f.W);
    if(![axisX,axisY,L,W].every(Number.isFinite)||!(L>0&&W>0)){invalid.push(f.id);return f}
    const frontDistance=Math.abs(siteL-axisY),rearDistance=Math.abs(axisY),front=frontDistance<=rearDistance,centerY=front?siteL-W/2:W/2,offsetY=centerY-axisY,x=axisX;
    if(x-L/2< -1e-7||x+L/2>siteW+1e-7||centerY-W/2< -1e-7||centerY+W/2>siteL+1e-7||axisY<centerY-W/2-1e-7||axisY>centerY+W/2+1e-7){invalid.push(f.id);return f}
