@@ -1053,14 +1053,6 @@ assert.match(app, /foundation-edit-tools/);
 assert.match(app, /قائمة اختيارية ومطوية/);
 
 
-// v256: front/rear numbered footings shift inward on Y only; axes and X positions remain fixed.
-assert.ok(app.includes('data-foundation-inward')&&app.includes('fn-inward-ids'),'numbered footing workflow must offer a bulk inward-placement action by footing number');
-assert.ok(app.includes('leftDistance=Math.abs(axisX),rightDistance=Math.abs(siteW-axisX),left=leftDistance<=rightDistance'),'inward placement must identify front (+Y) or rear (-Y) from the nearest Y boundary');
-assert.ok(app.includes('centerX=left?L/2:siteW-L/2,offsetX=centerX-axisX,y=axisY'),'front/rear footings must shift only in Y while keeping the column X axis fixed');
-assert.ok(app.includes('offsetX:0,offsetY,positionMode:Math.abs(offsetY)>1e-8?\'eccentric\':\'centered\',x,y:centerY,boundary:\'inside\''),'automatic inward placement must save the true footing centre and mark the footing as inside the plot');
-assert.ok(app.includes('centerX-L/2< -1e-7||centerX+L/2>siteW+1e-7')&&app.includes('axisY-W/2< -1e-7||axisY+W/2>siteL+1e-7'),'inward placement must reject any footing that still crosses a plot boundary');
-assert.ok(app.includes('f.x!==null&&f.x!==undefined')&&app.includes('f.y!==null&&f.y!==undefined'),'inward placement must reject footings without saved axis coordinates');
-
 // v257: lateral rows along the 14 m sides shift inward on X, not on Y.
 assert.ok(app.includes('leftDistance=Math.abs(axisX),rightDistance=Math.abs(siteW-axisX),left=leftDistance<=rightDistance'),'side footing placement must identify left/right boundaries using X');
 assert.ok(app.includes('centerX=left?L/2:siteW-L/2,offsetX=centerX-axisX,y=axisY'),'side footings must shift only in X while preserving the column Y axis');
