@@ -205,7 +205,7 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v253'),'offline cache must be bumped for the latest installed-app report and concrete updates');
+assert.ok(sw.includes('3r-calcule-pwa-v254'),'offline cache must be bumped for the latest installed-app report and concrete updates');
 assert.ok(page.includes('style.css?v=221'),'the installed app must request the versioned premium theme stylesheet');
 assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes("'./style.css?v=221'"),'offline app shell must precache the exact versioned stylesheet URL requested by the page');
 assert.ok(css.includes('--lux-gold:#b18a43')&&css.includes('Enforce the charcoal + champagne-gold identity'),'the charcoal and gold theme must be enforced after all legacy styles');
@@ -999,10 +999,10 @@ assert.ok(app.includes("levelDatum:type==='tieBeam'?'footing-bottom':'axis'"),'s
 // Numbered footing reinforcement regression: each footing is calculated from its own dimensions and saved cut/stock plan.
 assert.ok(app.includes('data-foundation-rebar="\'+f.id+\'"'),'each numbered footing must expose its own reinforcement calculation action');
 assert.ok(app.includes('CalcEngine.foundationGridTakeoff(Number(f.L),Number(f.W),1,{diameterX,diameterY,spacingXcm,spacingYcm,deductionCm:5,bendLengthCm:20,stockLengthM:12})'),'numbered footing mesh must use the established cover, bend and 12m stock rules');
-assert.ok(app.includes('id="fn-rd-')&&!app.includes('id="fn-rdx-')&&!app.includes('id="fn-rdy-'),'numbered footing mesh must ask for one bar diameter shared by X and Y');
-assert.ok(app.includes("diameterMm=val('rd'),spacingXcm=15,spacingYcm=15,diameterX=diameterMm,diameterY=diameterMm"),'numbered footing mesh must apply the selected diameter and fixed 15 cm spacing in both directions');
+assert.ok(app.includes('id="fn-global-diameter"')&&app.includes('id="fn-global-mesh"')&&app.includes('data-foundation-rebar-all'),'numbered footing reinforcement must use one global diameter and one global mesh selection for every footing');
+assert.ok(app.includes("diameterMm=Number(root.querySelector('#fn-global-diameter')?.value)")&&app.includes("layerCount=mesh==='top-bottom'?2:1")&&app.includes('spacingXcm:15,spacingYcm:15'),'all numbered footings must use the common diameter, selected one/two mesh layers, and fixed 15 cm spacing');
 assert.ok(app.includes('dimension finale − 2,5 cm de chaque côté (5 cm au total) + crochet de 20 cm à chaque extrémité')&&app.includes('البعد النهائي − 2.5 سم من كل جهة (5 سم إجمالاً) + ثنية 20 سم في كل طرف'),'numbered footing panel must disclose the automatic cut-length rule');
-assert.ok(app.includes('target.reinforcement={calculated:true,diameterMm,diameterX,diameterY,spacingXcm,spacingYcm,deductionCm:5,bendLengthCm:20,stockLengthM:12'),'saved numbered footing reinforcement must retain its single selected diameter and fixed spacing');
+assert.ok(app.includes('target.reinforcement={calculated:true,diameterMm,diameterX:diameterMm,diameterY:diameterMm,mesh,layerCount,spacingXcm:15,spacingYcm:15,deductionCm:5,bendLengthCm:20,stockLengthM:12'),'saved numbered footing reinforcement must retain the global diameter, mesh layers and fixed spacing');
 assert.ok(app.includes("f.reinforcement?.weightKg"),'numbered footing reinforcement weight must contribute to project steel totals');
 assert.ok(app.includes("'rebar:'+x.diameter+':bar12'"),'numbered footing 12m bars must contribute to project material requirements');
 
