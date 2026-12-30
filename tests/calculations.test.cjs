@@ -117,7 +117,8 @@ assert.deepEqual(movedA.invalid,[],'front side foundations should fit within the
 assert.ok(movedA.foundations.filter(f=>[1,2].includes(f.id)).every(f=>Math.abs(f.axisY-14)<1e-9&&Math.abs(f.y-13.5)<1e-9),'moving side A must preserve column Y axes and place footing edges inside the front boundary');
 assert.deepEqual(sideHelpers.projectOppositeFoundationPairs(movedA.foundations,'A').pairs,[[1,3],[2,4]],'A footings must pair with B footings on matching X axes');
 assert.deepEqual(sideHelpers.projectOppositeFoundationPairs(edgeFootings,'C').pairs,[[4,3],[2,1]],'C footings must pair with D footings on matching Y axes');
-assert.ok(app.includes('data-foundation-side-auto')&&app.includes('A↔B')&&app.includes('C↔D'),'foundation panel must expose the specified A/B/C/D side mapping');
+assert.ok(app.includes('data-foundation-plan-svg')&&app.includes('data-foundation-drag')&&app.includes('finishFoundationDrag'),'foundation panel must support direct drag positioning of numbered footings');
+assert.ok(app.includes('foundation-drag-hint')&&app.includes('fn-ox-')&&app.includes('data-foundation-layout-save'),'dragged footing offsets must be reviewable and explicitly saved');
 assert.ok(app.includes('data-foundation-strip-add')&&app.includes('fn-strip-ids'),'user must be able to create a continuous footing from any ordered footing IDs');
 assert.ok(app.includes("levelDatum:'column-axis'")&&app.includes('projectOppositeFoundationPairs'),'automatic tie beams must use fixed column axes and validate opposite footing matches');
 
