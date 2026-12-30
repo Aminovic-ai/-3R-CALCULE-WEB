@@ -25,6 +25,9 @@ assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focu
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+assert.ok(app.includes('const paths=[]')&&app.includes('last.ids[last.ids.length-1]===pair[0]')&&app.includes('next.connections.push(path)'),'consecutive numbered footing pairs must be merged into one continuous tie-beam path');
+assert.ok(app.includes("path.ids.length>2")&&app.includes('قواعد المسار المستمر على نفس المنسوب'),'continuous tie-beam paths must validate the level of every footing');
+
 
 // Numbered footing workflow: bulk boundary assignment and ordered connections use IDs.
 const foundationParserStart=app.indexOf('function foundationNumberList(');
@@ -294,7 +297,7 @@ assert.ok(app.includes('data-model-svg')&&app.includes("addEventListener('pointe
 assert.ok(app.includes('depthX>=0?{ids:[1,2,6,5]'),'3D renderer must select the visible X face from the camera angle');
 assert.ok(app.includes('depthY>=0?{ids:[3,2,6,7]'),'3D renderer must select the adjacent visible Y face, not two opposite X faces');
 assert.ok(app.includes('poly(pts,shadeHex(s.color,f.shade),stroke)')&&app.includes('poly(topPts,s.color,stroke)')&&app.includes('labelRecords.join(\'\')'),'3D concrete bodies must render shaded opaque prism faces and optional labels above the model');
-assert.ok(sw.includes('3r-calcule-pwa-v254'), 'offline cache version must match the current PWA release');
+assert.ok(sw.includes('3r-calcule-pwa-v255'), 'offline cache version must match the current PWA release');
 
 assert.ok(app.includes('function projectPurchaseRows(p)'), 'purchase list must calculate shortages from requirements and recorded purchases');
 assert.ok(app.includes('toBuy:Math.max(0,needed-bought)'), 'purchase list must never show negative buy quantities');
@@ -307,7 +310,7 @@ assert.ok(app.includes('@page{size:A4;margin:14mm}'), 'column and beam print rep
 assert.ok(app.includes("Number(a.key.split(':')[1])-Number(b.key.split(':')[1])"), 'rebar purchase rows must be sorted by diameter');
 assert.ok(app.includes('data.legacy?'), 'purchase list must warn about legacy calculations with incomplete material details');
 assert.ok(css.includes('.purchase-list-button{')&&css.includes('@media(max-width:520px){.purchase-list-button'), 'purchase-list action must adapt to mobile layouts');
-assert.ok(sw.includes('3r-calcule-pwa-v254'), 'offline cache must be bumped for v87');
+assert.ok(sw.includes('3r-calcule-pwa-v255'), 'offline cache must be bumped for v87');
 assert.ok(app.includes('data-project-page-back')&&app.includes("root.querySelector('[data-project-page-back]')"), 'project pages must expose a working previous-page control');
 assert.ok(app.includes('data-project-lang')&&app.includes("root.querySelector('[data-project-lang]')")&&app.includes("function toggleLanguage()"), 'project workspace must expose a working Arabic/French language switch');
 assert.ok(app.includes("dataset.projectPage=activeProjectView"), 'project workspace must track the active page');
@@ -320,7 +323,7 @@ assert.ok(app.includes('missingCount')&&app.includes('estimate.complete'), 'miss
 assert.ok(app.includes("priceConcrete")&&app.includes("priceBrick")&&app.includes("priceMortar")&&app.includes("pricePipe")&&app.includes("priceCable")&&app.includes("priceTile")&&app.includes("pricePaint")&&app.includes("pricePlaster"), 'all material types must use existing unit-price fields');
 assert.ok(app.includes("price-bar-'+match[1]"), 'rebar prices must match the 12m bar diameter');
 assert.ok(app.includes('estimateHtml')&&app.includes("Prix unitaire")&&app.includes("Coût estimatif"), 'print list must show unit prices and estimated subtotals');
-assert.ok(sw.includes('3r-calcule-pwa-v254'), 'offline cache must be bumped for v87');
+assert.ok(sw.includes('3r-calcule-pwa-v255'), 'offline cache must be bumped for v87');
 
 assert.ok(app.includes('الأسعار مأخوذة من لوحة أسعار الوحدة المحفوظة على هذا الهاتف')&&app.includes('prix proviennent du référentiel local enregistré sur cet appareil'), 'purchase estimate must disclose its local saved price source');
 
@@ -332,7 +335,7 @@ assert.ok(app.includes('oldQty-Number(record.quantity||0)'), 'deleting a purchas
 assert.ok(app.includes("(p.purchaseLog||[]).reduce((n,x)=>n+Number(x.amountDA||0),0)"), 'actual project budget must include priced material purchases');
 assert.ok(app.includes('سجل المشتريات')&&app.includes('السعر غير مسجل'), 'purchase history must show records with missing prices clearly');
 assert.ok(app.includes('data-purchase-add')&&app.includes('data-purchase-del'), 'purchase register controls must be wired');
-assert.ok(sw.includes('3r-calcule-pwa-v254'), 'offline cache must be bumped for purchase ledger');
+assert.ok(sw.includes('3r-calcule-pwa-v255'), 'offline cache must be bumped for purchase ledger');
 
 assert.ok(app.includes('dateParts=/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/')&&app.includes('check.getFullYear()===year&&check.getMonth()===month-1&&check.getDate()===day'), 'purchase register must validate calendar dates using local date parts without UTC shifts');
 assert.ok(app.includes('now.getFullYear()')&&app.includes('now.getMonth()+1')&&app.includes('now.getDate()'), 'purchase date default must use the phone local date');
@@ -972,7 +975,7 @@ assert.ok(app.includes("['groundBeamStage','tieBeamStage','numberedTieBeam'].inc
 assert.ok(app.includes('function projectNumberedFoundationDrawing2D(p)')&&app.includes('projectNumberedFoundationDrawing2D(p);'),'numbered footing layout must appear on the project 2D drawing even when the project has no grid axes');
 assert.ok(app.includes("gridKind:'foundation',gridLabel:'F'+f.id")&&app.includes("z:-H,L,W,H"),'numbered footing positions must become 3D foundation solids at the footing base level');
 assert.ok(app.includes("stage:type==='strip'?'numberedStrip':'numberedTieBeam'")&&app.includes('rotation,color:type==='),'numbered connections must create correctly oriented 3D tie-beam or strip-foundation solids');
-assert.ok(sw.includes('3r-calcule-pwa-v254'),'offline cache must be bumped for the numbered footing drawing and 3D integration');
+assert.ok(sw.includes('3r-calcule-pwa-v255'),'offline cache must be bumped for the numbered footing drawing and 3D integration');
 
 
 assert.ok(app.includes('function projectTieBeamSection(p,a,b)')&&app.includes('clearLength=length-trimA-trimB')&&app.includes('L:clearLength,W:width'),'numbered 3D tie beams must stop at the column faces and use the clear face-to-face length');
@@ -982,7 +985,7 @@ assert.ok(app.includes("if(unauthorized.length){alert(")&&app.includes("return}\
 assert.ok(!app.includes("const numberedLayout=p.foundationLayout||{},numberedFoundations=numberedLayout.foundations||[];"),'the 3D model must not duplicate numbered footing solids already supplied by projectGridLinkedShapes');
 assert.ok(app.includes("z:-H,L,W,H,color:colors.foundations")&&app.includes("z:-Number(a.H)"),'numbered footing and tie-beam geometry must use the footing bottom elevation, not ground level');
 assert.ok(app.includes("const numbered=projectNumberedFoundationDrawing2D(p);return numbered||")&&app.includes("gridRect+axes+elements+direction+'</svg></div>"),'the numbered plan must appear without axes and must not be duplicated when the axis drawing exists');
-assert.ok(sw.includes('3r-calcule-pwa-v254'),'offline cache must be refreshed after boundary validation and model deduplication');
+assert.ok(sw.includes('3r-calcule-pwa-v255'),'offline cache must be refreshed after boundary validation and model deduplication');
 
 // Axis-driven footing placement: saved grid intersections create the numbered footing centers automatically.
 assert.ok(app.includes('gridGeometry.xPositions.flatMap')&&app.includes('gridGeometry.yPositions.map'),'numbered footing centers must come from every saved X/Y axis intersection');
@@ -1015,7 +1018,7 @@ assert.ok(app.includes('geometryChanged?{reinforcement:null}:{}'),'changing foot
 // 2D connection geometry: rotated tie-beams and strip foundations must use their real plan angle.
 assert.ok(app.includes("const rotation=Number(v.rotation||0)*180/Math.PI,transform=rotation?' transform=\"rotate('"),'the 2D plan must rotate connected beams to match their real X/Y direction');
 assert.ok(app.includes("const rotation=Math.atan2(dy,dx)"),'connection direction must be derived from the actual footing-center coordinates');
-assert.ok(sw.includes('3r-calcule-pwa-v254'),'offline cache must match the accurate 2D connection rendering');
+assert.ok(sw.includes('3r-calcule-pwa-v255'),'offline cache must match the accurate 2D connection rendering');
 
 assert.ok(app.includes('sameDimensions&&prior.reinforcement?{reinforcement:prior.reinforcement}:{}'),'unchanged footing dimensions must preserve the already calculated reinforcement when the grid is saved again');
 
@@ -1026,17 +1029,17 @@ assert.ok(app.includes("id=\"fn-ox-'+f.id+'\"")&&app.includes("id=\"fn-oy-'+f.id
 assert.ok(app.includes("x=axisX+offsetX,y=axisY+offsetY"),'saving footing offsets must derive the concrete centre from the fixed axis');
 assert.ok(app.includes("axisX<x-L/2-1e-7||axisX>x+L/2+1e-7||axisY<y-W/2-1e-7||axisY>y+W/2+1e-7"),'a footing must continue to contain its column axis after eccentric displacement');
 assert.ok(app.includes("Math.abs(ax-f.x)>1e-7||Math.abs(ay-f.y)>1e-7"),'2D drawing must show the offset between the footing centre and the fixed column axis');
-assert.ok(sw.includes('3r-calcule-pwa-v254'),'offline cache must match eccentric footing geometry');
+assert.ok(sw.includes('3r-calcule-pwa-v255'),'offline cache must match eccentric footing geometry');
 
 assert.ok(app.includes("s.item.stage==='numberedFooting'")&&app.includes("project(ax,ay,z)"),'3D foundations view must show the fixed column axis separately from an eccentric numbered footing centre');
-assert.ok(sw.includes('3r-calcule-pwa-v254'),'offline cache must match 3D eccentric footing markers');
+assert.ok(sw.includes('3r-calcule-pwa-v255'),'offline cache must match 3D eccentric footing markers');
 
 assert.ok(app.includes("axisX:Number.isFinite(Number(f.axisX))?Number(f.axisX):x,axisY:Number.isFinite(Number(f.axisY))?Number(f.axisY):y"),'3D footing geometry must retain the real fixed column-axis coordinates for eccentricity markers');
 
 assert.ok(app.includes("type==='beam'?(Number.isFinite(Number(a.axisX))?Number(a.axisX):Number(a.x))"),'3D tie beams must use the fixed column axes rather than shifted eccentric footing centres');
 assert.ok(app.includes("c.type==='tieBeam'?(Number.isFinite(Number(a.axisX))?Number(a.axisX):Number(a.x))"),'2D tie beams must use the fixed column axes rather than shifted eccentric footing centres');
 assert.ok(app.includes("القاعدة الشريطية تصل بين مركزي القاعدتين"),'the 2D plan must distinguish tie-beam axis connections from strip-footing centre connections');
-assert.ok(sw.includes('3r-calcule-pwa-v254'),'offline cache must match tie-beam axis alignment');
+assert.ok(sw.includes('3r-calcule-pwa-v255'),'offline cache must match tie-beam axis alignment');
 
 // Numbered tie-beam pairing and section display regressions.
 assert.ok(app.includes("eccentric(pair[0])===eccentric(pair[1])"),'a numbered tie beam must connect exactly one eccentric side footing and one centered footing');
