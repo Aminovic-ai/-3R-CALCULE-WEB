@@ -43,6 +43,31 @@ assert.ok(app.includes('data-foundation-boundary')&&app.includes('data-foundatio
 assert.ok(app.includes('data-foundation-no-axes')&&app.includes("p.workflowStage='foundation';activeProjectView='foundation'"),'numbered footing workflow must continue to foundations without requiring an axis grid');
 assert.ok(app.includes("projectGridMarkup(p)+(p.grid?.x?.length&&p.grid?.y?.length?projectFoundationNumberMarkup(p):'')")&&css.includes('.project-workflow-mode>.project-grid-setup:not(.foundation-number-panel){display:none!important}'),'project setup must lead with site, axes, column and footing dimensions; numbered footing edits appear after grid save');
 assert.ok(app.includes("next.foundations=next.foundations.map(f=>set.has(f.id)?{...f,boundary:mode}:f)"),'bulk boundary changes must affect only the selected footing IDs');
+// Automatic named-side setback: move only the footing footprint and preserve the column axes and dimensions.
+const sideHelperStart=app.indexOf('function projectFoundationAxis(');
+const sideHelperEnd=app.indexOf('\nfunction projectFoundationNumberMarkup(',sideHelperStart);
+assert.ok(sideHelperStart>=0&&sideHelperEnd>sideHelperStart,'automatic named-side footing helpers must exist');
+const sideHelpers=new Function(app.slice(sideHelperStart,sideHelperEnd)+'; return {projectFoundationAxis,projectFoundationSideIds,projectMoveFoundationSide,projectOppositeFoundationPairs};')();
+const sideTestFoundations=[
+ {id:1,x:2,y:14,axisX:2,axisY:14,L:1.8,W:1.8,H:.5},
+ {id:2,x:8,y:14,axisX:8,axisY:14,L:1.8,W:1.8,H:.5},
+ {id:3,x:2,y:0,axisX:2,axisY:0,L:1.8,W:1.8,H:.5},
+ {id:4,x:8,y:0,axisX:8,axisY:0,L:1.8,W:1.8,H:.5}
+];
+assert.deepEqual(sideHelpers.projectFoundationSideIds(sideTestFoundations,'A'),[1,2],'A must select the front (+Y) footing row');
+assert.deepEqual(sideHelpers.projectFoundationSideIds(sideTestFoundations,'C'),[3,4],'C must select the rear (-Y) footing row');
+assert.deepEqual(sideHelpers.projectFoundationSideIds(sideTestFoundations,'B'),[2,4],'B must select the right (+X) footing row');
+assert.deepEqual(sideHelpers.projectFoundationSideIds(sideTestFoundations,'D'),[1,3],'D must select the left (-X) footing row');
+const movedFront=sideHelpers.projectMoveFoundationSide(sideTestFoundations,'A',10,14);
+assert.deepEqual(movedFront.ids,[1,2],'front-side setback must affect only A footings');
+assert.deepEqual(movedFront.invalid,[],'front-side setback must succeed when the footing can fit inside the parcel');
+assert.equal(movedFront.foundations[0].y,13.1,'front footing edge must align with the parcel boundary');
+assert.equal(movedFront.foundations[0].axisY,14,'front column axis must not move');
+assert.equal(movedFront.foundations[0].W,1.8,'setback must not change footing dimensions');
+assert.equal(movedFront.foundations[2].y,0,'opposite rear footing must remain unchanged');
+const autoPairs=sideHelpers.projectOppositeFoundationPairs(movedFront.foundations,'A');
+assert.deepEqual(autoPairs.pairs,[[1,3],[2,4]],'A-C automatic longrines must pair matching transverse column axes');
+assert.equal(autoPairs.error,null,'valid opposite footing rows must pair without error');
 // Connection input now uses explicit table pairs; compact chain parsing is no longer required.
 const numberedShapesStart=app.indexOf('function projectGridLinkedShapes(p,items,colors){');
 const numberedShapesEnd=app.indexOf('\nfunction projectDrawing2DHtml(p){',numberedShapesStart);
