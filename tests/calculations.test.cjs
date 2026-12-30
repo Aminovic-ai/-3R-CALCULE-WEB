@@ -96,6 +96,29 @@ assert.ok(app.includes('CalcEngine.allocateProjectRebar(stockRows,Number(record.
 assert.ok(app.includes("' — عدد قضبان 12م التي يجب قصها: '")&&app.includes('offcutPiecesText(plan.offcutsM)'),'foundation result must show commercial 12m bar count and offcut piece counts with lengths');
 assert.ok(app.includes('g.count+\' قطعة × \'+fmt(g.lengthM)+\'م\''),'project rebar stock must group offcuts by diameter, piece count, and length');
 
+
+// Automatic A/B/C/D setback keeps column axes fixed and matches opposite sides.
+const sideHelpersStart=app.indexOf('function projectFoundationAxis(');
+const sideHelpersEnd=app.indexOf('\nfunction projectFoundationNumberMarkup(',sideHelpersStart);
+assert.ok(sideHelpersStart>=0&&sideHelpersEnd>sideHelpersStart,'automatic footing side helpers must exist');
+const sideHelpers=new Function(app.slice(sideHelpersStart,sideHelpersEnd)+'; return {projectFoundationAxis,projectFoundationSideIds,projectMoveFoundationSide,projectOppositeFoundationPairs};')();
+const edgeFootings=[
+ {id:1,x:2,y:13.5,axisX:2,axisY:14,L:1.8,W:1,H:.5},
+ {id:2,x:8,y:13.5,axisX:8,axisY:14,L:1.8,W:1,H:.5},
+ {id:3,x:2,y:.5,axisX:2,axisY:0,L:1.8,W:1,H:.5},
+ {id:4,x:8,y:.5,axisX:8,axisY:0,L:1.8,W:1,H:.5}
+];
+assert.deepEqual(sideHelpers.projectFoundationSideIds(edgeFootings,'A'),[1,2],'A must identify the +Y/front row');
+assert.deepEqual(sideHelpers.projectFoundationSideIds(edgeFootings,'C'),[3,4],'C must identify the -Y/rear row');
+const movedA=sideHelpers.projectMoveFoundationSide(edgeFootings,'A',10,14);
+assert.deepEqual(movedA.invalid,[],'front side foundations should fit within the plot');
+assert.ok(movedA.foundations.filter(f=>[1,2].includes(f.id)).every(f=>Math.abs(f.axisY-14)<1e-9&&Math.abs(f.y-13.5)<1e-9),'moving side A must preserve column Y axes and place footing edges inside the front boundary');
+assert.deepEqual(sideHelpers.projectOppositeFoundationPairs(movedA.foundations,'A').pairs,[[1,3],[2,4]],'A footings must pair with C footings on matching X axes');
+assert.deepEqual(sideHelpers.projectOppositeFoundationPairs(edgeFootings,'B').error,'count-mismatch','missing opposite-side rows must be rejected, not guessed');
+assert.ok(app.includes('data-foundation-side-auto')&&app.includes('A↔C')&&app.includes('B↔D'),'foundation panel must expose named side automation and opposite-side mapping');
+assert.ok(app.includes('data-foundation-strip-add')&&app.includes('fn-strip-ids'),'user must be able to create a continuous footing from any ordered footing IDs');
+assert.ok(app.includes("levelDatum:'column-axis'")&&app.includes('projectOppositeFoundationPairs'),'automatic tie beams must use fixed column axes and validate opposite footing matches');
+
 const toolIds=[...page.matchAll(/data-tool="([^"]+)"/g)].map(x=>x[1]);
 const defaultsStart=app.indexOf('const fieldDefaults={');
 const specsStart=app.indexOf('const specs={');
