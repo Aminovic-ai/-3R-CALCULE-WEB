@@ -1090,6 +1090,8 @@ assert.ok(app.includes('data-foundation-guide')&&app.includes('data-foundation-l
 assert.ok(css.includes('touch-action:none!important')&&css.includes('overscroll-behavior:contain'),'the numbered footing plan must disable browser touch gestures while dragging');
 assert.ok(app.includes("window.addEventListener('pointermove',ev=>{")&&app.includes("window.addEventListener('pointerup',finishFoundationDrag)"),'foundation drag must continue tracking pointer movement and release even when the pointer leaves the SVG');
 assert.ok(app.includes("try{foundationPlanSvg.setPointerCapture(ev.pointerId)}catch{}"),'pointer capture failure must not abort drag initialization');
+ assert.ok(app.includes('const moveX=Math.abs(dx)>=Math.abs(dy)')&&app.includes('(moveX?dx:0)')&&app.includes('(moveX?0:dy)'),'footing dragging must lock movement to one axis at a time');
+ assert.ok(app.includes('Math.max(d.axisX-L/2,L/2)')&&app.includes('Math.min(d.axisX+L/2,siteW-L/2)')&&app.includes('Math.max(d.axisY-W/2,W/2)')&&app.includes('Math.min(d.axisY+W/2,siteL-W/2)'),'dragging must clamp the complete footing inside all property boundaries');
 assert.ok(sw.includes('3r-calcule-pwa-v260'),'offline cache must refresh the corrected touch dragging behavior');
 
 assert.ok(app.includes('svgH=Math.max(460,Math.ceil(svgW*Math.max(.1,siteL)/Math.max(.1,siteW)))'),'numbered footing SVG must use a portrait viewBox matching the plot aspect ratio');
