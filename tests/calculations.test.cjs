@@ -1091,3 +1091,7 @@ assert.ok(css.includes('touch-action:none!important')&&css.includes('overscroll-
 assert.ok(app.includes("window.addEventListener('pointermove',ev=>{")&&app.includes("window.addEventListener('pointerup',finishFoundationDrag)"),'foundation drag must continue tracking pointer movement and release even when the pointer leaves the SVG');
 assert.ok(app.includes("try{foundationPlanSvg.setPointerCapture(ev.pointerId)}catch{}"),'pointer capture failure must not abort drag initialization');
 assert.ok(sw.includes('3r-calcule-pwa-v259'),'offline cache must refresh the corrected touch dragging behavior');
+
+assert.ok(app.includes('svgH=Math.max(460,Math.ceil(svgW*Math.max(.1,siteL)/Math.max(.1,siteW)))'),'numbered footing SVG must use a portrait viewBox matching the plot aspect ratio');
+assert.ok(app.includes('clip-path="url(#foundation-site-clip)"'),'grid axes must be clipped to the property boundary');
+assert.ok(css.includes('width:100%;min-width:0;max-width:100%;height:auto;max-height:none'),'numbered footing plan must use the full phone width without a forced 720px crop');
