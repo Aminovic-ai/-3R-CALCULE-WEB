@@ -1046,3 +1046,8 @@ assert.ok(app.includes("eccentric(pair[0])===eccentric(pair[1])"),'a numbered ti
 assert.ok(app.includes("positionMode==='eccentric'"),'tie-beam validation must use the saved eccentric footing designation');
 assert.ok(app.includes("Math.round(Number(c.width)*100)+' × '+Math.round(Number(c.height)*100)+' cm"),'saved tie-beam section width and height must be shown in the connection summary');
 assert.ok(app.includes("Math.round(Number(c.width)*100)+'×'+Math.round(Number(c.height)*100)+' cm"),'2D tie-beam plan must label the actual section width and height');
+
+
+// v256: numbered footing details stay collapsed by default to keep the workflow compact.
+assert.match(app, /foundation-edit-tools/);
+assert.match(app, /قائمة اختيارية ومطوية/);
