@@ -1136,23 +1136,6 @@ function renderProjectDetail(index){
   for(let i=0;i<count;i++)next.foundations.push({id:id++,x:null,y:null,L,W,H,boundary:'inside'});
   p.foundationLayout=next;if(!save()){p.foundationLayout=old;if(oldSite)p.site=oldSite;else delete p.site;return}renderProjectDetail(index);
  });
- root.querySelector('[data-foundation-side-auto]')?.addEventListener('click',()=>{
-  const layout=p.foundationLayout||{foundations:[],connections:[]},side=root.querySelector('#fn-side-select')?.value||'A';
-  const siteW=Number(p.site?.width)||10,siteL=Number(p.site?.length)||14,width=Number(root.querySelector('#fn-auto-beam-width')?.value),height=Number(root.querySelector('#fn-auto-beam-height')?.value);
-  if(!(width>0&&height>0)){alert(lang==='ar'?'أدخل عرضاً وارتفاعاً صحيحين لعارضة الربط.':'Saisissez une section de longrine valide.');return}
-  const moved=projectMoveFoundationSide(layout.foundations||[],side,siteW,siteL);
-  if(!moved.ids.length){alert(lang==='ar'?'لم يجد البرنامج قواعد على هذا الضلع.':'Aucune semelle trouvée sur ce côté.');return}
-  if(moved.invalid.length){alert((lang==='ar'?'تعذر إدخال القواعد كاملة داخل حدود القطعة أو بقي محور عمود خارج القاعدة. القواعد: ':'Impossible de rentrer entièrement les semelles ou de conserver les axes des poteaux. Semelles : ')+moved.invalid.join('، '));return}
-  const pairing=projectOppositeFoundationPairs(moved.foundations,side);
-  if(pairing.error){const messages={ 'count-mismatch':lang==='ar'?'عدد القواعد على الضلعين غير متساوٍ.':'Les deux côtés n’ont pas le même nombre de semelles.','axis-mismatch':lang==='ar'?'تعذر مطابقة القواعد المقابلة على نفس المحور العرضي؛ راجع مواقع المحاور.':'Impossible d’apparier les semelles sur le même axe transversal.','level-mismatch':lang==='ar'?'مناسيب القواعد المتقابلة مختلفة؛ لا يمكن إنشاء عارضة واحدة بينهما.':'Les semelles opposées sont à des niveaux différents.'};alert(messages[pairing.error]||'');return}
-  const old=p.foundationLayout,next=JSON.parse(JSON.stringify(layout));next.foundations=moved.foundations;next.connections=next.connections||[];
-  const keys=new Set(pairing.pairs.map(pair=>pair.slice().sort((a,b)=>a-b).join(':')));
-  next.connections=next.connections.filter(c=>!(c.type==='tieBeam'&&(c.ids||[]).length===2&&keys.has(c.ids.slice().sort((a,b)=>a-b).join(':'))));
-  for(const pair of pairing.pairs)next.connections.push({ids:pair,type:'tieBeam',width,height,levelDatum:'column-axis',automaticSide:side});
-  p.foundationLayout=next;if(!save()){p.foundationLayout=old;return}
-  alert(lang==='ar'?'تم إدخال قواعد الضلع '+side+' وربط '+pairing.pairs.length+' زوج بعارضات من محور عمود إلى محور العمود المقابل.':'Côté '+side+' reculé ; '+pairing.pairs.length+' longrines créées entre axes.');
-  renderProjectDetail(index);
- });
  root.querySelector('[data-foundation-boundary]')?.addEventListener('click',()=>{
   const layout=p.foundationLayout||{foundations:[],connections:[]},ids=foundationNumberList(root.querySelector('#fn-boundary-ids')?.value,layout.foundations.reduce((n,f)=>Math.max(n,f.id),0));
   if(!ids){alert(lang==='ar'?'أدخل أرقاماً صحيحة مثل 1.2.3.4':'Saisissez des numéros valides.');return}
