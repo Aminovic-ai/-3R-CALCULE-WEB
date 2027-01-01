@@ -19,12 +19,11 @@
 <label><span data-i="quickWidth">عرض الأرض (م)</span><input id="quickSiteWidth" type="number" min="6" max="40" step="0.1" value="10"></label>
 <label><span data-i="quickFloors">عدد الطوابق فوق الأرضي</span><input id="quickUpperFloors" type="number" min="1" max="6" step="1" value="2"></label>
 <label><span data-i="quickGarages">عدد الڨراجات في الواجهة</span><select id="quickGarageCount"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
-<label><span data-i="quickGroundHeight">ارتفاع الأرضي (م)</span><input id="quickGroundHeight" type="number" min="3" max="6" step="0.1" value="4.2"></label>
-<label><span data-i="quickUpperHeight">ارتفاع الطابق العلوي (م)</span><input id="quickUpperHeight" type="number" min="2.7" max="4" step="0.1" value="3"></label>
+<p class="quick-height-auto" data-i="quickHeightAuto">يضبط التطبيق ارتفاع الأرضي تلقائيًا ليتناسب مع الڨراجات، ويعتمد ارتفاعًا عاديًا للطوابق العلوية.</p>
 </div>
 <label class="quick-entrance"><input id="quickEntrance" type="checkbox" checked><span data-i="quickEntrance">مدخل مستقل في الواجهة</span></label>
 <button type="button" id="createQuickProject" class="primary quick-create" data-i="quickCreate">إنشاء المخطط الثلاثي الأبعاد</button>
-<p class="quick-project-note" data-i="quickNote">ينشئ توزيعًا أوليًا للمحاور والأعمدة والقواعد مع فتحات الواجهة. الأبعاد الإنشائية للقواعد والأعمدة رمزية للعرض فقط وتحتاج إلى دراسة واعتماد مهندس قبل التنفيذ.</p>
+<p class="quick-project-note" data-i="quickNote">ينشئ توزيعًا تصوريًا للمحاور والأعمدة والقواعد وعوارض الربط وعوارض الطوابق، مع فتحات الواجهة. الأبعاد والمقاطع رمزية وتحتاج إلى مراجعة إنشائية قبل التنفيذ.</p>
 <details class="quick-samples-legacy"><summary data-i="quickTestExamples">أمثلة الاختبار القديمة</summary><button id="createAminDemo" class="ghost" data-i="demoAmin">إنشاء مثال أمين (16 عمودًا)</button><button type="button" id="createTest1014" class="ghost" data-i="demoTest1014">إنشاء مشروع اختبار 10 × 14 م (16 عمودًا)</button></details>
 </div></details></div></div><div id="projects" class="projects"><p class="empty" data-i="empty">لا توجد مشاريع بعد.</p></div><div class="backup-actions"><button id="exportBackup" class="backup-btn" data-i="exportBackup">تصدير نسخة احتياطية</button><button id="importBackup" class="backup-btn" data-i="importBackup">استيراد نسخة احتياطية</button><input id="backupFile" type="file" accept="application/json,.json" hidden></div></div><div id="projectDetailView" hidden></div><div id="detailLibraryView" class="detail-library-view" hidden></div></section>
 <section class="safety" id="safetySection"><b data-i="safetyTitle">ملاحظة السلامة الإنشائية</b><p data-i="safety">الحسابات تقديرية للكميات والتكلفة. لا تستخدمها لتحديد أبعاد العناصر الإنشائية أو التسليح للتنفيذ. يلزم اعتماد مهندس مؤهل وفق دراسة التربة والأحمال والكود الجزائري المعمول به، بما فيه RPA.</p></section>
