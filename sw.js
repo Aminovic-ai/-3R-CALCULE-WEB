@@ -1,6 +1,6 @@
 'use strict';
 // v270: refresh cached shell for correct tie-beam face connections and quick-project grid links.
-const CACHE_NAME='3r-calcule-pwa-v269';
+const CACHE_NAME='3r-calcule-pwa-v270';
 const APP_SHELL=[
   './',
   './index.html',
