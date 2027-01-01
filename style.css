@@ -1483,3 +1483,24 @@ footer{padding:17px 14px calc(78px + env(safe-area-inset-bottom));text-align:cen
  .advanced-input-block{padding:9px}
  .advanced-inputs>summary,.grid-optional-settings>summary,.price-book-group>summary{min-height:46px}
 }
+
+
+/* v225 — put the numbered footing drawing before optional editing controls. */
+.foundation-number-panel{display:flex;flex-direction:column}
+.foundation-number-panel>.project-grid-heading{order:0}
+.foundation-number-panel>p:not(.foundation-drag-hint){order:1}
+.foundation-number-panel>.project-grid-plan{order:2}
+.foundation-number-panel>.foundation-drag-hint{order:3}
+.foundation-number-panel>.foundation-rebar-tools{order:4}
+.foundation-number-panel>.foundation-number-tools:not(.foundation-connect-tools):not(.foundation-edit-tools):not(.foundation-rebar-tools){order:5}
+.foundation-number-panel>.foundation-connect-tools{order:6}
+.foundation-number-panel>.foundation-edit-tools{order:7}
+.foundation-number-panel>.project-grid-actions{order:8}
+.foundation-number-panel>.foundation-number-connection{order:9}
+.foundation-number-panel>.foundation-rebar-tools>summary{background:#f8fafc}
+.foundation-number-panel>.foundation-connect-tools>summary{background:#f8fafc}
+.foundation-number-panel>.foundation-edit-tools>summary{background:#f8fafc}
+@media(max-width:650px){
+ .foundation-number-panel>.project-grid-plan{order:2}
+ .foundation-number-panel>.project-grid-plan svg{width:100%;max-width:100%;min-width:0}
+}
