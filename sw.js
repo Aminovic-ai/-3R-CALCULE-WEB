@@ -1,5 +1,5 @@
 'use strict';
-// v269: refresh cached shell for automatic quick-project framing and garage layout.
+// v270: refresh cached shell for correct tie-beam face connections and quick-project grid links.
 const CACHE_NAME='3r-calcule-pwa-v269';
 const APP_SHELL=[
   './',
