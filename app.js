@@ -1209,11 +1209,11 @@ function renderProjectDetail(index){
   });
   window.addEventListener('pointermove',ev=>{
    if(!footingDrag||footingDrag.pointerId!==ev.pointerId)return;
-   const d=footingDrag,pt=svgPoint(ev),dx=(pt.x-d.startPoint.x)/d.scale,dy=-(pt.y-d.startPoint.y)/d.scale,f=(p.foundationLayout?.foundations||[]).find(item=>Number(item.id)===d.id);if(!f)return;
+   const d=footingDrag,pt=svgPoint(ev),rawDx=(pt.x-d.startPoint.x)/d.scale,rawDy=-(pt.y-d.startPoint.y)/d.scale;if(!d.lockAxis){if(Math.hypot(rawDx,rawDy)<.025)return;d.lockAxis=Math.abs(rawDx)>=Math.abs(rawDy)?'x':'y';}const dx=d.lockAxis==='x'?rawDx:0,dy=d.lockAxis==='y'?rawDy:0,f=(p.foundationLayout?.foundations||[]).find(item=>Number(item.id)===d.id);if(!f)return;
    const L=Number(f.L),W=Number(f.W),siteW=Number(p.site?.width)||10,siteL=Number(p.site?.length)||14;
    const minX=Math.max(d.axisX-L/2,L/2),maxX=Math.min(d.axisX+L/2,siteW-L/2),minY=Math.max(d.axisY-W/2,W/2),maxY=Math.min(d.axisY+W/2,siteL-W/2);
    if(minX>maxX||minY>maxY)return;
-   const moveX=Math.abs(dx)>=Math.abs(dy),x=Math.max(minX,Math.min(maxX,d.startX+(moveX?dx:0))),y=Math.max(minY,Math.min(maxY,d.startY+(moveX?0:dy)));d.dx=x-d.startX;d.dy=y-d.startY;
+   const x=Math.max(minX,Math.min(maxX,d.startX+dx)),y=Math.max(minY,Math.min(maxY,d.startY+dy));d.dx=x-d.startX;d.dy=y-d.startY;
    d.target.setAttribute('transform','translate('+(d.dx*d.scale)+' '+(-d.dy*d.scale)+')');
    if(guide){guide.setAttribute('x1',d.ox+d.axisX*d.scale);guide.setAttribute('y1',d.height-d.oy-d.axisY*d.scale);guide.setAttribute('x2',d.ox+x*d.scale);guide.setAttribute('y2',d.height-d.oy-y*d.scale);guide.setAttribute('visibility','visible');}
   });
