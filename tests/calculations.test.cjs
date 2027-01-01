@@ -52,6 +52,16 @@ const numberedModel=numberedProjectGridLinkedShapes(numberedLayout,[],{foundatio
 assert.equal(numberedModel.shapes.filter(s=>s.item.gridKind==='foundation').length,4,'four numbered footings must be drawn independently');
 assert.equal(numberedModel.shapes.filter(s=>s.item.gridKind==='strip').length,3,'a 1-2-3-4 continuous strip must create three consecutive segments');
 assert.ok(numberedModel.shapes.filter(s=>s.item.gridKind==='strip').every(s=>Math.abs(s.z+.5)<1e-9&&Math.abs(s.L-2)<1e-9),'continuous footing segments must connect consecutive footing centers at the footing base elevation');
+const tieBeamLayout={grid:undefined,foundationLayout:{foundations:[
+ {id:1,x:1.35,y:2.2,axisX:1,axisY:2,L:1.8,W:1.8,H:.5},
+ {id:2,x:5.25,y:2.2,axisX:5,axisY:2,L:1.8,W:1.8,H:.5}
+],connections:[{ids:[1,2],type:'tieBeam',width:.3,height:.65,levelDatum:'footing-bottom'}]}};
+const tieBeamModel=numberedProjectGridLinkedShapes(tieBeamLayout,[],{foundations:'#8b9bb0',beam:'#3c91b8'});
+const numberedTieBeam=tieBeamModel.shapes.find(s=>s.item.gridKind==='beam');
+assert.ok(numberedTieBeam,'a numbered tie beam must be generated');
+assert.ok(Math.abs(numberedTieBeam.z+.5)<1e-9,'tie-beam underside must match the footing underside elevation');
+assert.ok(Math.abs(numberedTieBeam.H-.65)<1e-9,'tie-beam height is independent of footing thickness');
+assert.ok(Math.abs(numberedTieBeam.L-3.7)<1e-9&&Math.abs((numberedTieBeam.x+numberedTieBeam.L/2)-3)<1e-9,'tie beam must run from fixed column face to fixed column face using axes, regardless of shifted footing centres');
 
 assert.ok(app.includes('z:footing.z+footing.H')&&app.includes('const baseZ=beamTop!==null?beamTop:(neck?neck.z+neck.H:0);'),'foundation necks must start at the footing top, while main columns start at the top of linked ground beams when present');
 assert.ok(app.includes("document.body.classList.add('home-categories-mode')")&&app.includes("document.body.classList.add('stage-detail-mode')"),'home must show category tiles and open a dedicated stage page');
