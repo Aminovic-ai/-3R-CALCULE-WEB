@@ -1024,9 +1024,9 @@ assert.ok(app.includes("stage:type==='strip'?'numberedStrip':'numberedTieBeam'")
 assert.ok(sw.includes('3r-calcule-pwa-v265'),'offline cache must be bumped for the numbered footing drawing and 3D integration');
 
 
-assert.ok(app.includes('function projectTieBeamSection(p,a,b)')&&app.includes('clearLength=length-trimA-trimB')&&app.includes('L:clearLength,W:width'),'numbered 3D tie beams must stop at the column faces and use the clear face-to-face length');
-assert.ok(app.includes('clearLen=len-2*trim')&&app.includes('sx0+nx,sy0+ny')&&app.includes('projectTieBeamSection(p,a,b)'),'numbered 2D tie beams must stop at the column faces using the same column section');
-assert.ok(app.includes('عارضة الربط تصل بين وجهي العمودين')&&app.includes('Les longrines relient les faces des poteaux'),'the drawing legend must describe face-to-face column connections');
+assert.ok(app.includes('function projectTieBeamSection(p,a,b)')&&app.includes('beamLength=type===\'beam\'?length+trimA+trimB:length')&&app.includes('L:beamLength,W:width'),'numbered 3D tie beams must extend between the two outer column faces');
+assert.ok(app.includes('sx0=ax-ux*trim,sy0=ay-uy*trim,ex0=bx+ux*trim,ey0=by+uy*trim')&&app.includes('sx0+nx,sy0+ny')&&app.includes('projectTieBeamSection(p,a,b)'),'numbered 2D tie beams must extend between the two outer column faces using the same column section');
+assert.ok(app.includes('عارضة الربط تمتد من الوجه الخارجي للعمود الأول إلى الوجه الخارجي للعمود الثاني')&&app.includes('Les longrines vont de la face extérieure du premier poteau à la face extérieure du second'),'the drawing legend must describe the outer-face tie beam connection');
 assert.ok(app.includes("if(unauthorized.length){alert(")&&app.includes("return}\n  p.foundationLayout=next;if(!save())"),'a footing that crosses an unapproved property edge must not be saved');
 assert.ok(!app.includes("const numberedLayout=p.foundationLayout||{},numberedFoundations=numberedLayout.foundations||[];"),'the 3D model must not duplicate numbered footing solids already supplied by projectGridLinkedShapes');
 assert.ok(app.includes("z:-H,L,W,H,color:colors.foundations")&&app.includes('footingBottomZ=-Number(a.H)')&&app.includes('z:footingBottomZ'),'numbered footing and tie-beam geometry must use the same footing-bottom elevation, with independent beam height');
