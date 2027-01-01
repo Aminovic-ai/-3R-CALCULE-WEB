@@ -46,7 +46,10 @@ assert.ok(app.includes("next.foundations=next.foundations.map(f=>set.has(f.id)?{
 // Connection input now uses explicit table pairs; compact chain parsing is no longer required.
 const numberedShapesStart=app.indexOf('function projectGridLinkedShapes(p,items,colors){');
 const numberedShapesEnd=app.indexOf('\nfunction projectDrawing2DHtml(p){',numberedShapesStart);
-const numberedProjectGridLinkedShapes=new Function(app.slice(numberedShapesStart,numberedShapesEnd)+'; return projectGridLinkedShapes;')();
+const tieBeamSectionStart=app.indexOf('function projectTieBeamSection(p,a,b){');
+const tieBeamSectionEnd=app.indexOf('\nfunction projectGridLinkedShapes(p,items,colors){',tieBeamSectionStart);
+const numberedProjectTieBeamSection=new Function(app.slice(tieBeamSectionStart,tieBeamSectionEnd)+'; return projectTieBeamSection;')();
+const numberedProjectGridLinkedShapes=new Function('projectTieBeamSection',app.slice(numberedShapesStart,numberedShapesEnd)+'; return projectGridLinkedShapes;')(numberedProjectTieBeamSection);
 const numberedLayout={foundationLayout:{foundations:[1,2,3,4].map((id)=>({id,x:id*2,y:2,L:1.8,W:1.8,H:.5,boundary:'inside'})),connections:[{ids:[1,2,3,4],type:'strip',width:.3,height:.4}]}};
 const numberedModel=numberedProjectGridLinkedShapes(numberedLayout,[],{foundations:'#8b9bb0',beam:'#3c91b8'});
 assert.equal(numberedModel.shapes.filter(s=>s.item.gridKind==='foundation').length,4,'four numbered footings must be drawn independently');
