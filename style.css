@@ -1579,3 +1579,13 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 .quick-samples-legacy>button{margin:5px;max-width:calc(100% - 10px)}
 .quick-draft-warning{margin-top:12px;padding:11px 13px;border:1px solid #e6d5ad;border-radius:11px;background:#fffaf0;color:#735522;font-size:12px;line-height:1.9}
 @media(max-width:520px){.quick-project-grid{grid-template-columns:1fr}.quick-project-form{padding:10px}}
+
+/* Reinforcement reference library */
+.detail-library-view{padding:16px;border:1px solid #dce6f0;border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.detail-library-head{display:grid;gap:8px;margin-bottom:14px}.detail-library-head h2{margin:0;color:#17385e}
+.detail-library-select{display:grid;gap:7px;max-width:420px;color:#24415f;font-weight:800;font-size:13px}
+.detail-library-select select{min-height:46px;padding:10px;border:1px solid #d5e0eb;border-radius:10px;background:#fff;color:#183451;font:inherit}
+.detail-library-drawing{margin:16px 0;padding:12px;border:1px solid #e2eaf2;border-radius:14px;background:#fbfdff;overflow:auto}
+.detail-library-drawing svg{display:block;width:100%;min-width:320px;max-width:760px;height:auto;margin:auto}
+.detail-library-note{margin:0;padding:12px;border-radius:10px;background:#fff8e9;color:#795a24;font-size:12px;line-height:1.9}
+@media(max-width:520px){.detail-library-view{padding:11px}.detail-library-drawing{padding:6px}}
