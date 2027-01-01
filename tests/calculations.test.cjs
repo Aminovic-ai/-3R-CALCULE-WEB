@@ -25,6 +25,12 @@ assert.equal([...page.matchAll(/<svg viewBox="0 0 24 24" aria-hidden="true" focu
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 assert.ok(sw.includes('./calc-engine.js'),'offline cache must include calculation engine');
 const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+assert.ok(app.includes('function simplifyCalculatorInputs()')&&app.includes('advancedKeys')&&app.includes("root.appendChild(details)"),'calculator forms must place optional technical inputs and reinforcement editors behind a progressive-disclosure panel');
+assert.ok(page.includes('class="advanced-inputs position-advanced"')&&page.includes('class="project-samples-tools"'),'optional 3D coordinates and demo tools must not clutter the primary screens');
+assert.ok(app.includes('class="grid-optional-settings"')&&app.includes('grid-optional-fields'),'default footing dimensions must be grouped as optional project setup settings');
+assert.ok(app.includes('class="price-book-group" open')&&app.includes('Prix essentiels')&&app.includes('Prix du fer par diamètre'),'price book must show common material prices first and collapse supplementary prices');
+assert.ok(css.includes('.advanced-inputs>summary')&&css.includes('.grid-optional-settings>summary')&&css.includes('@media(max-width:520px)'), 'progressive-disclosure controls must be visibly styled and responsive');
+
 assert.ok(app.includes('const paths=[]')&&app.includes('last.ids[last.ids.length-1]===pair[0]')&&app.includes('next.connections.push(path)'),'consecutive numbered footing pairs must be merged into one continuous tie-beam path');
 assert.ok(app.includes("path.ids.length>2")&&app.includes('قواعد المسار المستمر على نفس المنسوب'),'continuous tie-beam paths must validate the level of every footing');
 
@@ -248,9 +254,9 @@ assert.ok(app.includes("document.addEventListener('click',event=>")&&app.include
 assert.ok(css.includes('.price-book-status{'),'saved prices must show an inline confirmation message');
 assert.ok(app.includes("priceBook[d[1]]")&&app.includes("priceBook['price-bar-'+p.diameter]"),'all calculation costs must read saved prices from the central price book');
 assert.ok(page.includes('id="pricesSection"')&&page.includes('id="navPrices"'),'the material price book must have its own navigation page');
-assert.ok(sw.includes('3r-calcule-pwa-v263'),'offline cache must be bumped for the latest installed-app report and concrete updates');
-assert.ok(page.includes('style.css?v=223'),'the installed app must request the versioned premium theme stylesheet');
-assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes("'./style.css?v=223'"),'offline app shell must precache the exact versioned stylesheet URL requested by the page');
+assert.ok(sw.includes('3r-calcule-pwa-v265'),'offline cache must be bumped for the latest installed-app report and concrete updates');
+assert.ok(page.includes('style.css?v=224'),'the installed app must request the versioned premium theme stylesheet');
+assert.ok(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes("'./style.css?v=224'"),'offline app shell must precache the exact versioned stylesheet URL requested by the page');
 assert.ok(css.includes('--lux-gold:#b18a43')&&css.includes('Enforce the charcoal + champagne-gold identity'),'the charcoal and gold theme must be enforced after all legacy styles');
 
 assert.ok(app.includes("const stageIcons={setup:")&&app.includes('class="project-step-icon"'),'every project workflow stage must display a dedicated icon');
