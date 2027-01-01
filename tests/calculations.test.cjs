@@ -1019,7 +1019,7 @@ assert.ok(app.includes('clearLen=len-2*trim')&&app.includes('sx0+nx,sy0+ny')&&ap
 assert.ok(app.includes('عارضة الربط تصل بين وجهي العمودين')&&app.includes('Les longrines relient les faces des poteaux'),'the drawing legend must describe face-to-face column connections');
 assert.ok(app.includes("if(unauthorized.length){alert(")&&app.includes("return}\n  p.foundationLayout=next;if(!save())"),'a footing that crosses an unapproved property edge must not be saved');
 assert.ok(!app.includes("const numberedLayout=p.foundationLayout||{},numberedFoundations=numberedLayout.foundations||[];"),'the 3D model must not duplicate numbered footing solids already supplied by projectGridLinkedShapes');
-assert.ok(app.includes("z:-H,L,W,H,color:colors.foundations")&&app.includes("z:-Number(a.H)"),'numbered footing and tie-beam geometry must use the footing bottom elevation, not ground level');
+assert.ok(app.includes("z:-H,L,W,H,color:colors.foundations")&&app.includes('footingBottomZ=-Number(a.H)')&&app.includes('z:footingBottomZ'),'numbered footing and tie-beam geometry must use the same footing-bottom elevation, with independent beam height');
 assert.ok(app.includes("const numbered=projectNumberedFoundationDrawing2D(p);return numbered||")&&app.includes("gridRect+axes+elements+direction+'</svg></div>"),'the numbered plan must appear without axes and must not be duplicated when the axis drawing exists');
 assert.ok(sw.includes('3r-calcule-pwa-v263'),'offline cache must be refreshed after boundary validation and model deduplication');
 
