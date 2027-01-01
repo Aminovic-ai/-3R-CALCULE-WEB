@@ -1573,7 +1573,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 .quick-entrance{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #e1e9f2;border-radius:10px;color:#24415f;font-size:13px;font-weight:800}
 .quick-entrance input{width:18px;height:18px;accent-color:#1769aa}
 .quick-create{width:100%;min-height:48px;font-weight:900}
-.quick-project-note{margin:0;color:#7b5e2c;font-size:11px;line-height:1.9}
+.quick-height-auto{margin:0;padding:9px 11px;border:1px solid #dce8f3;border-radius:10px;background:#f4f8fc;color:#36536f;font-size:12px;line-height:1.8}.quick-project-note{margin:0;color:#7b5e2c;font-size:11px;line-height:1.9}
 .quick-samples-legacy{border-top:1px solid #e5ebf2;padding-top:8px}
 .quick-samples-legacy>summary{padding:8px;color:#74849a;font-size:11px;cursor:pointer}
 .quick-samples-legacy>button{margin:5px;max-width:calc(100% - 10px)}
