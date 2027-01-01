@@ -1563,3 +1563,19 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
  .tool:hover,.project:hover{transform:none}
  button{ -webkit-tap-highlight-color:transparent}
 }
+
+/* v268 — quick preliminary Algerian residential layout wizard */
+.project-quick-tools{min-width:min(100%,320px)}
+.quick-project-form{padding:12px;display:grid;gap:12px}
+.quick-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick-project-grid label{display:grid;gap:5px;min-width:0;color:#24415f;font-size:12px;font-weight:800}
+.quick-project-grid input,.quick-project-grid select{width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:9px 10px;border:1px solid #d5e0eb;border-radius:10px;background:#fff;color:#183451;font:inherit;font-size:14px}
+.quick-entrance{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #e1e9f2;border-radius:10px;color:#24415f;font-size:13px;font-weight:800}
+.quick-entrance input{width:18px;height:18px;accent-color:#1769aa}
+.quick-create{width:100%;min-height:48px;font-weight:900}
+.quick-project-note{margin:0;color:#7b5e2c;font-size:11px;line-height:1.9}
+.quick-samples-legacy{border-top:1px solid #e5ebf2;padding-top:8px}
+.quick-samples-legacy>summary{padding:8px;color:#74849a;font-size:11px;cursor:pointer}
+.quick-samples-legacy>button{margin:5px;max-width:calc(100% - 10px)}
+.quick-draft-warning{margin-top:12px;padding:11px 13px;border:1px solid #e6d5ad;border-radius:11px;background:#fffaf0;color:#735522;font-size:12px;line-height:1.9}
+@media(max-width:520px){.quick-project-grid{grid-template-columns:1fr}.quick-project-form{padding:10px}}
