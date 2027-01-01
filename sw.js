@@ -1,4 +1,5 @@
 'use strict';
+// v268: refresh cached app shell for the quick project wizard and reinforcement library.
 const CACHE_NAME='3r-calcule-pwa-v267';
 const APP_SHELL=[
   './',
