@@ -65,7 +65,7 @@ assert.ok(numberedTieBeam,'a numbered tie beam must be generated');
 assert.ok(Math.abs(numberedTieBeam.z+.5)<1e-9,'tie-beam underside must match the footing underside elevation');
 assert.ok(Math.abs(numberedTieBeam.H-.65)<1e-9,'tie-beam height is independent of footing thickness');
 assert.ok(Math.abs(numberedTieBeam.L-4.3)<1e-9&&Math.abs((numberedTieBeam.x+numberedTieBeam.L/2)-3)<1e-9,'tie beam must run from the first outer column face to the second outer column face using fixed axes, regardless of shifted footing centres');
-assert.ok(app.includes('const sx0=ax-ux*trim,sy0=ay-uy*trim,ex0=bx+ux*trim,ey0=by+uy*trim'),'2D tie beam must extend from outer column face to outer column face');
+assert.ok(app.includes('sx0=ax-ux*trim,sy0=ay-uy*trim,ex0=bx+ux*trim,ey0=by+uy*trim'),'2D tie beam must extend from outer column face to outer column face');
 
 assert.ok(app.includes('z:footing.z+footing.H')&&app.includes('const baseZ=beamTop!==null?beamTop:(neck?neck.z+neck.H:0);'),'foundation necks must start at the footing top, while main columns start at the top of linked ground beams when present');
 assert.ok(app.includes("document.body.classList.add('home-categories-mode')")&&app.includes("document.body.classList.add('stage-detail-mode')"),'home must show category tiles and open a dedicated stage page');
